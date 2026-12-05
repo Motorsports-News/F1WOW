@@ -4373,7 +4373,7 @@ body::before {
 .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 .related-card { display: block; background: var(--f1-dark); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 18px; text-decoration: none; transition: transform 0.25s ease, border-color 0.25s ease; }
 .related-card:hover { transform: translateY(-3px); border-color: var(--f1-red); }
-.related-card h4 { color: var(--f1-white); font-size: 0.95rem; line-height: 1.4; margin-top: 8px; }
+.related-card h3, .related-card h4 { color: var(--f1-white); font-size: 0.95rem; line-height: 1.4; margin-top: 8px; }
 .related-category { display: inline-block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--f1-red); font-weight: 600; }
 .related-category.breaking { color: var(--f1-yellow); }
 
