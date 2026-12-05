@@ -18,11 +18,31 @@ async function cachedJson(url, ttlMs = 5 * 60 * 1000) {
         const hit = JSON.parse(localStorage.getItem(key));
         if (hit && Date.now() - hit.t < ttlMs) return hit.d;
     } catch (e) { /* corrupt entry — refetch */ }
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('API request failed: ' + url);
-    const data = await res.json();
-    try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: data })); } catch (e) { /* storage full */ }
-    return data;
+    try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('API request failed (' + res.status + '): ' + url);
+        const data = await res.json();
+        try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: data })); } catch (e) { /* storage full */ }
+        return data;
+    } catch (err) {
+        // API down or rate-limited: an older cached copy beats the hardcoded fallback
+        try {
+            const stale = JSON.parse(localStorage.getItem(key));
+            if (stale && stale.d) return stale.d;
+        } catch (e) { /* no usable cache */ }
+        throw err;
+    }
+}
+
+// Race-day Date (UTC noon) from a fallback schedule entry like 'Dec 4-6' or 'Oct 30 - Nov 1'
+function fallbackRaceDay(entry) {
+    const months = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+    const parts = [...entry.date.matchAll(/([A-Za-z]{3})?\s*(\d+)/g)];
+    if (!parts.length) return null;
+    let month = null;
+    parts.forEach(p => { if (p[1] && months[p[1]] !== undefined) month = months[p[1]]; });
+    const day = parseInt(parts[parts.length - 1][2], 10);
+    return month === null ? null : new Date(Date.UTC(CURRENT_YEAR, month, day, 12, 0, 0));
 }
 
 // Team color mapping (2026 teams)
@@ -578,22 +598,6 @@ function initSearch() {
 // Countdown Timer for Next Race - fetches from live API
 function startCountdown() {
     if (!document.getElementById('countdown')) return;
-    const flags = {
-        'australia': '🇦🇺', 'china': '🇨🇳', 'japan': '🇯🇵', 'bahrain': '🇧🇭',
-        'saudi': '🇸🇦', 'miami': '🇺🇸', 'canada': '🇨🇦', 'monaco': '🇲🇨',
-        'spain': '🇪🇸', 'austria': '🇦🇹', 'britain': '🇬🇧', 'belgium': '🇧🇪',
-        'hungary': '🇭🇺', 'netherlands': '🇳🇱', 'italy': '🇮🇹', 'azerbaijan': '🇦🇿',
-        'singapore': '🇸🇬', 'united states': '🇺🇸', 'mexico': '🇲🇽', 'brazil': '🇧🇷',
-        'las vegas': '🇺🇸', 'qatar': '🇶🇦', 'abu dhabi': '🇦🇪', 'madrid': '🇪🇸'
-    };
-
-    function getFlag(raceName) {
-        const lower = raceName.toLowerCase();
-        for (const [key, flag] of Object.entries(flags)) {
-            if (lower.includes(key)) return flag;
-        }
-        return '🏁';
-    }
 
     let nextRaceName = null;
     let nextRaceDate = null;
@@ -609,13 +613,16 @@ function startCountdown() {
                 nextRaceDate = new Date(next.date + 'T' + (next.time || '14:00:00Z'));
             }
         } catch (e) {
-            // Fallback to hardcoded schedule
-            const next = RACE_SCHEDULE_2026.find(r => r.next && !r.cancelled);
+            // Fallback to hardcoded schedule — pick by date, never by a stale 'next' flag
+            const now = Date.now();
+            const next = RACE_SCHEDULE_2026.find(r => {
+                if (r.cancelled) return false;
+                const day = fallbackRaceDay(r);
+                return day && day.getTime() > now;
+            });
             if (next) {
                 nextRaceName = next.name + ' GP';
-                const months = { 'Jan':0,'Feb':1,'Mar':2,'Apr':3,'May':4,'Jun':5,'Jul':6,'Aug':7,'Sep':8,'Oct':9,'Nov':10,'Dec':11 };
-                const m = next.date.match(/([A-Za-z]{3})\s+(\d+)/);
-                if (m) nextRaceDate = new Date(Date.UTC(2026, months[m[1]], parseInt(m[2]), 6, 0, 0));
+                nextRaceDate = fallbackRaceDay(next);
             }
         }
     }
@@ -625,7 +632,7 @@ function startCountdown() {
         const countdownEl = document.getElementById('countdown');
         if (!nextRaceDate) return;
 
-        if (raceNameEl) raceNameEl.textContent = `${getFlag(nextRaceName)} ${nextRaceName} - Next Race`;
+        if (raceNameEl) raceNameEl.textContent = `Next race: ${nextRaceName}`;
 
         const distance = nextRaceDate.getTime() - Date.now();
         if (distance < 0) {

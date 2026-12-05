@@ -12,7 +12,7 @@
     <meta property="og:description" content="Session times, countdown, results and standings for the current F1 race weekend.">
     <meta property="og:image" content="https://f1wownews.com/og-default.jpg">
     <meta property="og:site_name" content="F1wow News">
-    <link rel="stylesheet" href="styles.css?v=20260811f">
+    <link rel="stylesheet" href="styles.css?v=20261205b">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap"></noscript>
@@ -58,7 +58,7 @@
                 <div class="hero-content" style="text-align: center;">
                     <span class="hero-badge" id="hubRound">Race Weekend</span>
                     <h1 class="hero-title" id="hubTitle">Race Hub</h1>
-                    <p class="hero-subtitle next-race-name" id="hubCircuit">Loading this weekend's Grand Prix...</p>
+                    <p class="hero-subtitle" id="hubCircuit">Loading this weekend's Grand Prix...</p>
                     <div class="countdown-container" id="countdown" style="justify-content: center;">
                         <div class="countdown-item"><span class="countdown-number" id="days">00</span><span class="countdown-label">Days</span></div>
                         <div class="countdown-item"><span class="countdown-number" id="hours">00</span><span class="countdown-label">Hours</span></div>
@@ -68,7 +68,7 @@
                 </div>
             </section>
 
-            <p class="hub-intro" style="color:var(--text-muted);line-height:1.75;max-width:820px;margin:0 auto 30px;font-size:1.02rem;">The Race Hub is your home for the current Grand Prix weekend &mdash; a live countdown to lights out, every practice, qualifying and race session time in your local timezone, and the podium result as soon as the chequered flag falls. Formula 1 is currently in its mandatory <strong style="color:var(--f1-white)">summer shutdown</strong>, with the championship set to resume at the Dutch Grand Prix at Zandvoort on August 23, when this page will automatically switch to that weekend's sessions. In the meantime, catch up on the <a href="calendar.html">full 2026 calendar</a> and where the <a href="championship.html">title fight</a> stands.</p>
+            <p class="hub-intro" style="color:var(--text-muted);line-height:1.75;max-width:820px;margin:0 auto 30px;font-size:1.02rem;">Every session of this Grand Prix weekend in your local time, and the podium as soon as the chequered flag falls. Further ahead: the <a href="calendar.html">full 2026 calendar</a> and the <a href="championship.html">title fight</a>.</p>
 
             <section class="hub-section">
                 <div class="section-header"><h2>Weekend Schedule</h2></div>
@@ -132,13 +132,11 @@
         </div>
     </footer>
 
-    <script src="script.js?v=20260811f"></script>
+    <script src="script.js?v=20261205b"></script>
 
     <script>
     (function () {
         const API = 'https://api.jolpi.ca/ergast/f1/2026';
-        const FLAGS = { 'australian':'\u{1F1E6}\u{1F1FA}','chinese':'\u{1F1E8}\u{1F1F3}','japanese':'\u{1F1EF}\u{1F1F5}','miami':'\u{1F1FA}\u{1F1F8}','canadian':'\u{1F1E8}\u{1F1E6}','monaco':'\u{1F1F2}\u{1F1E8}','spanish':'\u{1F1EA}\u{1F1F8}','austrian':'\u{1F1E6}\u{1F1F9}','british':'\u{1F1EC}\u{1F1E7}','belgian':'\u{1F1E7}\u{1F1EA}','hungarian':'\u{1F1ED}\u{1F1FA}','dutch':'\u{1F1F3}\u{1F1F1}','italian':'\u{1F1EE}\u{1F1F9}','madrid':'\u{1F1EA}\u{1F1F8}','azerbaijan':'\u{1F1E6}\u{1F1FF}','singapore':'\u{1F1F8}\u{1F1EC}','united states':'\u{1F1FA}\u{1F1F8}','mexico':'\u{1F1F2}\u{1F1FD}','brazilian':'\u{1F1E7}\u{1F1F7}','las vegas':'\u{1F1FA}\u{1F1F8}','qatar':'\u{1F1F6}\u{1F1E6}','abu dhabi':'\u{1F1E6}\u{1F1EA}' };
-        const flag = n => { n = n.toLowerCase(); for (const k in FLAGS) if (n.includes(k)) return FLAGS[k]; return '\u{1F3C1}'; };
         const fmt = (d, t) => new Date(d + 'T' + (t || '12:00:00Z')).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
         function sessionRow(label, date, time, now, isRace) {
@@ -159,7 +157,7 @@
                 const race = races.find(r => new Date(r.date + 'T' + (r.time || '14:00:00Z')).getTime() + 86400000 > now) || races[races.length - 1];
 
                 document.getElementById('hubRound').textContent = 'Round ' + race.round + ' · 2026';
-                document.getElementById('hubTitle').textContent = flag(race.raceName) + ' ' + race.raceName;
+                document.getElementById('hubTitle').textContent = race.raceName;
                 document.getElementById('hubCircuit').textContent = race.Circuit.circuitName + ' — ' + race.Circuit.Location.locality + ', ' + race.Circuit.Location.country;
                 document.getElementById('hubTz').textContent = 'All times shown in your local timezone (' + Intl.DateTimeFormat().resolvedOptions().timeZone + ')';
 
@@ -183,6 +181,16 @@
                     }
                 } catch (e) { /* no results yet */ }
             } catch (e) {
+                // API unreachable and nothing cached: name the next race from the built-in calendar (by date)
+                const now = Date.now();
+                const next = RACE_SCHEDULE_2026.find(r => !r.cancelled && fallbackRaceDay(r) && fallbackRaceDay(r).getTime() > now);
+                if (next) {
+                    document.getElementById('hubRound').textContent = 'Round ' + next.round + ' · 2026';
+                    document.getElementById('hubTitle').textContent = next.name + ' Grand Prix';
+                    document.getElementById('hubCircuit').textContent = next.location + ' · ' + next.date;
+                } else {
+                    document.getElementById('hubCircuit').textContent = 'The 2026 season is complete.';
+                }
                 document.getElementById('hubSessions').innerHTML = '<p style="color: rgba(255,255,255,0.65)">Could not load live data. Check the <a href="calendar.html">calendar</a>.</p>';
             }
         }
