@@ -26,7 +26,7 @@
     <meta name="twitter:image" content="https://f1wownews.com/favicon1.svg">
     <meta name="twitter:site" content="@f1wow">
 
-    <link rel="stylesheet" href="styles.css?v=20261205t">
+    <link rel="stylesheet" href="styles.css?v=20261205x">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap"></noscript>
@@ -47,109 +47,40 @@
       gtag('config', 'G-HWLHEWCYP2');
     </script>
     <style>
-        body {
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+        .signup { max-width: 560px; padding-top: 48px; padding-bottom: 72px; }
+        .signup .page-intro { margin-bottom: 28px; }
+        .signup-form { display: flex; gap: 10px; flex-wrap: wrap; }
+        .signup-form input {
+            flex: 1 1 260px;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            color: var(--f1-white);
+            font: inherit;
         }
-        .subscribe-container {
-            max-width: 500px;
-            width: 100%;
-            background: linear-gradient(135deg, rgba(225, 6, 0, 0.1) 0%, rgba(0, 0, 0, 0.5) 100%);
-            border: 1px solid rgba(225, 6, 0, 0.3);
-            border-radius: 20px;
-            padding: 40px;
-            text-align: center;
-        }
-        .subscribe-icon {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 25px;
-            background: rgba(225, 6, 0, 0.15);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--f1-red, #E10600);
-        }
-        h1 {
-            font-family: 'Barlow Condensed', sans-serif;
-            color: white;
-            margin-bottom: 15px;
-        }
-        p {
-            color: #aaa;
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        input {
-            width: 100%;
-            padding: 16px 20px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            color: white;
-            font-size: 1rem;
-            box-sizing: border-box;
-        }
-        input:focus {
-            outline: none;
-            border-color: var(--f1-red, #E10600);
-        }
-        button {
-            width: 100%;
-            padding: 16px;
-            background: var(--f1-red, #E10600);
+        .signup-form input:focus { outline: 2px solid var(--f1-red); outline-offset: 1px; border-color: transparent; }
+        .signup-form button {
+            padding: 14px 26px;
+            background: var(--f1-red);
             border: none;
-            border-radius: 12px;
-            color: white;
-            font-size: 1.1rem;
-            font-weight: 600;
+            border-radius: 6px;
+            color: var(--f1-white);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: background-color 0.2s ease;
         }
-        button:hover {
-            background: #ff1a1a;
-            transform: translateY(-2px);
-        }
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-        .message {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 10px;
-            display: none;
-        }
-        .message.success {
-            background: rgba(34, 197, 94, 0.2);
-            border: 1px solid #22c55e;
-            color: #22c55e;
-        }
-        .message.error {
-            background: rgba(239, 68, 68, 0.2);
-            border: 1px solid #ef4444;
-            color: #ef4444;
-        }
-        .message.show {
-            display: block;
-        }
-        .back-link {
-            display: inline-block;
-            margin-top: 25px;
-            color: #888;
-            text-decoration: none;
-        }
-        .back-link:hover {
-            color: var(--f1-red, #E10600);
-        }
+        .signup-form button:hover { background: var(--f1-dark-red); }
+        .signup-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .signup-note { margin-top: 16px; color: rgba(255, 255, 255, 0.62); font-size: 0.9rem; }
+        .message { margin-top: 18px; padding: 12px 14px; border-radius: 6px; display: none; }
+        .message.success { border: 1px solid var(--positive); color: var(--positive); }
+        .message.error { border: 1px solid #ef4444; color: #ff8a8a; }
+        .message.show { display: block; }
     </style>
     <!-- Google AdSense -->
     <script>/* Defer AdSense until idle for faster first paint; literal tag retained in noscript for verification */(function(){var f=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8228873195232669';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback){window.requestIdleCallback(f,{timeout:3000});}else{window.addEventListener('load',f);}})();</script>
@@ -157,32 +88,93 @@
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="subscribe-container" id="main">
-        <div class="subscribe-icon">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-            </svg>
-        </div>
-        <h1>Subscribe to F1wow News</h1>
-        <p>Get the latest F1 news, race results, and analysis delivered to your inbox. No spam, unsubscribe anytime.</p>
-
-        <form id="subscribeForm" aria-labelledby="subscribeFormTitle">
-            <div class="form-group">
-                <label for="email" class="visually-hidden">Email address</label>
-                <input type="email" id="email" name="email" placeholder="Enter your email address" required aria-required="true" aria-describedby="emailHint">
-                <span id="emailHint" class="sr-only">We'll send you F1 news and updates</span>
-            </div>
-            <button type="submit" id="submitBtn" aria-label="Subscribe to F1 news updates">
-                <span id="btnText">Subscribe Now</span>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="brand brand-link" aria-label="F1wow News - Home">
+                <p class="brand-title">F1wow <span class="brand-accent">News</span></p>
+            </a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu" aria-expanded="false">
+                <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+                <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
             </button>
-        </form>
+            <nav class="nav" id="navMenu" aria-label="Main">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="stories.html" class="nav-link">Stories</a>
+                <a href="race-hub.html" class="nav-link">Race Hub</a>
+                <a href="championship.html" class="nav-link">Standings</a>
+                <a href="championship-calculator.html" class="nav-link">Calculator</a>
+                <a href="calendar.html" class="nav-link">Calendar</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="https://instagram.com/f1wow" target="_blank" rel="noopener" class="nav-link nav-link-social" aria-label="F1wow on Instagram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+            </nav>
+        </div>
+    </header>
 
-        <div id="message" class="message" role="alert" aria-live="polite"></div>
+    <main class="main" id="main">
+        <div class="container signup">
+            <h1 class="page-title">Race updates by email</h1>
+            <p class="page-intro">New F1wow stories in your inbox after every race weekend. No spam; unsubscribe any time.</p>
 
-        <a href="index.html" class="back-link">← Back to Home</a>
-    </div>
+            <form id="subscribeForm" class="signup-form" aria-label="Newsletter signup">
+                <label for="email" class="visually-hidden">Email address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required aria-required="true" autocomplete="email">
+                <button type="submit" id="submitBtn"><span id="btnText">Subscribe</span></button>
+            </form>
+            <div id="message" class="message" role="alert" aria-live="polite"></div>
+            <p class="signup-note">Prefer it daily? Follow <a href="https://instagram.com/f1wow" target="_blank" rel="noopener">@f1wow on Instagram</a>.</p>
+        </div>
+    </main>
 
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <p class="footer-brand">F1wow News</p>
+                    <p class="footer-tagline">Independent Formula 1 news and analysis from the <a href="https://instagram.com/f1wow" target="_blank" rel="noopener">@f1wow</a> community.</p>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-heading">Stories</p>
+                    <a href="stories.html">All stories</a>
+                    <a href="race-reports.html">Race reports</a>
+                    <a href="news.html">News</a>
+                    <a href="technical.html">Technical</a>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-heading">Season</p>
+                    <a href="race-hub.html">Race Hub</a>
+                    <a href="calendar.html">Calendar</a>
+                    <a href="championship.html">Standings</a>
+                    <a href="championship-calculator.html">Title calculator</a>
+                    <a href="drivers.html">Drivers</a>
+                    <a href="teams.html">Teams</a>
+                    <a href="how-to-watch-f1.html">How to watch</a>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-heading">Site</p>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="subscribe.html">Newsletter</a>
+                    <a href="privacy-policy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 F1wow News. An unofficial, independent fan website, not associated with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trademarks of Formula One Licensing B.V.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js?v=20261205u"></script>
     <script>
         document.getElementById('subscribeForm').addEventListener('submit', async function(e) {
             e.preventDefault();
@@ -210,15 +202,14 @@
                 if (res.ok) {
                     showMessage('Success! You\'ve been subscribed to F1wow News.', 'success');
                     btnText.textContent = 'Subscribed!';
-                    submitBtn.style.background = '#22c55e';
-                    document.getElementById('email').value = '';
+                                        document.getElementById('email').value = '';
                 } else {
                     throw new Error('Submission failed');
                 }
             } catch (error) {
                 showMessage('Something went wrong. Please try again.', 'error');
                 submitBtn.disabled = false;
-                btnText.textContent = 'Subscribe Now';
+                btnText.textContent = 'Subscribe';
             }
         });
 

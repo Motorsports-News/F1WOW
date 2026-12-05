@@ -1808,6 +1808,16 @@ async function initProfileSeasonLog() {
                 { n: tBest ? 'P' + tBest : '—', label: 'Best' },
                 { n: tDnf, label: 'DNFs' }
             ]);
+            const teamSummary = document.querySelector('.profile-body > p');
+            const roundsRun = races.filter(r => r.Results.some(x => x.Constructor.constructorId === teamId)).length;
+            if (teamSummary && roundsRun) {
+                const tPts = races.reduce((sum, r) => sum + r.Results
+                    .filter(x => x.Constructor.constructorId === teamId)
+                    .reduce((a, x) => a + parseFloat(x.points), 0), 0);
+                teamSummary.textContent = `Across ${roundsRun} rounds in 2026, the team has scored ${tPts} Grand Prix points`
+                    + (tWins ? `, with ${tWins} win${tWins !== 1 ? 's' : ''} and ${tPodiums + tWins} podium${tPodiums + tWins !== 1 ? 's' : ''}.` : tPodiums ? `, with ${tPodiums} podium${tPodiums !== 1 ? 's' : ''}.` : '.')
+                    + (tBest ? ` Best result: P${tBest}.` : '');
+            }
         }
 
         if (rows) tbody.innerHTML = rows;
@@ -1818,3 +1828,51 @@ async function initProfileSeasonLog() {
 }
 
 document.addEventListener('DOMContentLoaded', initProfileSeasonLog);
+
+// Drivers/Teams lists and team line-ups are baked at publish time; refresh points,
+// positions and order from the live standings so they never show last summer's numbers.
+async function initLiveRosters() {
+    const driverCards = [...document.querySelectorAll('a.roster-card[href^="driver-"], a.lineup-card[href^="driver-"]')];
+    const teamCards = [...document.querySelectorAll('a.roster-card[href^="team-"]')];
+    const idOf = (a, prefix) => decodeURIComponent(a.getAttribute('href').slice(prefix.length).replace(/\.html$/, ''));
+    const setPts = (card, pts) => {
+        const r = card.querySelector('.roster-pts');
+        if (r && r.firstChild) r.firstChild.nodeValue = pts;
+        const l = card.querySelector('.lineup-pts');
+        if (l) l.textContent = pts + ' pts';
+    };
+    const apply = (cards, prefix, table, key) => {
+        const byId = new Map(table.map(row => [row[key], row]));
+        cards.forEach(card => {
+            const row = byId.get(idOf(card, prefix));
+            if (!row) return;
+            setPts(card, row.points);
+            const pos = card.querySelector('.roster-pos');
+            if (pos) pos.textContent = row.position;
+            card.dataset.pos = row.position;
+        });
+        const grid = cards[0] && cards[0].closest('.roster-grid');
+        if (grid) {
+            [...grid.querySelectorAll('a.roster-card')]
+                .sort((a, b) => (parseInt(a.dataset.pos) || 99) - (parseInt(b.dataset.pos) || 99))
+                .forEach(c => grid.appendChild(c));
+        }
+    };
+    try {
+        if (driverCards.length) {
+            const d = await cachedJson(`${API_BASE}/${CURRENT_YEAR}/driverstandings.json`);
+            const rows = (d?.MRData?.StandingsTable?.StandingsLists?.[0]?.DriverStandings || [])
+                .map(x => ({ id: x.Driver.driverId, position: x.position, points: x.points }));
+            apply(driverCards, 'driver-', rows, 'id');
+        }
+        if (teamCards.length) {
+            const t = await cachedJson(`${API_BASE}/${CURRENT_YEAR}/constructorstandings.json`);
+            const rows = (t?.MRData?.StandingsTable?.StandingsLists?.[0]?.ConstructorStandings || [])
+                .map(x => ({ id: x.Constructor.constructorId, position: x.position, points: x.points }));
+            apply(teamCards, 'team-', rows, 'id');
+        }
+    } catch (e) {
+        // baked numbers from the last publish remain
+    }
+}
+document.addEventListener('DOMContentLoaded', initLiveRosters);

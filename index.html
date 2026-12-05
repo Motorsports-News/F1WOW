@@ -57,7 +57,7 @@
     </script>
 
     <link rel="icon" type="image/svg+xml" href="favicon1.svg">
-    <link rel="stylesheet" href="styles.css?v=20261205t">
+    <link rel="stylesheet" href="styles.css?v=20261205x">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap"></noscript>
@@ -251,6 +251,7 @@
                 </svg>
             </button>
             <nav class="nav" id="navMenu" aria-label="Main">
+                <a href="index.html" class="nav-link" aria-current="page">Home</a>
                 <a href="stories.html" class="nav-link">Stories</a>
                 <a href="race-hub.html" class="nav-link">Race Hub</a>
                 <a href="championship.html" class="nav-link">Standings</a>
@@ -406,8 +407,10 @@
         <section class="subscribe-section">
             <div class="container">
                     <div class="subscribe-content">
-                        <h2>Race updates by email</h2>
-                        <p>New F1wow stories in your inbox. No spam; unsubscribe any time.</p>
+                        <div class="subscribe-copy">
+                            <h2>Race updates by email</h2>
+                            <p>New F1wow stories in your inbox. No spam; unsubscribe any time.</p>
+                        </div>
                         <form class="subscribe-form" onsubmit="handleSubscribe(event)" aria-labelledby="subscribeFormTitle">
                             <div class="subscribe-input-group">
                                 <label for="subscribeEmail" class="visually-hidden">Email address</label>
@@ -475,7 +478,7 @@
 
     <script>/* Release hero animations after the first frame has painted */
     requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove('hero-paused');});});</script>
-    <script src="script.js?v=20261205m"></script>
+    <script src="script.js?v=20261205u"></script>
     <script src="js/homepage-tracker.js"></script>
     <script>
         // Hero 3D parallax tilt

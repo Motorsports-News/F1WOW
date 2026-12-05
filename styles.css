@@ -5592,3 +5592,197 @@ main .article-full .article-category, .race-strip-label, .hero-badge { color: va
 }
 /* Team-radio label in race articles: readable red type, not a tinted pill */
 main .dz-radio-tag { color: var(--red-text); background: none; padding: 0; font-size: 0.8rem; letter-spacing: 0.06em; }
+
+/* ============================================================
+   PROFILES & ROSTERS (2026-12-05): driver/team pages and the
+   Drivers/Teams lists get the same quiet, typographic system.
+   ============================================================ */
+.profile-hero { padding: 40px 0 32px; }
+.profile-hero::before { display: none; }
+.profile-num { display: none; }
+.profile-kicker { font-size: 1rem; letter-spacing: 0; }
+.profile-stats { gap: 0; }
+.profile-stat {
+    background: none;
+    border: none;
+    border-radius: 0;
+    min-width: 0;
+    padding: 0 28px 0 0;
+    margin-right: 28px;
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+.profile-stat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+.ps-num { font-size: 2.6rem; }
+.ps-label { text-transform: none; letter-spacing: 0; font-size: 0.9rem; color: rgba(255, 255, 255, 0.62); }
+
+/* body shares the hero's left edge */
+.container.profile-body { max-width: 1440px; padding: 34px clamp(20px, 3vw, 48px) 10px; }
+.profile-body > * { max-width: 900px; }
+.profile-body > p { max-width: 70ch; }
+
+.log-chips { gap: 0; margin: 4px 0 18px; }
+.log-chip {
+    background: none;
+    border: none;
+    border-radius: 0;
+    min-width: 0;
+    padding: 0 22px 0 0;
+    margin-right: 22px;
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+.log-chip:last-child { border-right: none; margin-right: 0; }
+.log-chip span { text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
+
+.lineup-card { border-radius: 8px; background: transparent; }
+.lineup-card:hover { transform: none; }
+
+/* Drivers / Teams lists: standings-style rows with a team-colour bar */
+.roster-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 900px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.roster-card {
+    grid-template-columns: 30px 4px 44px minmax(0, 1fr) auto;
+    column-gap: 14px;
+    row-gap: 2px;
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0;
+    padding: 14px 0;
+}
+.roster-card::before {
+    content: '';
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 4px;
+    height: 30px;
+    border-radius: 2px;
+    background: var(--team, var(--f1-red));
+}
+.roster-card:hover { transform: none; border-color: rgba(255, 255, 255, 0.08); }
+.roster-card:hover .roster-name { color: var(--red-text); }
+.roster-pos { grid-column: 1; grid-row: 1 / span 2; color: rgba(255, 255, 255, 0.62); }
+.roster-num { grid-column: 3; grid-row: 1 / span 2; font-size: 1.25rem; }
+.roster-name { grid-column: 4; grid-row: 1; transition: color 0.2s ease; }
+.roster-team { grid-column: 4; grid-row: 2; }
+.roster-pts { grid-column: 5; grid-row: 1 / span 2; font-size: 1.3rem; }
+@media (max-width: 600px) {
+    .roster-card { grid-template-columns: 24px 4px 34px minmax(0, 1fr) auto; column-gap: 10px; }
+    .profile-stat { padding-right: 18px; margin-right: 18px; }
+    .ps-num { font-size: 2.1rem; }
+}
+/* Breadcrumb follows the page's own column: article pages keep the 900px reading column,
+   everything else (profiles, lists, guides) aligns with the site container edge */
+main:not(:has(.article-full)) > .breadcrumb {
+    max-width: 1440px;
+    padding-left: clamp(20px, 3vw, 48px);
+    padding-right: clamp(20px, 3vw, 48px);
+}
+
+/* Race Hub (2026-12-05): event title sized as a page title, podium as quiet type */
+#hubTitle { font-size: clamp(2.6rem, 6vw, 4.4rem); }
+.hub-podium-item { background: none; border: none; border-top: 1px solid rgba(255, 255, 255, 0.14); border-radius: 0; padding: 14px 0 0; }
+.hub-podium-item.pos-1 { border-color: rgba(255, 255, 255, 0.14); }
+.hub-podium-pos { font-size: 1.6rem; color: var(--red-text); }
+.hub-podium-item.pos-1 .hub-podium-pos { color: var(--f1-white); }
+.hub-podium-name { font-size: 1.1rem; }
+
+/* Profiles & roster lists, round 2 (2026-12-05): a centred 900px column like the
+   articles, no summary paragraph, links as one quiet text row. */
+main:has(.profile-hero) > .breadcrumb,
+main:has(.roster-grid) > .breadcrumb {
+    max-width: 900px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+.profile-hero > .container,
+.container.profile-body,
+main:has(.roster-grid) > .container {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+.container.profile-body { padding-top: 32px; }
+.profile-subhead { margin-top: 0; }
+.profile-links { gap: 22px; margin-top: 26px; }
+.profile-links .quick-nav-btn,
+.profile-links .quick-nav-btn.primary {
+    background: none;
+    border: none;
+    padding: 4px 0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    text-decoration: underline !important;
+    text-decoration-color: var(--f1-red) !important;
+    text-underline-offset: 4px;
+}
+.profile-links .quick-nav-btn:hover { color: var(--red-text) !important; }
+.roster-grid { max-width: none; }
+
+/* Homepage newsletter (2026-12-05): one quiet line, not a red block */
+.subscribe-section {
+    margin-top: 64px;
+    padding: 28px 0;
+    background: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: none;
+    text-align: left;
+}
+.subscribe-section .subscribe-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    flex-wrap: wrap;
+    max-width: none;
+    margin: 0;
+}
+.subscribe-copy h2 {
+    margin: 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+}
+.subscribe-copy p { margin: 4px 0 0; color: var(--text-muted); font-size: 0.95rem; }
+.subscribe-section .subscribe-form { flex: 0 1 440px; margin: 0; }
+.subscribe-section .subscribe-input-group {
+    display: flex;
+    gap: 8px;
+    max-width: none;
+    background: none;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+}
+.subscribe-section .subscribe-input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+}
+.subscribe-section .subscribe-btn {
+    padding: 11px 20px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 6px;
+    color: var(--f1-white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    box-shadow: none;
+}
+.subscribe-section .subscribe-btn:hover { border-color: var(--f1-white); background: transparent; transform: none; }
+.subscribe-section .subscribe-btn .btn-icon { display: none; }
