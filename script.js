@@ -19,8 +19,19 @@ async function cachedJson(url, ttlMs = 5 * 60 * 1000) {
         if (hit && Date.now() - hit.t < ttlMs) return hit.d;
     } catch (e) { /* corrupt entry — refetch */ }
     try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error('API request failed (' + res.status + '): ' + url);
+        // Jolpica allows ~4 requests/second; a refused request (429, often surfacing as a CORS
+        // error) is retried after a short back-off instead of failing the whole page.
+        let res, lastErr;
+        for (let attempt = 0; attempt < 3; attempt++) {
+            if (attempt) await new Promise(r => setTimeout(r, 700 * attempt));
+            try {
+                res = await fetch(url);
+                if (res.ok) break;
+                lastErr = new Error('API request failed (' + res.status + '): ' + url);
+                if (res.status !== 429 && res.status < 500) break;
+            } catch (e) { lastErr = e; res = null; }
+        }
+        if (!res || !res.ok) throw lastErr || new Error('API request failed: ' + url);
         const data = await res.json();
         try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: data })); } catch (e) { /* storage full */ }
         return data;
@@ -82,7 +93,12 @@ const teamLogos = {
     'Audi': 'logo-aud',
     'Haas F1 Team': 'logo-haas',
     'Haas': 'logo-haas',
-    'Cadillac': 'logo-cad'
+    'Cadillac': 'logo-cad',
+    // names as the live results feed spells them
+    'Red Bull': 'logo-rbr',
+    'RB F1 Team': 'logo-rbt',
+    'Alpine F1 Team': 'logo-alp',
+    'Cadillac F1 Team': 'logo-cad'
 };
 
 // Team short names for display
@@ -442,28 +458,6 @@ function initBackToTop() {
     });
 }
 
-// Scroll Animations (Fade In)
-function initScrollAnimations() {
-    const fadeElements = document.querySelectorAll('.article-preview-card, .standings-card, .schedule-card, .section-header');
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible', 'fade-in');
-            }
-        });
-    }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    });
-
-    fadeElements.forEach((el, index) => {
-        el.classList.add('fade-in');
-        el.classList.add(`stagger-${(index % 5) + 1}`);
-        observer.observe(el);
-    });
-}
-
 // Search functionality
 function initSearch() {
     const searchInput = document.getElementById('searchInput');
@@ -632,7 +626,7 @@ function startCountdown() {
         const countdownEl = document.getElementById('countdown');
         if (!nextRaceDate) return;
 
-        if (raceNameEl) raceNameEl.textContent = `Next race: ${nextRaceName}`;
+        if (raceNameEl) raceNameEl.textContent = nextRaceName;
 
         const distance = nextRaceDate.getTime() - Date.now();
         if (distance < 0) {
@@ -771,7 +765,6 @@ document.addEventListener('DOMContentLoaded', () => {
     startCountdown();
     initSearch();
     initBackToTop();
-    initScrollAnimations();
     initCategoryTabs();
     initChampionshipGraph();
     initSubscribeForms();
@@ -1688,22 +1681,17 @@ document.addEventListener('DOMContentLoaded', initChampionshipBand);
 // ============================================
 async function fetchMergedSeasonResults() {
     const LIMIT = 100;
-    // The first page is the only one that has to happen before anything else,
-    // since it's the only way to learn how many total pages exist. Every page
-    // after that has a known, independent offset, so they can all be fetched
-    // in parallel instead of one page waiting on the last - merging by round
-    // (below) doesn't care what order the pages arrive in.
+    // The first page tells us how many pages exist; merging by round (below)
+    // stitches together races that are split across page boundaries.
     const first = await cachedJson(`${API_BASE}/${CURRENT_YEAR}/results.json?limit=${LIMIT}&offset=0`);
     const total = parseInt(first.MRData.total);
     const races = [...(first.MRData.RaceTable?.Races || [])];
 
-    const remainingOffsets = [];
-    for (let offset = LIMIT; offset < total; offset += LIMIT) remainingOffsets.push(offset);
-    if (remainingOffsets.length) {
-        const pages = await Promise.all(
-            remainingOffsets.map(offset => cachedJson(`${API_BASE}/${CURRENT_YEAR}/results.json?limit=${LIMIT}&offset=${offset}`))
-        );
-        pages.forEach(data => races.push(...(data.MRData.RaceTable?.Races || [])));
+    // One page at a time: firing every page in parallel trips Jolpica's per-second limit,
+    // and one refused page used to throw the whole season back to the stale fallback.
+    for (let offset = LIMIT; offset < total; offset += LIMIT) {
+        const data = await cachedJson(`${API_BASE}/${CURRENT_YEAR}/results.json?limit=${LIMIT}&offset=${offset}`);
+        races.push(...(data.MRData.RaceTable?.Races || []));
     }
 
     const merged = new Map();

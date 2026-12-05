@@ -12,7 +12,7 @@
     <meta property="og:description" content="Latest Formula 1 news - driver moves, team developments and paddock stories.">
     <meta property="og:image" content="https://f1wownews.com/og-default.jpg">
     <meta property="og:site_name" content="F1wow News">
-    <link rel="stylesheet" href="styles.css?v=20261205b">
+    <link rel="stylesheet" href="styles.css?v=20261205t">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap"></noscript>
@@ -41,7 +41,6 @@
         <div class="container">
             <a href="index.html" class="brand brand-link" aria-label="F1wow News - Home">
                 <p class="brand-title">F1wow <span class="brand-accent">News</span></p>
-                <span class="subtitle">Powered by F1wow</span>
             </a>
             <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu" aria-expanded="false">
                 <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -54,8 +53,12 @@
                     <line x1="6" y1="6" x2="18" y2="18"/>
                 </svg>
             </button>
-            <nav class="nav" id="navMenu">
-                <a href="index.html" class="nav-link">Home</a>
+            <nav class="nav" id="navMenu" aria-label="Main">
+                <a href="stories.html" class="nav-link" aria-current="page">Stories</a>
+                <a href="race-hub.html" class="nav-link">Race Hub</a>
+                <a href="championship.html" class="nav-link">Standings</a>
+                <a href="championship-calculator.html" class="nav-link">Calculator</a>
+                <a href="calendar.html" class="nav-link">Calendar</a>
                 <a href="about.html" class="nav-link">About</a>
                 <a href="https://instagram.com/f1wow" target="_blank" rel="noopener" class="nav-link nav-link-social" aria-label="F1wow on Instagram">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
@@ -67,10 +70,8 @@
     <main class="main" id="main">
         <div class="container">
             <section class="latest-news-section" style="padding-top: 40px;">
-                <div class="section-header">
-                    <h2>F1 News</h2>
-                </div>
-                <p class="hub-intro" style="color:var(--text-muted);line-height:1.75;max-width:820px;margin:0 0 30px;font-size:1.02rem;">The latest Formula 1 news and analysis, updated throughout the season. From race results and championship shifts to the driver market, calendar changes and the technical rulebook, this is where every F1wow story lands &mdash; with the context that turns a headline into the full picture. Browse the most recent reports below, and for the numbers behind the news, visit our <a href="championship.html">championship standings</a> and <a href="calendar.html">race calendar</a>.</p>
+                <h1 class="page-title">F1 News</h1>
+                <p class="page-intro">Driver moves, team changes and paddock stories from the 2026 season, newest first.</p>
                 <div class="articles-grid">
 <!-- BUILD:GRID:START -->
                     <a href="verstappen-red-bull-2030-contract-stats.html" class="article-preview-card" data-category="news">
@@ -79,7 +80,7 @@
                                 <span class="preview-category">Breaking News</span>
                                 <span class="preview-date">August 20, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Verstappen Stays to 2030: His Red Bull Legacy in Numbers</h3>
+                            <h2 class="article-preview-title">Verstappen Stays to 2030: His Red Bull Legacy in Numbers</h2>
                             <p class="article-preview-excerpt">Max Verstappen will remain at Red Bull Racing until the end of 2030 - the full stat wall: 71 wins, 131 podiums, 64 poles, four titles, and every Red Bull high.</p>
                         </div>
                     </a>
@@ -89,7 +90,7 @@
                                 <span class="preview-category">Stat Attack</span>
                                 <span class="preview-date">August 18, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Leclerc: The Only 20-Pole Driver Never to Be Champion</h3>
+                            <h2 class="article-preview-title">Leclerc: The Only 20-Pole Driver Never to Be Champion</h2>
                             <p class="article-preview-excerpt">A stat graphic from F1GuyDan lays it bare: 14 of the 15 drivers with more than 20 pole positions became world champion - Charles Leclerc is the only one who has not. The full club table, his 34 poles and 9 wins, and what 2026 says about his odds.</p>
                         </div>
                     </a>
@@ -99,7 +100,7 @@
                                 <span class="preview-category">Ferrari</span>
                                 <span class="preview-date">August 13, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Ferrari's Monza ADUO Engine Worth 'At Least 15 HP'</h3>
+                            <h2 class="article-preview-title">Ferrari's Monza ADUO Engine Worth 'At Least 15 HP'</h2>
                             <p class="article-preview-excerpt">Ferrari's Monza-bound ADUO engine upgrade is worth at least 15 horsepower, Italian outlet AutoRacer reports - combining an upgraded combustion engine, a redesigned turbocharger and a new Shell fuel as the Scuderia maps a three-race plan from Zandvoort to Austin.</p>
                         </div>
                     </a>
@@ -109,7 +110,7 @@
                                 <span class="preview-category">Cadillac</span>
                                 <span class="preview-date">August 12, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Budkowski Replaces Lowdon as Cadillac Team Principal</h3>
+                            <h2 class="article-preview-title">Budkowski Replaces Lowdon as Cadillac Team Principal</h2>
                             <p class="article-preview-excerpt">Cadillac has replaced founding team principal Graeme Lowdon with former Alpine executive director Marcin Budkowski - an engineer whose CV runs through Ferrari, McLaren, the FIA and Alpine - days before Formula 1 resumes at Zandvoort.</p>
                         </div>
                     </a>
@@ -119,7 +120,7 @@
                                 <span class="preview-category">Driver Market</span>
                                 <span class="preview-date">August 11, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Sainz to Red Bull, Perez to Williams: The 2027 Domino</h3>
+                            <h2 class="article-preview-title">Sainz to Red Bull, Perez to Williams: The 2027 Domino</h2>
                             <p class="article-preview-excerpt">Two @f1wow posts form one story: Sainz has reportedly contacted Red Bull over a Williams escape clause for top teams, and Perez's Cadillac frustration could open a Williams switch - but only if Sainz leaves first.</p>
                         </div>
                     </a>
@@ -129,7 +130,7 @@
                                 <span class="preview-category">Upgrade Watch</span>
                                 <span class="preview-date">August 10, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Ferrari 2026 Upgrade Plan: Zandvoort to Monza</h3>
+                            <h2 class="article-preview-title">Ferrari 2026 Upgrade Plan: Zandvoort to Monza</h2>
                             <p class="article-preview-excerpt">A floor upgrade at Zandvoort, an ADUO 2 turbo engine at Monza, a fourth package in autumn, and 2027 engine work - Ferrari's roadmap to close a 72-point gap to Mercedes.</p>
                         </div>
                     </a>
@@ -139,7 +140,7 @@
                                 <span class="preview-category">Stat Attack</span>
                                 <span class="preview-date">August 5, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Highest Win Percentage in an F1 Season: The All-Time Top 10</h3>
+                            <h2 class="article-preview-title">Highest Win Percentage in an F1 Season: The All-Time Top 10</h2>
                             <p class="article-preview-excerpt">Verstappen's 2023 romp tops the all-time single-season win percentage list at 86.36% (19/22), ahead of Ascari (1952) and Schumacher (2004) - the full top 10 and the story behind each.</p>
                         </div>
                     </a>
@@ -149,7 +150,7 @@
                                 <span class="preview-category">News</span>
                                 <span class="preview-date">August 4, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Barcelona and Imola Push for 2027 F1 Return as Testing Becomes the Prize</h3>
+                            <h2 class="article-preview-title">Barcelona and Imola Push for 2027 F1 Return as Testing Becomes the Prize</h2>
                             <p class="article-preview-excerpt">Barcelona and Imola are negotiating a 2027 F1 comeback, with Barcelona favourite to host pre-season testing if Bahrain cannot go ahead amid Middle East uncertainty.</p>
                         </div>
                     </a>
@@ -159,7 +160,7 @@
                                 <span class="preview-category">Driver Market</span>
                                 <span class="preview-date">July 31, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">F1 2026 Silly Season: Every Driver Market Storyline During the Summer Break</h3>
+                            <h2 class="article-preview-title">F1 2026 Silly Season: Every Driver Market Storyline During the Summer Break</h2>
                             <p class="article-preview-excerpt">Verstappen's Red Bull future settled, Cadillac's two new seats, Red Bull's second-seat cliffhanger and the Hamilton-Ferrari extension - everything moving in F1's 2026 driver market during the break.</p>
                         </div>
                     </a>
@@ -169,7 +170,7 @@
                                 <span class="preview-category">Mid-Season Review</span>
                                 <span class="preview-date">July 27, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">F1 2026 Mid-Season Review: Antonelli's Six-Win Rampage at the Break</h3>
+                            <h2 class="article-preview-title">F1 2026 Mid-Season Review: Antonelli's Six-Win Rampage at the Break</h2>
                             <p class="article-preview-excerpt">At the 2026 summer break, Mercedes' Kimi Antonelli leads by 50 points with six wins from eleven rounds - we analyse the title fight, the constructors, and the run-in.</p>
                         </div>
                     </a>
@@ -179,7 +180,7 @@
                                 <span class="preview-category">Breaking</span>
                                 <span class="preview-date">July 26, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Hamilton Handed Three-Place Grid Penalty for Impeding Piastri at Hungarian GP</h3>
+                            <h2 class="article-preview-title">Hamilton Handed Three-Place Grid Penalty for Impeding Piastri at Hungarian GP</h2>
                             <p class="article-preview-excerpt">Lewis Hamilton drops from second to fifth on the Hungarian GP grid after a three-place penalty for impeding Oscar Piastri in Q3 - promoting Leclerc to the front row alongside Norris.</p>
                         </div>
                     </a>
@@ -189,7 +190,7 @@
                                 <span class="preview-category">News</span>
                                 <span class="preview-date">July 26, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">India Recognises FMSCI as National Sports Federation in Major Motorsport Push</h3>
+                            <h2 class="article-preview-title">India Recognises FMSCI as National Sports Federation in Major Motorsport Push</h2>
                             <p class="article-preview-excerpt">India's Sports Ministry has provisionally granted National Sports Federation status to the FMSCI - a landmark step formalising motorsport governance as the country chases an F1 return by 2028.</p>
                         </div>
                     </a>
@@ -199,7 +200,7 @@
                                 <span class="preview-category">News</span>
                                 <span class="preview-date">July 26, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Malaysia Confirmed: Sepang Returns to the F1 Calendar for 2026</h3>
+                            <h2 class="article-preview-title">Malaysia Confirmed: Sepang Returns to the F1 Calendar for 2026</h2>
                             <p class="article-preview-excerpt">Formula 1 and the FIA have confirmed Malaysia returns at Sepang on October 2-4, 2026 - between Azerbaijan and Singapore, officially the Gulf Air Bahrain Grand Prix.</p>
                         </div>
                     </a>
@@ -209,7 +210,7 @@
                                 <span class="preview-category">Stat Attack</span>
                                 <span class="preview-date">July 23, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Comeback Kings of 2026: The Biggest Position Gains of the Season</h3>
+                            <h2 class="article-preview-title">Comeback Kings of 2026: The Biggest Position Gains of the Season</h2>
                             <p class="article-preview-excerpt">Isack Hadjar's 15-place charge at Spa leads the 2026 comeback leaderboard. The full ranking of the season's biggest single-race position gains, with stat credit to @f1guydan.</p>
                         </div>
                     </a>
@@ -219,7 +220,7 @@
                                 <span class="preview-category">Breaking News</span>
                                 <span class="preview-date">April 9, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Gianpiero Lambiase to Join McLaren from 2028 in Shock F1 Move</h3>
+                            <h2 class="article-preview-title">Gianpiero Lambiase to Join McLaren from 2028 in Shock F1 Move</h2>
                             <p class="article-preview-excerpt">Max Verstappen's race engineer set to switch teams in stunning personnel move that could reshape Formula 1's competitive landscape...</p>
                         </div>
                     </a>
@@ -229,7 +230,7 @@
                                 <span class="preview-category">Team Announcement</span>
                                 <span class="preview-date">March 21, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">VCARB Unveils Stunning Spring Edition Livery for Japanese Grand Prix</h3>
+                            <h2 class="article-preview-title">VCARB Unveils Stunning Spring Edition Livery for Japanese Grand Prix</h2>
                             <p class="article-preview-excerpt">Visa Cash App Racing Bulls F1 Team embraces Japanese culture with cherry blossom-inspired special livery for Suzuka...</p>
                         </div>
                     </a>
@@ -239,7 +240,7 @@
                                 <span class="preview-category">Breaking News</span>
                                 <span class="preview-date">March 20, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Jonathan Wheatley Departs Audi F1 Team with Immediate Effect</h3>
+                            <h2 class="article-preview-title">Jonathan Wheatley Departs Audi F1 Team with Immediate Effect</h2>
                             <p class="article-preview-excerpt">Audi F1 team undergoes sudden leadership change as Wheatley leaves and Mattia Binotto assumes Team Principal role...</p>
                         </div>
                     </a>
@@ -249,7 +250,7 @@
                                 <span class="preview-category">News</span>
                                 <span class="preview-date">March 19, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Unwanted Record For Oscar Piastri: First Driver with Two Consecutive Season-Opening DNS</h3>
+                            <h2 class="article-preview-title">Unwanted Record For Oscar Piastri: First Driver with Two Consecutive Season-Opening DNS</h2>
                             <p class="article-preview-excerpt">The McLaren driver makes Formula 1 history for all the wrong reasons after back-to-back Did Not Start results to begin the 2026 season...</p>
                         </div>
                     </a>
@@ -259,7 +260,7 @@
                                 <span class="preview-category">Race Preview</span>
                                 <span class="preview-date">March 18, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Japanese Grand Prix 2026: Everything You Need to Know</h3>
+                            <h2 class="article-preview-title">Japanese Grand Prix 2026: Everything You Need to Know</h2>
                             <p class="article-preview-excerpt">Complete guide to the 2026 Japanese Grand Prix at Suzuka Circuit. Track info, championship standings, key storylines, and what to expect from Round 3...</p>
                         </div>
                     </a>
@@ -269,7 +270,7 @@
                                 <span class="preview-category">F1 Calendar</span>
                                 <span class="preview-date">March 16, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Formula 1 Faces 33-Day Break: Japan to Miami Gap Explained</h3>
+                            <h2 class="article-preview-title">Formula 1 Faces 33-Day Break: Japan to Miami Gap Explained</h2>
                             <p class="article-preview-excerpt">F1 will have a 33-day break from Japanese GP to Miami GP - one week longer than the typical summer break due to cancelled races...</p>
                         </div>
                     </a>
@@ -279,7 +280,7 @@
                                 <span class="preview-category">Breaking News</span>
                                 <span class="preview-date">March 16, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">F1 Announces Cancellation of Bahrain and Saudi Arabian GPs</h3>
+                            <h2 class="article-preview-title">F1 Announces Cancellation of Bahrain and Saudi Arabian GPs</h2>
                             <p class="article-preview-excerpt">Formula 1 officially announces cancellation of Bahrain and Saudi Arabian GPs due to unforeseen regional circumstances...</p>
                         </div>
                     </a>
@@ -289,7 +290,7 @@
                                 <span class="preview-category">Race Report</span>
                                 <span class="preview-date">March 15, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Alonso Retires from Chinese GP: 'I Couldn't Feel My Hands'</h3>
+                            <h2 class="article-preview-title">Alonso Retires from Chinese GP: 'I Couldn't Feel My Hands'</h2>
                             <p class="article-preview-excerpt">Severe vibrations force Aston Martin driver out of Chinese Grand Prix as Alonso questions team's "artificial" measures...</p>
                         </div>
                     </a>
@@ -299,7 +300,7 @@
                                 <span class="preview-category">News</span>
                                 <span class="preview-date">March 15, 2026</span>
                             </div>
-                            <h3 class="article-preview-title">Verstappen Criticizes 2026 F1 Cars: 'It's a Joke'</h3>
+                            <h2 class="article-preview-title">Verstappen Criticizes 2026 F1 Cars: 'It's a Joke'</h2>
                             <p class="article-preview-excerpt">Max Verstappen launches scathing attack on new 2026 regulations, calling the future of F1 'a joke' after Chinese GP...</p>
                         </div>
                     </a>
@@ -314,42 +315,41 @@
             <div class="footer-grid">
                 <div class="footer-col">
                     <p class="footer-brand">F1wow News</p>
-                    <p class="footer-tagline">Independent Motorsports news &amp; analysis, powered by the @f1wow community.</p>
+                    <p class="footer-tagline">Independent Formula 1 news and analysis from the <a href="https://instagram.com/f1wow" target="_blank" rel="noopener">@f1wow</a> community.</p>
                 </div>
                 <div class="footer-col">
-                    <p class="footer-heading">Explore</p>
-                    <a href="index.html">Home</a>
+                    <p class="footer-heading">Stories</p>
+                    <a href="stories.html">All stories</a>
+                    <a href="race-reports.html">Race reports</a>
+                    <a href="news.html">News</a>
+                    <a href="technical.html">Technical</a>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-heading">Season</p>
                     <a href="race-hub.html">Race Hub</a>
-                    <a href="calendar.html">Race Calendar</a>
+                    <a href="calendar.html">Calendar</a>
                     <a href="championship.html">Standings</a>
-                    <a href="championship-calculator.html">Championship Calculator</a>
+                    <a href="championship-calculator.html">Title calculator</a>
                     <a href="drivers.html">Drivers</a>
                     <a href="teams.html">Teams</a>
-                    <a href="how-to-watch-f1.html">Watch F1</a>
-                    <a href="race-reports.html">Race Reports</a>
-                    <a href="news.html">F1 News</a>
-                    <a href="technical.html">Technical</a>
-                    <a href="subscribe.html">Newsletter</a>
+                    <a href="how-to-watch-f1.html">How to watch</a>
                 </div>
                 <div class="footer-col">
                     <p class="footer-heading">Site</p>
-                    <a href="about.html">About Us</a>
+                    <a href="about.html">About</a>
                     <a href="contact.html">Contact</a>
-                    <a href="privacy-policy.html">Privacy Policy</a>
-                    <a href="terms.html">Terms of Use</a>
+                    <a href="subscribe.html">Newsletter</a>
+                    <a href="privacy-policy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
                     <a href="disclaimer.html">Disclaimer</a>
-                </div>
-                <div class="footer-col">
-                    <p class="footer-heading">Follow</p>
-                    <a href="https://instagram.com/f1wow" target="_blank" rel="noopener">Instagram @f1wow</a>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 F1wow News. This is an unofficial, independent fan website and is not associated with Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trademarks of Formula One Licensing B.V.</p>
+                <p>&copy; 2026 F1wow News. An unofficial, independent fan website, not associated with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trademarks of Formula One Licensing B.V.</p>
             </div>
         </div>
     </footer>
 
-    <script src="script.js?v=20261205b"></script>
+    <script src="script.js?v=20261205m"></script>
 </body>
 </html>

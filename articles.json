@@ -10,7 +10,8 @@
       "badge": "Maiden Pole",
       "driver": "Pierre Gasly",
       "event": "Italian GP 2026",
-      "featuredTitle": "190 Races: Pierre Gasly Takes His First F1 Pole at Monza"
+      "featuredTitle": "190 Races: Pierre Gasly Takes His First F1 Pole at Monza",
+      "visualAlt": "Chart of every race in Pierre Gasly's career by starting position, ending with his first pole at Monza in 2026"
     },
     {
       "slug": "ferrari-monza-upgrade-2026-italian-gp.html",
@@ -34,7 +35,8 @@
       "badge": "219 Races",
       "driver": "Max Verstappen",
       "event": "Dutch GP 2026",
-      "featuredTitle": "219 Races Without Crashing Alone: The Full Verstappen Record"
+      "featuredTitle": "219 Races Without Crashing Alone: The Full Verstappen Record",
+      "visualAlt": "Dot grid of Max Verstappen's races from 2015 to 2026, from his last unforced crash at Monaco 2016 to Zandvoort 2026"
     },
     {
       "slug": "dutch-gp-2026-race.html",
@@ -46,7 +48,8 @@
       "badge": "Two Wins in a Row",
       "driver": "Lando Norris",
       "event": "Dutch GP 2026",
-      "featuredTitle": "Two From Two: Norris Rules Zandvoort as Verstappen's Home Race Ends in the Wall"
+      "featuredTitle": "Two From Two: Norris Rules Zandvoort as Verstappen's Home Race Ends in the Wall",
+      "visualAlt": "Grid-to-finish chart of the 2026 Dutch Grand Prix: Norris wins from pole, Verstappen out from seventh"
     },
     {
       "slug": "belgian-gp-2026.html",
@@ -93,7 +96,8 @@
       "excerpt": "Visa Cash App Racing Bulls F1 Team embraces Japanese culture with cherry blossom-inspired special livery for Suzuka...",
       "date": "2026-03-21",
       "category": "news",
-      "label": "Team Announcement"
+      "label": "Team Announcement",
+      "visualAlt": "Racing Bulls' spring-edition livery for the 2026 Japanese Grand Prix"
     },
     {
       "slug": "wheatley-departs-audi-f1.html",
@@ -277,7 +281,8 @@
       "featuredTitle": "F1 2026 Regulations Explained: Inside the New Generation of Cars",
       "badge": "2026 Rules",
       "driver": "",
-      "event": "2026 Regulations"
+      "event": "2026 Regulations",
+      "visualAlt": "Cutaway illustration of the 2026 Formula 1 car"
     },
     {
       "slug": "f1-2026-silly-season-driver-market.html",
@@ -324,7 +329,8 @@
       "label": "Technical Explainer",
       "featuredTitle": "How F1 Points Work in 2026: The Interactive Guide",
       "badge": "Explainer",
-      "event": "F1 Scoring Rules"
+      "event": "F1 Scoring Rules",
+      "visualAlt": "Bar chart of Grand Prix points for first to tenth place: 25, 18, 15, 12, 10, 8, 6, 4, 2, 1"
     },
     {
       "slug": "ferrari-2026-upgrade-roadmap.html",
