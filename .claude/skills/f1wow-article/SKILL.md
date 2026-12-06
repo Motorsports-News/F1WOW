@@ -106,6 +106,7 @@ visualAlt (real description of that chart)`. The generator picks lists/tables ba
 7. Append a dated entry to `PRODUCTION_AUDIT_2026-07-18.md` (untracked) and update this skill's changelog.
 
 ## 6. Traps (hard-won)
+- SEO head: `<title>` ≤60 chars (before " - F1wow News"), description ≤160, and `article:published_time` = JSON-LD datePublished = visible date. Cloning a shell copied the old article's published_time (Sep 5) into two December articles — article_kit.meta() now sets it and asserts lengths. Fix existing pages with `scripts/fix-seo-meta.py`. Kit smoke test writes `scratch-kit-test.html` in the site root: DELETE it before `npm run publish` or it lands in the sitemap.
 - Share card (og-<slug>.jpg) is built by `scripts/gen-og-cards.py` during `npm run publish`: headline (uppercase, Bahnschrift Bold Condensed) on the left, the article's `images/lead/<slug>.jpg` chart on the right. So the lead visual must exist BEFORE `npm run publish`, or the card falls back to text-only. Apps cache previews per URL: to force a fresh preview on an already-shared link, share `<url>?v=2`.
 - Any styles.css / script.js change → bump `?v=` in ALL html files (sed), including new untracked pages.
 - Python `str.replace('', x)` with an empty search string corrupts the whole file (styles.css became 100 MB on
@@ -116,6 +117,7 @@ visualAlt (real description of that chart)`. The generator picks lists/tables ba
 - Homepage lead without a visual renders as a narrow text column — always provide one.
 
 ## Changelog
+- 2026-12-06 — SEO audit: fixed wrong published_time + over-long titles/descriptions on the two new articles; kit now enforces them.
 - 2026-12-06 — Share cards redesigned: condensed headline + article chart (owner: "thumbnail is just write up").
 - 2026-12-06 — Skill created from the Hadjar pole article (b8f694e) and the Abu Dhabi finale explainer (dcaeae5, b7e6ea5).
   Added article_kit.py (shell clone + all chart helpers), owner preferences, Jolpica rate-limit notes, share-button fix.

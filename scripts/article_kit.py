@@ -37,7 +37,8 @@ class Article:
     def meta(self, title, h1, desc, date, crumb, event):
         """title: <title>/og/twitter (≤60 chars before ' - F1wow News'); h1: JSON-LD headline (plain text);
         desc: meta/og/twitter/JSON-LD description; date: YYYY-MM-DD; crumb: breadcrumb + BreadcrumbList name."""
-        assert len(title) <= 70, f'title too long ({len(title)})'
+        assert len(title) <= 60, f'title too long for Google ({len(title)} > 60)'
+        assert len(desc) <= 160, f'description too long for Google ({len(desc)} > 160)'
         s = self.s
         old_title = re.search(r'<title>(.*?) - F1wow News</title>', s).group(1)
         s = s.replace(old_title + ' - F1wow News', title + ' - F1wow News')
@@ -49,6 +50,7 @@ class Article:
         s = re.sub(r'("@type": "NewsArticle".*?"description": )"[^"]*"', lambda m: m.group(1) + json.dumps(desc), s, count=1, flags=re.S)
         s = re.sub(r'"datePublished": "[^"]*"', f'"datePublished": "{date}"', s, count=1)
         s = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{date}"', s, count=1)
+        s = re.sub(r'(<meta property="article:published_time" content=")[^"]*', lambda m: m.group(1) + date, s, count=1)
         s = re.sub(r'("@type": "SportsEvent", "name": )"[^"]*"', lambda m: m.group(1) + json.dumps(event), s, count=1)
         s = re.sub(r'("position": 2, "name": )"[^"]*"', lambda m: m.group(1) + json.dumps(crumb), s, count=1)
         s = re.sub(r'(<nav class="breadcrumb".*?<span aria-current="page">)[^<]*', lambda m: m.group(1) + crumb, s, count=1, flags=re.S)
