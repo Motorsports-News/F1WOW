@@ -5786,3 +5786,16 @@ main:has(.roster-grid) > .container {
 }
 .subscribe-section .subscribe-btn:hover { border-color: var(--f1-white); background: transparent; transform: none; }
 .subscribe-section .subscribe-btn .btn-icon { display: none; }
+
+/* Share buttons: one quiet monochrome row everywhere. `main` outranks the colourful
+   per-article inline styles that older article templates still carry. */
+main .share-btn.whatsapp, main .share-btn.facebook, main .share-btn.instagram,
+main .share-btn.twitter, main .share-btn.linkedin, main .share-btn.copy-link {
+    background: transparent;
+    color: var(--f1-white);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 6px;
+    box-shadow: none;
+}
+main .share-btn:hover { border-color: var(--f1-white); transform: none; box-shadow: none; background: transparent; }
+main .article-share { background: none; border-top: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0; padding: 28px 0 0; }

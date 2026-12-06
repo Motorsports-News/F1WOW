@@ -1,0 +1,119 @@
+---
+name: f1wow-article
+description: Research, write, chart, preview and publish an F1wow News article (race report, qualifying, explainer, stat attack, news) on f1wownews.com. Use whenever the user asks for an article, a story about a race/qualifying/driver/team, stats for an event, or says "make it a skill for articles". Covers data research (Jolpica + web), stat computation, the article_kit generator, charts, homepage lead visual, publish, deploy verification, and the owner's standing preferences.
+---
+
+# F1wow article skill
+
+**Living document.** After EVERY article, update this file with anything new you learned: a new chart helper, a
+trap, a preference the owner stated, a fact source that worked or failed. Add a dated line to the Changelog at the
+bottom. If a rule here is contradicted by the owner, the owner wins — update the rule.
+
+Supersedes `.claude/skills/article.md`, `f1wow-article-guide.md`, `f1wow-article-template.md` and the old parts of
+`ARTICLE_GUIDE.md` (those still mention emoji icons in H2s and category pills, which are now banned).
+
+## 0. Owner's standing preferences (never re-ask)
+- Talks in English/Hinglish; wants concise replies and a **local preview link** to click, every time.
+- **Never push without the explicit word "push"** (or equivalent). Show the local URL, describe what changed, wait.
+  The permission system blocks pushes that were not approved.
+- **No "Sources" block** at the end of articles. Inline attribution in prose is fine ("PlanetF1 estimates…").
+- Wants articles **visually attractive**: at least 2 charts/graphics per article. A text-only article is not done.
+- Wants every article to appear on the homepage **with a visual** (set `visualSelector` — never ship `"visual": false`
+  for a lead story; the owner noticed and asked to fix it).
+- Substantial length (600–1,200 words), verified facts, no invented quotes.
+- Times for the owner in **IST**. Race weekend session times: Abu Dhabi race 17:00 local = 13:00 UTC = 18:30 IST.
+
+## 1. Research (data first, then colour)
+1. **Jolpica API** (`https://api.jolpi.ca/ergast/f1/2026/...`): results, qualifying, standings, schedule. Exact numbers come from here.
+   - Rate limit ~4 req/s burst and ~500/hr. Use `time.sleep(0.7)` between calls, retry with back-off, and cache
+     to `scripts/scratch-*.json`. A long session of research CAN exhaust the hourly limit (it did on 2026-12-06):
+     if calls start failing, slow to 1.5 s and fetch only what is missing.
+   - Fresh sessions (qualifying/race) appear in Jolpica a few hours after the session. Until then use web reports,
+     label derived numbers as derived, and re-check once Jolpica has them (it confirmed our derived quali times on 2026-12-06).
+   - `results.json` paginates at the result-entry level: merge by round before counting.
+   - Driver career: `/drivers/{id}/results.json` and `/qualifying.json` (paginate). Missing rounds in a driver's log
+     usually mean an absence (e.g. Hadjar's wrist injury, rounds 12–14) — search why before charting.
+2. **Web** (WebSearch/WebFetch): session colour, quotes, incidents, context. Google results pages cannot be fetched;
+   Formula1.com results pages are empty until published; Autosport live text, GPblog "volledige uitslag", PlanetF1
+   results and Ouest-France live work well. nytimes.com is blocked.
+3. **Compute history yourself** — never trust a single outlet's record claim. Pattern:
+   `scripts/scratch-hadjar-stats.py` (all poles since 1950: grid 1 before 2003, quali P1 from 2003; youngest
+   first-time polesitter; starts before first pole; national polesitters; team poles; distinct polesitters per season).
+   It caught Ouest-France saying "1983" when the data says 1984.
+4. **Championship scenarios**: `scripts/scratch-finale-stakes.py` — adjacent gaps vs max points (25 per driver,
+   43 per team with no sprint/fastest lap), tie-break by countback (wins, then 2nds, …). Hand-check every
+   "needs X points" sentence; two were wrong on first draft (2026-12-06).
+5. Save a research note: `scripts/scratch-<topic>-research.md` (facts + source URLs). Untracked.
+
+## 2. Writing rules
+- One angle, in the H1 and standfirst. Intro = dateline (`ABU DHABI, December 5 —`) + the whole story in 3 sentences.
+- H2s: plain words, **no emoji, no icons**. Category in the hero is plain red text (CSS handles it).
+- Numbers carry the story. Data exact; colour verified or attributed; never invent quotes.
+- 3–6 internal links in prose (championship.html, race-hub.html, driver-*.html, earlier related articles).
+- Explain jargon for newcomers in one clause (e.g. countback, ATR, CFD).
+- Before writing "X needs Y", work the tie-break both ways.
+
+## 3. Build the page — `scripts/article_kit.py`
+Write a small generator `scripts/gen-<slug-ish>.py` that uses the kit (see `scripts/scratch-kit-test.py` for a
+working example of every component):
+
+```python
+import sys; sys.path.insert(0, 'E:/Insta/scripts')
+import article_kit as K
+a = K.Article('new-slug-2026.html')            # clones the Hadjar article shell (header, footer, share, CSS)
+a.meta(title='≤60 chars, search phrase first', h1='Plain-text headline for JSON-LD',
+       desc='150–160 chars', date='YYYY-MM-DD', crumb='Breadcrumb name', event='2026 X Grand Prix')
+a.accent('#5B8FE0')                            # story colour (team colour lifted for contrast on near-black)
+a.css(K.CHART_CSS)                             # if using reach / line_chart / butterfly
+a.body(K.hero(...) + K.intro(...) + K.stat_slate(...) + K.career_strip(...)
+       + K.section('H2', 'paragraph', K.gap_table(...), K.note('...')) + ... + K.end_content())
+a.related([(slug, label, title)] * 4).share('Share sentence').js(K.COUNTDOWN_JS + K.STRIP_JS).write()
+K.add_to_manifest({...})                       # articles.json entry (see §4)
+```
+
+Components (all static, readable without JS, role=img + aria-label):
+| Helper | Use it for |
+|---|---|
+| `stat_slate(label, big, sub, facts)` | headline number: pole time, winning margin |
+| `career_strip(starts, …)` | every race of a career; kinds '', podium, win, absent (dotted), pole |
+| `gap_table(rows, caption)` | quali/race order with gap bars in team colours |
+| `bar_list(rows, …)` | ranked records: youngest polesitters, waits, national counts (highlight = `is-hi`) |
+| `reach(rows, lo, hi, step, add, mark=…)` | championship fights: points now + max reachable |
+| `line_chart(series, labels, ymax, ystep, aria, annotate=…)` | season progression of two or more teams/drivers |
+| `butterfly(rows)` | two opposing measures per position (prize money vs wind tunnel) |
+| `lights_out(utc, label, fallback, grid_line)` + `COUNTDOWN_JS` | countdown to the next session |
+
+Kit guardrails on `write()`: emoji in headings, markdown `**`, missing slug in head → assertion error.
+Older one-off generators (`gen-hadjar-pole.py`, `gen-finale-stakes.py` + `finale_charts.py`) remain as references.
+
+## 4. articles.json entry
+`slug, title (≤60, SEO), featuredTitle (homepage headline), excerpt (~25–35 words, ends on the hook), date,
+category (race | news | technical), label (Qualifying, Race Report, Explainer, Stat Attack…), driver, event,
+visualSelector (CSS selector of the chart to crop for the homepage, e.g. '#careerStrip' or 'figure.duel'),
+visualAlt (real description of that chart)`. The generator picks lists/tables badly on its own — always set
+`visualSelector`. Never set `"visual": false` on a story that will lead the homepage.
+
+## 5. Preview → publish
+1. `python server.py` (background; it dies between sessions — check `curl localhost:8000` first). Never `python -m http.server`.
+2. `node scripts/gen-lead-visuals.js <slug>.html` (needs the server) → `images/lead/<slug>.jpg`. Check the image.
+3. `npm run publish` → homepage lead/secondary/latest, stories.html, category pages, OG cards, sitemap.
+4. Screenshot desktop 1366 + mobile 390 (`node scripts/scratch-shot-one.js <page> <out.png> <w> <h> [full]`), look
+   at every chart, and run an overflow check (no label outside the viewport on 390). Fix before showing the owner.
+5. Give the owner: local article URL + homepage URL + a short list of what's in it + anything derived/unverified.
+6. On "push": `git add -u` + the new files explicitly (`<slug>.html`, `og-<slug>.jpg`, `images/lead/<slug>.jpg`,
+   generator) — never scratch files, PRODUCTION_AUDIT, CLAUDE.md. Commit with the attribution trailer, push,
+   then poll the live URL until 200 and confirm the homepage references the new slug.
+7. Append a dated entry to `PRODUCTION_AUDIT_2026-07-18.md` (untracked) and update this skill's changelog.
+
+## 6. Traps (hard-won)
+- Any styles.css / script.js change → bump `?v=` in ALL html files (sed), including new untracked pages.
+- Python `str.replace('', x)` with an empty search string corrupts the whole file (styles.css became 100 MB on
+  2026-12-05). Always assert the slice/search string is non-empty and matches exactly N times before replacing.
+- Bash heredocs break on quotes/template literals: write patch scripts with the Write tool, then run them.
+- Older article templates carry inline `<style>` that overrides styles.css — site-wide fixes need a `main` prefix
+  for specificity (share buttons, 2026-12-06).
+- Homepage lead without a visual renders as a narrow text column — always provide one.
+
+## Changelog
+- 2026-12-06 — Skill created from the Hadjar pole article (b8f694e) and the Abu Dhabi finale explainer (dcaeae5, b7e6ea5).
+  Added article_kit.py (shell clone + all chart helpers), owner preferences, Jolpica rate-limit notes, share-button fix.

@@ -1,3 +1,5 @@
+> **SUPERSEDED (2026-12-06)** by `.claude/skills/f1wow-article/SKILL.md`. Kept for history only: this file still describes emoji section icons and category pills, which the site no longer uses.
+
 # F1WOW Article Template
 
 ## Use this template for all future articles

@@ -3,6 +3,8 @@ name: article
 description: Automated F1 article generation from Instagram posts. Creates well-researched articles with embedded Instagram posts and updates the website.
 ---
 
+> **SUPERSEDED (2026-12-06)** by `.claude/skills/f1wow-article/SKILL.md`. Kept for history only: this file still describes emoji section icons and category pills, which the site no longer uses.
+
 # /article Command - F1 Article Generation Workflow
 
 When the user types `/article`, follow this workflow to create a complete F1 news article from an Instagram post.
