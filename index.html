@@ -215,6 +215,9 @@
             padding-bottom: 0;
         }
         .hero-section .lead-text { order: -1; }
+        .hero-section .lead-story--text { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: none; margin-left: 0; }
+        .hero-section .lead-story--text .lead-title { font-size: clamp(2.4rem, 4.6vw, 4rem); }
+        .hero-section .lead-story--text .lead-excerpt { max-width: 62ch; }
         .hero-section .lead-visual { background: rgba(22, 22, 31, 0.9); }
         @media (max-width: 860px) {
             .hero-section > .container.hero-lead { padding-top: 28px; padding-bottom: 112px; }
@@ -289,15 +292,12 @@
                 <h1 class="visually-hidden">F1wow News: Formula 1 news, results and analysis</h1>
                 <!-- Lead story (builder-owned) -->
                 <!-- BUILD:LEAD:START -->
-                <article class="lead-story">
-                    <a href="hadjar-maiden-pole-abu-dhabi-gp-2026.html" class="lead-visual" tabindex="-1" aria-hidden="true">
-                        <img src="images/lead/hadjar-maiden-pole-abu-dhabi-gp-2026.jpg" alt="Chart of every race in Isack Hadjar's career by starting position, with a gap for the three races he missed injured, ending with his first pole in Abu Dhabi" loading="eager" decoding="async">
-                    </a>
+                <article class="lead-story lead-story--text">
                     <div class="lead-text">
-                        <p class="story-kicker">Qualifying</p>
-                        <h2 class="lead-title"><a href="hadjar-maiden-pole-abu-dhabi-gp-2026.html">Isack Hadjar Takes His First F1 Pole - and France Has Two in One Season</a></h2>
-                        <p class="lead-excerpt">Isack Hadjar beat champion Kimi Antonelli by 0.117s for his first F1 pole at the Abu Dhabi finale - Red Bull's first pole without Verstappen since 2023, and France's second maiden pole of 2026.</p>
-                        <p class="story-meta"><time datetime="2026-12-05">December 5, 2026</time><span aria-hidden="true"> · </span><span>Abu Dhabi GP 2026</span></p>
+                        <p class="story-kicker">Explainer</p>
+                        <h2 class="lead-title"><a href="abu-dhabi-2026-finale-what-is-at-stake.html">The Title Is Settled. These Fights Are Not: What's at Stake in Abu Dhabi</a></h2>
+                        <p class="lead-excerpt">Third in the drivers' standings, a Red Bull-McLaren tie worth millions and seven constructors' places are decided today. What each driver and team needs, and what every place is worth.</p>
+                        <p class="story-meta"><time datetime="2026-12-06">December 6, 2026</time><span aria-hidden="true"> · </span><span>Abu Dhabi GP 2026</span></p>
                     </div>
                 </article>
                 <!-- BUILD:LEAD:END -->
@@ -327,6 +327,12 @@
                 <!-- BUILD:SECONDARY:START -->
                 <article class="secondary-story">
                     <p class="story-kicker">Qualifying</p>
+                    <h3 class="secondary-title"><a href="hadjar-maiden-pole-abu-dhabi-gp-2026.html">Isack Hadjar Takes His First F1 Pole - and France Has Two in One Season</a></h3>
+                    <p class="secondary-excerpt">Isack Hadjar beat champion Kimi Antonelli by 0.117s for his first F1 pole at the Abu Dhabi finale - Red Bull's first pole without Verstappen since 2023, and France's second maiden pole of 2026.</p>
+                    <p class="story-meta"><time datetime="2026-12-05">December 5, 2026</time></p>
+                </article>
+                <article class="secondary-story">
+                    <p class="story-kicker">Qualifying</p>
                     <h3 class="secondary-title"><a href="gasly-maiden-pole-italian-gp-2026.html">190 Races: Pierre Gasly Takes His First F1 Pole at Monza</a></h3>
                     <p class="secondary-excerpt">Pierre Gasly beat George Russell by 0.060s at Monza for the first pole of his career - in his 191st race, Alpine's first ever, and France's first since 1997.</p>
                     <p class="story-meta"><time datetime="2026-09-05">September 5, 2026</time></p>
@@ -336,12 +342,6 @@
                     <h3 class="secondary-title"><a href="ferrari-monza-upgrade-2026-italian-gp.html">Ferrari Goes All Out at Monza - And the Biggest Change Is Under the Car</a></h3>
                     <p class="secondary-excerpt">A Monza-specific single-element floor, a stripped-back rear wing and the second ADUO engine - why Ferrari's home-race package hides under the car.</p>
                     <p class="story-meta"><time datetime="2026-09-04">September 4, 2026</time></p>
-                </article>
-                <article class="secondary-story">
-                    <p class="story-kicker">Stat Attack</p>
-                    <h3 class="secondary-title"><a href="verstappen-error-free-streak-2026.html">219 Races Without Crashing Alone: The Full Verstappen Record</a></h3>
-                    <p class="secondary-excerpt">Zandvoort ended a 219-race run without a single unforced crash - every retirement in the streak checked, with charts and the full verdict ledger.</p>
-                    <p class="story-meta"><time datetime="2026-08-25">August 25, 2026</time></p>
                 </article>
                 <!-- BUILD:SECONDARY:END -->
             </section>
@@ -364,10 +364,15 @@
             <section class="front-latest" aria-labelledby="latestHeading">
                 <div class="section-header">
                     <h2 id="latestHeading">Latest</h2>
-                    <a href="stories.html" class="section-link">All 39 stories &rarr;</a>
+                    <a href="stories.html" class="section-link">All 40 stories &rarr;</a>
                 </div>
                 <ol class="latest-list">
                     <!-- BUILD:LATEST:START -->
+                    <li class="latest-item">
+                        <time datetime="2026-08-25" class="latest-date">Aug 25</time>
+                        <a href="verstappen-error-free-streak-2026.html" class="latest-title">219 Races Without Crashing Alone: The Full Verstappen Record</a>
+                        <span class="latest-label">Stat Attack</span>
+                    </li>
                     <li class="latest-item">
                         <time datetime="2026-08-24" class="latest-date">Aug 24</time>
                         <a href="dutch-gp-2026-race.html" class="latest-title">Two From Two: Norris Rules Zandvoort as Verstappen's Home Race Ends in the Wall</a>
@@ -392,11 +397,6 @@
                         <time datetime="2026-08-12" class="latest-date">Aug 12</time>
                         <a href="budkowski-cadillac-team-principal-2026.html" class="latest-title">Marcin Budkowski Appointed Cadillac Team Principal, Replacing Graeme Lowdon</a>
                         <span class="latest-label">Cadillac</span>
-                    </li>
-                    <li class="latest-item">
-                        <time datetime="2026-08-11" class="latest-date">Aug 11</time>
-                        <a href="sainz-red-bull-perez-williams-2027-driver-market.html" class="latest-title">Sainz to Red Bull, Perez to Williams: The 2027 Domino Falls</a>
-                        <span class="latest-label">Driver Market</span>
                     </li>
                 <!-- BUILD:LATEST:END -->
                 </ol>
