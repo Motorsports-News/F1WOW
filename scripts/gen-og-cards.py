@@ -36,39 +36,73 @@ def wrap(d, text, fnt, maxw):
     if cur: lines.append(cur)
     return lines
 
+def cfont(px, style='Bold Condensed'):
+    """Bahnschrift condensed: the closest system face to the site's Barlow Condensed."""
+    try:
+        f = ImageFont.truetype(FONT, px)
+        f.set_variation_by_name(style)
+        return f
+    except Exception:
+        return font(px)
+
+
+def fit_lines(d, text, max_w, max_h, start, stop, max_lines, style='Bold Condensed', lh=1.02):
+    size = start
+    while size >= stop:
+        f = cfont(size, style)
+        lines = wrap(d, text, f, max_w)
+        if len(lines) <= max_lines and int(size * lh) * len(lines) <= max_h:
+            return f, lines, int(size * lh)
+        size -= 2
+    f = cfont(stop, style)
+    return f, wrap(d, text, f, max_w)[:max_lines], int(stop * lh)
+
+
 def render(slug, category, headline):
+    """Share card, 1200x630. With a lead visual: headline left, the article's own chart right.
+    Without one: a bigger text-only card. Uppercase condensed type to match the site."""
     img = Image.new('RGB', (W, H), '#15151E')
     d = ImageDraw.Draw(img)
-    top, bot = (26, 26, 34), (8, 8, 12)
+    top, bot = (28, 28, 38), (10, 10, 15)
     for y in range(H):
         t = y / H
-        d.line([(0, y), (W, y)], fill=(int(top[0]+(bot[0]-top[0])*t), int(top[1]+(bot[1]-top[1])*t), int(top[2]+(bot[2]-top[2])*t)))
-    kerb(d, 0, 12); kerb(d, H-12, 12)
+        d.line([(0, y), (W, y)], fill=tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(3)))
+    kerb(d, H - 10, 10)
 
-    M = 80; maxw = W - 2*M
-    # brand mark
-    bm = font(46); x = M; y = 60
-    for c in 'F1WOW ':
-        d.text((x, y), c, font=bm, fill=WHITE); x += d.textlength(c, font=bm)
-    for c in 'NEWS':
-        d.text((x, y), c, font=bm, fill=RED); x += d.textlength(c, font=bm)
+    M = 64
+    visual = os.path.join(ROOT, 'images', 'lead', slug + '.jpg')
+    has_visual = os.path.exists(visual)
+    text_w = 520 if has_visual else W - 2 * M
+
+    # brand
+    bm = cfont(40)
+    d.text((M, 46), 'F1WOW', font=bm, fill=WHITE)
+    d.text((M + d.textlength('F1WOW ', font=bm), 46), 'NEWS', font=bm, fill=RED)
     # category
-    d.text((M, 146), category.upper(), font=font(30), fill=RED)
-    # headline auto-fit (up to 5 lines, 88 -> 42px)
-    size = 88
-    while size >= 42:
-        hf = font(size)
-        lines = wrap(d, headline, hf, maxw)
-        line_h = int(size * 1.12)
-        if line_h * len(lines) <= 320 and len(lines) <= 5:
-            break
-        size -= 3
-    y = 208
+    d.text((M, 118), category.upper(), font=cfont(30, 'SemiBold Condensed'), fill=(255, 65, 54))
+    # headline
+    hf, lines, lh = fit_lines(d, headline.upper(), text_w, 360 if has_visual else 380,
+                              84 if has_visual else 104, 44, 6 if has_visual else 4)
+    y = 162
     for ln in lines:
-        d.text((M, y), ln, font=hf, fill=WHITE); y += line_h
-    # accent + domain
-    d.rectangle([M, 552, M+120, 559], fill=RED)
-    d.text((M, 570), 'f1wownews.com', font=font(30), fill=GREY)
+        d.text((M, y), ln, font=hf, fill=WHITE)
+        y += lh
+    d.text((M, H - 62), 'f1wownews.com', font=cfont(28, 'SemiBold Condensed'), fill=GREY)
+
+    if has_visual:
+        im = Image.open(visual).convert('RGB')
+        pw = W - 610 - M + 24
+        box_top, box_bot = 46, H - 40
+        scale = min((pw - 28) / im.width, (box_bot - box_top - 28) / im.height)
+        im = im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))), Image.LANCZOS)
+        ph = im.height + 28
+        px, py = 610, box_top + (box_bot - box_top - ph) // 2
+        panel = Image.new('RGB', (pw, ph), (22, 22, 31))
+        panel.paste(im, ((pw - im.width) // 2, (ph - im.height) // 2))
+        mask = Image.new('L', (pw, ph), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, pw - 1, ph - 1], radius=14, fill=255)
+        img.paste(panel, (px, py), mask)
+        d.rounded_rectangle([px, py, px + pw - 1, py + ph - 1], radius=14, outline=(60, 60, 72), width=2)
 
     out = os.path.join(ROOT, f'og-{slug}.jpg')
     img.save(out, 'JPEG', quality=88)
