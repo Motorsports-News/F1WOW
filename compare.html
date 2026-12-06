@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Driver Head-to-Head: Compare 2026 Drivers - F1wow News</title>
+    <meta name="description" content="Compare any two drivers on the 2026 Formula 1 grid: qualifying and race head-to-head, points, podiums, season progression and career records.">
+    <link rel="canonical" href="https://f1wownews.com/compare.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://f1wownews.com/compare.html">
+    <meta property="og:title" content="F1 Driver Head-to-Head: Compare 2026 Drivers - F1wow News">
+    <meta property="og:description" content="Compare any two drivers on the 2026 Formula 1 grid: qualifying and race head-to-head, points, podiums, season progression and career records.">
+    <meta property="og:image" content="https://f1wownews.com/og-default.jpg">
+    <meta property="og:site_name" content="F1wow News">
+    <link rel="icon" type="image/svg+xml" href="favicon1.svg">
+    <link rel="stylesheet" href="styles.css?v=20261206a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap"></noscript>
+    <script>/* Defer GA4 library until idle; inline dataLayer config below queues events until it loads */(function(){var f=function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-HWLHEWCYP2';document.head.appendChild(s);};if(window.requestIdleCallback){window.requestIdleCallback(f,{timeout:3000});}else{window.addEventListener('load',f);}})();</script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'wait_for_update': 500
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-HWLHEWCYP2');
+    </script>
+    <!-- Google AdSense -->
+    <script>/* Defer AdSense until idle for faster first paint; literal tag retained in noscript for verification */(function(){var f=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8228873195232669';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback){window.requestIdleCallback(f,{timeout:3000});}else{window.addEventListener('load',f);}})();</script>
+<noscript><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8228873195232669" crossorigin="anonymous"></script></noscript>
+
+    <style>
+        .cmp { max-width: 1040px; margin: 0 auto; padding: 36px 20px 64px; }
+        .cmp .page-intro { max-width: 68ch; }
+        .cmp-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: end; margin: 26px 0 14px; }
+        .cmp-pick label { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-bottom: 6px; }
+        .cmp-pick select {
+            width: 100%; padding: 12px 14px; font: inherit; font-size: 1.05rem; color: #fff;
+            background: #1b1b25; border: 1px solid rgba(255,255,255,0.22); border-radius: 6px; box-shadow: inset 0 -3px 0 var(--c, #888);
+        }
+        .cmp-vs { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.6rem; color: rgba(255,255,255,0.5); padding-bottom: 8px; }
+        .cmp-quick { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 4px 0 30px; font-size: 0.9rem; color: rgba(255,255,255,0.7); }
+        .cmp-quick button {
+            font: inherit; font-size: 0.88rem; color: #fff; background: transparent; cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.22); border-radius: 6px; padding: 6px 10px;
+        }
+        .cmp-quick button:hover, .cmp-quick button[aria-pressed="true"] { border-color: #fff; }
+
+        .cmp-heads { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid rgba(255,255,255,0.12); border-bottom: 1px solid rgba(255,255,255,0.12); }
+        .cmp-head { padding: 22px 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; }
+        .cmp-head.b { padding-left: 24px; border-left: 1px solid rgba(255,255,255,0.12); }
+        .cmp-num { grid-row: 1 / span 3; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 3.6rem; line-height: 0.9; color: var(--c); }
+        .cmp-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(1.5rem, 3.2vw, 2.3rem); line-height: 1; color: #fff; }
+        .cmp-name a { color: inherit; text-decoration: none; }
+        .cmp-name a:hover { color: var(--c); }
+        .cmp-sub { color: rgba(255,255,255,0.72); font-size: 0.92rem; }
+        .cmp-sub b { color: #fff; font-weight: 600; }
+
+        .cmp h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 1.6rem; margin: 40px 0 6px; color: #fff; }
+        .cmp-lede { color: rgba(255,255,255,0.72); margin: 0 0 16px; max-width: 70ch; }
+
+        /* tally: value + bar on each side of a centred label */
+        .tally { border-top: 1px solid rgba(255,255,255,0.1); }
+        .t-row { display: grid; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .t-label { text-align: center; color: rgba(255,255,255,0.75); font-size: 0.9rem; line-height: 1.25; }
+        .t-side { display: flex; align-items: center; gap: 10px; }
+        .t-side.a { flex-direction: row-reverse; }
+        .t-bar { flex: 1; height: 10px; background: rgba(255,255,255,0.06); border-radius: 5px; overflow: hidden; display: flex; }
+        .t-side.a .t-bar { justify-content: flex-end; }
+        .t-bar i { display: block; height: 100%; width: var(--w); background: var(--c); border-radius: 5px; opacity: 0.45; }
+        .t-val { min-width: 3.4ch; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.35rem; color: rgba(255,255,255,0.78); text-align: center; font-variant-numeric: tabular-nums; }
+        .t-side.win .t-val { color: #fff; }
+        .t-side.win .t-bar i { opacity: 1; }
+
+        /* progression chart */
+        .cmp-chart svg { width: 100%; height: auto; display: block; }
+        .cmp-chart .grid line { stroke: rgba(255,255,255,0.08); }
+        .cmp-chart text { fill: rgba(255,255,255,0.6); font-size: 11px; font-family: 'Chakra Petch', sans-serif; }
+        .cmp-chart .end { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; }
+        .cmp-legend { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.88rem; color: rgba(255,255,255,0.8); margin-top: 8px; }
+        .cmp-legend i { display: inline-block; width: 22px; height: 3px; vertical-align: middle; margin-right: 6px; background: var(--c); }
+        .cmp-legend i.dash { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 10px); }
+
+        /* race by race */
+        .rbr { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+        .rbr th, .rbr td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.07); text-align: center; }
+        .rbr thead th { color: rgba(255,255,255,0.7); font-weight: 600; font-size: 0.82rem; border-bottom: 1px solid rgba(255,255,255,0.25); }
+        .rbr td.r { text-align: left; color: rgba(255,255,255,0.8); white-space: nowrap; }
+        .rbr td.r small { color: rgba(255,255,255,0.5); margin-right: 6px; }
+        .rbr td.ahead { background: color-mix(in srgb, var(--c) 22%, transparent); color: #fff; font-weight: 600; }
+        .rbr td.na { color: rgba(255,255,255,0.35); }
+        .rbr th.ca { border-bottom: 2px solid var(--ca); } .rbr th.cb { border-bottom: 2px solid var(--cb); }
+
+        .career { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,0.12); }
+        .career div { padding: 14px 10px; border-bottom: 1px solid rgba(255,255,255,0.07); text-align: center; }
+        .career dt { color: rgba(255,255,255,0.7); font-size: 0.82rem; margin-bottom: 6px; }
+        .career dd { margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.15rem; color: rgba(255,255,255,0.8); }
+        .career dd b { color: #fff; }
+        .career dd span { color: rgba(255,255,255,0.45); margin: 0 6px; }
+
+        .cmp-share { display: flex; gap: 12px; align-items: center; margin: 34px 0 0; flex-wrap: wrap; }
+        .cmp-share button { font: inherit; color: #fff; background: var(--f1-red, #E10600); border: 0; border-radius: 6px; padding: 10px 18px; cursor: pointer;
+            font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 1.05rem; }
+        .cmp-share span { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+
+        .tm-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+        .tm-table th, .tm-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.07); text-align: left; }
+        .tm-table thead th { color: rgba(255,255,255,0.7); font-weight: 600; font-size: 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.25); }
+        .tm-table .tm-team { white-space: nowrap; color: #fff; }
+        .tm-table .tm-team::before { content: ''; display: inline-block; width: 4px; height: 16px; border-radius: 2px; background: var(--team); margin-right: 10px; vertical-align: -3px; }
+        .tm-table .tm-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
+        .tm-table a { color: #fff; }
+        .cmp-note { color: rgba(255,255,255,0.6); font-size: 0.85rem; margin: 8px 0 0; }
+        .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+        @media (max-width: 700px) {
+            .cmp-pick { grid-template-columns: 1fr; gap: 10px; }
+            .cmp-vs { display: none; }
+            .cmp-head { grid-template-columns: 1fr; padding: 16px 0; }
+            .cmp-head.b { padding-left: 14px; }
+            .cmp-num { grid-row: auto; font-size: 2.4rem; }
+            .t-row { grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr); gap: 8px; }
+            .t-label { font-size: 0.8rem; }
+            .career { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .rbr th, .rbr td { padding: 7px 5px; font-size: 0.85rem; }
+            .tm-table th:first-child, .tm-table td.tm-team { display: none; }
+            .tm-table th, .tm-table td { padding: 10px 6px; }
+            .tm-table td:nth-child(2) a::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--team); margin-right: 8px; vertical-align: 1px; }
+        }
+        /* ---- interactions (2026-12-06) */
+        .cmp-swap {
+            align-self: end; width: 46px; height: 46px; display: grid; place-items: center; cursor: pointer;
+            color: #fff; background: transparent; border: 1px solid rgba(255,255,255,0.22); border-radius: 50%;
+            transition: border-color 0.2s ease, transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .cmp-swap:hover { border-color: #fff; }
+        .cmp-swap:active { transform: rotate(180deg); }
+        .cmp-quick { margin-bottom: 12px; }
+        .cmp-surprise-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 30px; min-height: 40px; }
+        .cmp-surprise {
+            display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+            font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.04em;
+            color: #fff; background: var(--f1-red, #E10600); border: 0; border-radius: 6px; padding: 9px 16px;
+            transition: background-color 0.2s ease;
+        }
+        .cmp-surprise:hover { background: var(--f1-dark-red, #B80500); }
+        .cmp-reason { color: rgba(255,255,255,0.85); font-size: 0.95rem; }
+        .cmp-swap:focus-visible, .cmp-surprise:focus-visible, .cmp-range button:focus-visible, .cmp-quick button:focus-visible,
+        .cmp-chart:focus-visible, .rbr tbody tr:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+        .cmp-h2h-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-top: 40px; }
+        .cmp-h2h-head h2 { margin: 0; }
+        .cmp-range { display: inline-flex; border: 1px solid rgba(255,255,255,0.22); border-radius: 6px; overflow: hidden; }
+        .cmp-range button {
+            font: inherit; font-size: 0.88rem; color: rgba(255,255,255,0.78); background: transparent; border: 0; cursor: pointer;
+            padding: 8px 14px; transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .cmp-range button + button { border-left: 1px solid rgba(255,255,255,0.22); }
+        .cmp-range button:hover { color: #fff; }
+        .cmp-range button[aria-checked="true"] { background: #fff; color: #15151E; font-weight: 600; }
+        .cmp-lede-h2h { margin-top: 10px; }
+
+        /* tally bars animate when the range changes */
+        .t-bar i { width: 100%; transform: scaleX(var(--w, 0)); transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease; }
+        .t-side.a .t-bar i { transform-origin: right; }
+        .t-side.b .t-bar i { transform-origin: left; }
+        .t-val { transition: color 0.2s ease; }
+        .no-anim .t-bar i { transition: none; }
+
+        /* chart scrubber */
+        .cmp-chart { position: relative; margin: 0; outline: none; touch-action: pan-y; }
+        .cmp-chart .hit { cursor: crosshair; }
+        .cmp-chart .range-band { fill: rgba(255,255,255,0.06); transition: x 0.3s ease, width 0.3s ease; }
+        .cmp-chart .scrub-line { stroke: rgba(255,255,255,0.55); stroke-width: 1; stroke-dasharray: 3 3; }
+        .cmp-chart .scrub circle { stroke: #15151E; stroke-width: 2; }
+        .scrub-tip {
+            position: absolute; left: 0; top: 4px; pointer-events: none; min-width: 170px;
+            background: #23232f; border: 1px solid rgba(255,255,255,0.18); border-radius: 6px; padding: 8px 10px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.45); font-size: 0.85rem; line-height: 1.5; color: #fff;
+            transition: transform 0.12s ease-out;
+        }
+        .scrub-tip b { display: block; font-weight: 600; margin-bottom: 2px; white-space: nowrap; }
+        .scrub-tip span { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+        .scrub-tip span i { width: 10px; height: 3px; background: var(--c); border-radius: 2px; }
+        .scrub-tip em { font-style: normal; color: rgba(255,255,255,0.7); margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; }
+        .cmp-hint { color: rgba(255,255,255,0.6); margin-left: auto; }
+
+        .rbr tbody tr[tabindex] { cursor: pointer; }
+        .rbr tbody tr:hover td.r, .rbr tbody tr.is-focus td.r { color: #fff; }
+        .rbr tbody tr.is-focus td { background-color: rgba(255,255,255,0.07); }
+        .rbr tbody tr.is-focus td.ahead { background: color-mix(in srgb, var(--c) 32%, transparent); }
+        .rbr tbody tr { transition: opacity 0.25s ease; }
+        .rbr tbody tr.is-out { opacity: 0.35; }
+
+        @media (max-width: 700px) {
+            .cmp-pick { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "a swap" "b swap"; }
+            .cmp-pick > div:first-child { grid-area: a; }
+            .cmp-pick > div:last-child { grid-area: b; }
+            .cmp-swap { grid-area: swap; align-self: center; }
+            .cmp-range { width: 100%; }
+            .cmp-range button { flex: 1; padding: 8px 6px; font-size: 0.8rem; }
+            .cmp-hint { margin-left: 0; width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .t-bar i, .cmp-chart .range-band, .scrub-tip, .rbr tbody tr, .cmp-swap { transition: none; }
+            .cmp-swap:active { transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="brand brand-link" aria-label="F1wow News - Home">
+                <p class="brand-title">F1wow <span class="brand-accent">News</span></p>
+            </a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu" aria-expanded="false">
+                <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+                <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <nav class="nav" id="navMenu" aria-label="Main">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="stories.html" class="nav-link">Stories</a>
+                <a href="compare.html" class="nav-link" aria-current="page">Head-to-Head</a>
+                <a href="race-hub.html" class="nav-link">Race Hub</a>
+                <a href="championship.html" class="nav-link">Standings</a>
+                <a href="calendar.html" class="nav-link">Calendar</a>
+                <a href="championship-calculator.html" class="nav-link">Calculator</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="https://instagram.com/f1wow" target="_blank" rel="noopener" class="nav-link nav-link-social" aria-label="F1wow on Instagram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main" id="main">
+        <div class="cmp">
+            <h1 class="page-title">Driver head-to-head</h1>
+            <p class="page-intro">Pick any two drivers on the 2026 grid and see who comes out on top: qualifying and race battles, points, podiums, how their seasons unfolded round by round, and their career records.</p>
+
+            <div class="cmp-pick">
+                <div><label for="pickA">Driver one</label><select id="pickA"></select></div>
+                <button type="button" class="cmp-swap" id="cmpSwap" aria-label="Swap drivers" title="Swap drivers">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13M16 3l4 4-4 4"/><path d="M17 17H4M8 13l-4 4 4 4"/></svg>
+                </button>
+                <div><label for="pickB">Driver two</label><select id="pickB"></select></div>
+            </div>
+            <div class="cmp-quick" id="quickPicks"><span>Teammates:</span></div>
+            <div class="cmp-surprise-row">
+                <button type="button" class="cmp-surprise" id="cmpSurprise">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg>
+                    Surprise me
+                </button>
+                <span class="cmp-reason" id="cmpReason" aria-live="polite"></span>
+            </div>
+
+            <div id="cmpApp" aria-live="polite">
+                <p class="cmp-lede">Loading the 2026 season&hellip;</p>
+            </div>
+            <noscript><p class="cmp-lede">The interactive comparison needs JavaScript. The teammate summary below works without it.</p></noscript>
+
+            <h2>Every teammate battle of 2026</h2>
+            <p class="cmp-lede">The fairest comparison in Formula 1 is your own team-mate: same car, same team. Here is how every pairing on the current grid stands. Tap a pairing to open it in the tool above.</p>
+                <!-- BUILD:TEAMMATES:START -->
+                <div class="table-wrap"><table class="tm-table">
+                    <caption class="visually-hidden">2026 teammate head-to-heads, qualifying, race and points</caption>
+                    <thead><tr><th scope="col">Team</th><th scope="col">Teammates</th><th scope="col">Qualifying</th><th scope="col">Race</th><th scope="col">Points</th></tr></thead>
+                    <tbody>
+                        <tr style="--team:#27F4D2">
+                            <td class="tm-team">Mercedes</td>
+                            <td><a href="compare.html?a=antonelli&amp;b=russell" title="Andrea Kimi Antonelli vs George Russell">Antonelli v Russell</a></td>
+                            <td class="tm-num">13&ndash;10</td>
+                            <td class="tm-num">16&ndash;6</td>
+                            <td class="tm-num">427&ndash;282</td>
+                        </tr>
+                        <tr style="--team:#3671C6">
+                            <td class="tm-team">Red Bull</td>
+                            <td><a href="compare.html?a=max_verstappen&amp;b=hadjar" title="Max Verstappen vs Isack Hadjar">Verstappen v Hadjar</a></td>
+                            <td class="tm-num">13&ndash;6</td>
+                            <td class="tm-num">16&ndash;3</td>
+                            <td class="tm-num">316&ndash;126</td>
+                        </tr>
+                        <tr style="--team:#E8002D">
+                            <td class="tm-team">Ferrari</td>
+                            <td><a href="compare.html?a=hamilton&amp;b=leclerc" title="Lewis Hamilton vs Charles Leclerc">Hamilton v Leclerc</a></td>
+                            <td class="tm-num">10&ndash;13</td>
+                            <td class="tm-num">12&ndash;10</td>
+                            <td class="tm-num">275&ndash;256</td>
+                        </tr>
+                        <tr style="--team:#FF8000">
+                            <td class="tm-team">McLaren</td>
+                            <td><a href="compare.html?a=norris&amp;b=piastri" title="Lando Norris vs Oscar Piastri">Norris v Piastri</a></td>
+                            <td class="tm-num">15&ndash;8</td>
+                            <td class="tm-num">13&ndash;8</td>
+                            <td class="tm-num">274&ndash;182</td>
+                        </tr>
+                        <tr style="--team:#6692FF">
+                            <td class="tm-team">Racing Bulls</td>
+                            <td><a href="compare.html?a=lawson&amp;b=arvid_lindblad" title="Liam Lawson vs Arvid Lindblad">Lawson v Lindblad</a></td>
+                            <td class="tm-num">10&ndash;10</td>
+                            <td class="tm-num">15&ndash;4</td>
+                            <td class="tm-num">91&ndash;38</td>
+                        </tr>
+                        <tr style="--team:#FF87BC">
+                            <td class="tm-team">Alpine</td>
+                            <td><a href="compare.html?a=gasly&amp;b=colapinto" title="Pierre Gasly vs Franco Colapinto">Gasly v Colapinto</a></td>
+                            <td class="tm-num">18&ndash;5</td>
+                            <td class="tm-num">12&ndash;9</td>
+                            <td class="tm-num">52&ndash;35</td>
+                        </tr>
+                        <tr style="--team:#B6BABD">
+                            <td class="tm-team">Haas</td>
+                            <td><a href="compare.html?a=bearman&amp;b=rafael_camara" title="Oliver Bearman vs Rafael Camara">Bearman v Camara</a></td>
+                            <td class="tm-num">3&ndash;1</td>
+                            <td class="tm-num">3&ndash;0</td>
+                            <td class="tm-num">23&ndash;0</td>
+                        </tr>
+                        <tr style="--team:#C92D4B">
+                            <td class="tm-team">Audi</td>
+                            <td><a href="compare.html?a=bortoleto&amp;b=hulkenberg" title="Gabriel Bortoleto vs Nico Hülkenberg">Bortoleto v Hülkenberg</a></td>
+                            <td class="tm-num">10&ndash;13</td>
+                            <td class="tm-num">10&ndash;12</td>
+                            <td class="tm-num">15&ndash;14</td>
+                        </tr>
+                        <tr style="--team:#64C4FF">
+                            <td class="tm-team">Williams</td>
+                            <td><a href="compare.html?a=sainz&amp;b=albon" title="Carlos Sainz vs Alexander Albon">Sainz v Albon</a></td>
+                            <td class="tm-num">18&ndash;4</td>
+                            <td class="tm-num">13&ndash;9</td>
+                            <td class="tm-num">11&ndash;5</td>
+                        </tr>
+                        <tr style="--team:#229971">
+                            <td class="tm-team">Aston Martin</td>
+                            <td><a href="compare.html?a=alonso&amp;b=stroll" title="Fernando Alonso vs Lance Stroll">Alonso v Stroll</a></td>
+                            <td class="tm-num">19&ndash;2</td>
+                            <td class="tm-num">11&ndash;4</td>
+                            <td class="tm-num">7&ndash;0</td>
+                        </tr>
+                        <tr style="--team:#A7A9AC">
+                            <td class="tm-team">Cadillac</td>
+                            <td><a href="compare.html?a=bottas&amp;b=perez" title="Valtteri Bottas vs Sergio Pérez">Bottas v Pérez</a></td>
+                            <td class="tm-num">11&ndash;12</td>
+                            <td class="tm-num">5&ndash;15</td>
+                            <td class="tm-num">0&ndash;0</td>
+                        </tr>
+                    </tbody>
+                </table></div>
+                <p class="cmp-note">Rounds where both drivers raced for the same team. Race head-to-head counts a classified finish ahead of a retirement. Updated after round 22.</p>
+                <!-- BUILD:TEAMMATES:END -->
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <p class="footer-brand">F1wow News</p>
+                    <p class="footer-tagline">Independent Formula 1 news and analysis from the <a href="https://instagram.com/f1wow" target="_blank" rel="noopener">@f1wow</a> community.</p>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-heading">Stories</p>
+                    <a href="stories.html">All stories</a>
+                    <a href="race-reports.html">Race reports</a>
+                    <a href="news.html">News</a>
+                    <a href="technical.html">Technical</a>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-heading">Season</p>
+                    <a href="race-hub.html">Race Hub</a>
+                    <a href="calendar.html">Calendar</a>
+                    <a href="championship.html">Standings</a>
+                    <a href="championship-calculator.html">Title calculator</a>
+                    <a href="compare.html">Driver head-to-head</a>
+                    <a href="drivers.html">Drivers</a>
+                    <a href="teams.html">Teams</a>
+                    <a href="how-to-watch-f1.html">How to watch</a>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-heading">Site</p>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="subscribe.html">Newsletter</a>
+                    <a href="privacy-policy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 F1wow News. An unofficial, independent fan website, not associated with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trademarks of Formula One Licensing B.V.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/compare.js?v=20261206e" defer></script>
+    <script src="script.js?v=20261205u"></script>
+</body>
+</html>

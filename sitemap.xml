@@ -475,6 +475,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://f1wownews.com/compare.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://f1wownews.com/china-gp.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>

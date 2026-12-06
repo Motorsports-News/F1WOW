@@ -1,7 +1,8 @@
 {
   "scripts": {
     "generate-sitemap": "node scripts/generate-sitemap.js",
-    "publish": "node scripts/build-home.js && python scripts/gen-og-cards.py && node scripts/generate-sitemap.js"
+    "publish": "node scripts/build-home.js && python scripts/gen-og-cards.py && node scripts/generate-sitemap.js",
+    "compare-data": "python scripts/build-compare-data.py --fresh"
   },
   "devDependencies": {
     "glob": "^13.0.6"
