@@ -426,7 +426,8 @@
       "category": "news",
       "label": "Explainer",
       "event": "Abu Dhabi GP 2026",
-      "visual": false
+      "visualSelector": "figure.duel",
+      "visualAlt": "Line chart of Red Bull and McLaren constructors' points through 2026: McLaren led by 83 after Monza, and the two are tied on 456 before the Abu Dhabi finale"
     }
   ]
 }
