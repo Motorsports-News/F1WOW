@@ -850,8 +850,33 @@ async function switchCalcMode(mode) {
     calcCurrentRaceIndex = 0;
     document.getElementById('calcCarouselSection').dataset.ready = 'true';
     renderStandings(calcState.drivers);
+    if (!calcState.remainingRaces.length) {
+        renderSeasonComplete();
+        return;
+    }
     renderCarousel();
     recomputeResults();
+}
+
+// No races left: freeze the calculator on the final table instead of an empty scenario editor.
+// It switches back automatically once next season's calendar has unraced rounds.
+function renderSeasonComplete() {
+    const ordered = [...calcState.drivers].sort((a, b) => b.currentPoints - a.currentPoints);
+    const champ = ordered[0];
+    const second = ordered[1];
+    const isConstructors = calcMode === 'constructors';
+    const name = champ ? sanitizeHTML(champ.fullName || champ.name || champ.team || champ.code) : '';
+    const margin = champ && second ? champ.currentPoints - second.currentPoints : null;
+    const results = document.getElementById('calcResultsSection');
+    results.style.display = 'block';
+    results.innerHTML = `
+        <div class="calc-season-done">
+            <p class="calc-done-kicker">2026 season complete</p>
+            <h2 class="calc-done-title">${name} ${isConstructors ? 'are' : 'is'} the 2026 ${isConstructors ? "constructors'" : ''} champion${isConstructors ? 's' : ''}</h2>
+            <p class="calc-done-sub">${champ ? champ.currentPoints + ' points' : ''}${margin !== null ? ', ' + margin + ' clear of ' + sanitizeHTML(second.fullName || second.name || second.team || second.code) : ''}. The calculator returns when the 2027 season starts.</p>
+        </div>`;
+    document.getElementById('calcCarouselSection').innerHTML = `
+        <p class="calc-done-note">Every race has been run, so there is nothing left to simulate. The table below is the final 2026 classification and updates automatically from the official results. For how the last race shaped every position, read <a href="abu-dhabi-2026-finale-what-is-at-stake.html">what was at stake in Abu Dhabi</a>, and see the full season graph on the <a href="championship.html">standings page</a>.</p>`;
 }
 
 async function initChampionshipCalculator() {

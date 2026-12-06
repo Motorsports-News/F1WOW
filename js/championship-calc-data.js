@@ -1,3 +1,8 @@
+// Highest round that has an actual race result (results pages are merged by round upstream).
+function lastResultRound(mergedResults) {
+    return (mergedResults || []).reduce((m, r) => (r.Results && r.Results.length ? Math.max(m, parseInt(r.round)) : m), 0);
+}
+
 // Fetches and shapes live 2026 season data for the championship calculator.
 // Depends on globals from script.js: cachedJson, API_BASE, CURRENT_YEAR, fetchMergedSeasonResults.
 // Browser-only - not required() by the Node engine tests (see Task 5 notes in the plan).
@@ -39,7 +44,9 @@ async function loadChampionshipCalcData(topN, onStandingsReady) {
     const sprintResults = sprintData.MRData.RaceTable.Races;
 
     const remainingRaces = schedule
-        .filter(r => parseInt(r.round) > completedRound)
+        // A round counts as done only once its race result exists. Jolpica labels standings with the
+        // upcoming round before it is raced (Abu Dhabi 2026 showed as round 23 on race morning).
+        .filter(r => parseInt(r.round) > Math.min(completedRound, lastResultRound(mergedResults)))
         .map(r => ({ round: parseInt(r.round), name: r.raceName, date: r.date, isSprint: !!r.Sprint }));
 
     const drivers = standings.map(s => {
@@ -59,6 +66,7 @@ async function loadChampionshipCalcData(topN, onStandingsReady) {
         return {
             id,
             code: s.Driver.code,
+            fullName: `${s.Driver.givenName} ${s.Driver.familyName}`,
             team: s.Constructors?.[0]?.name || 'Unknown',
             currentPoints: parseFloat(s.points),
             pace: ChampionshipCalc.computePaceStats(gpHistory, sprintHistory), // display only (see Task 3 amendment)
@@ -97,7 +105,9 @@ async function loadConstructorCalcData(topN, onStandingsReady) {
     ]);
     const schedule = scheduleData.MRData.RaceTable.Races;
     const remainingRaces = schedule
-        .filter(r => parseInt(r.round) > completedRound)
+        // A round counts as done only once its race result exists. Jolpica labels standings with the
+        // upcoming round before it is raced (Abu Dhabi 2026 showed as round 23 on race morning).
+        .filter(r => parseInt(r.round) > Math.min(completedRound, lastResultRound(mergedResults)))
         .map(r => ({ round: parseInt(r.round), name: r.raceName, date: r.date, isSprint: !!r.Sprint }));
 
     const sprintResults = sprintData.MRData.RaceTable.Races;
