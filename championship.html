@@ -393,7 +393,7 @@
             stroke-width: 2;
         }
     </style>
-    <script src="script.js?v=20261205u"></script>
+    <script src="script.js?v=20261208b"></script>
     <script>
         // Enhanced Championship Graph
         (function() {
@@ -799,9 +799,8 @@
                 const races = [];
                 let offset = 0, total = Infinity;
                 while (offset < total) {
-                    const res = await fetch(`${GRAPH_API}/${path}.json?limit=100&offset=${offset}`);
-                    if (!res.ok) throw new Error(`${path} fetch failed`);
-                    const data = await res.json();
+                    // cachedJson (script.js) caches, retries and falls back to the published snapshot
+                    const data = await cachedJson(`${GRAPH_API}/${path}.json?limit=100&offset=${offset}`);
                     total = parseInt(data.MRData.total);
                     races.push(...(data.MRData.RaceTable?.Races || []));
                     offset += 100;

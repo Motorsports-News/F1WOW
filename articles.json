@@ -428,6 +428,19 @@
       "event": "Abu Dhabi GP 2026",
       "visualSelector": "figure.duel",
       "visualAlt": "Line chart of Red Bull and McLaren constructors' points through 2026: McLaren led by 83 after Monza, and the two are tied on 456 before the Abu Dhabi finale"
+    },
+    {
+      "slug": "abu-dhabi-gp-2026-race-report-verstappen-red-bull-third.html",
+      "title": "Abu Dhabi GP 2026: Verstappen Wins, Red Bull Pip McLaren",
+      "featuredTitle": "Verstappen wins the finale, and a penalty hands Red Bull third by one point",
+      "excerpt": "Verstappen passed Piastri with two laps left. Three hours later, a Norris penalty moved third in the constructors' championship, and about $10 million, from McLaren to Red Bull.",
+      "date": "2026-12-08",
+      "category": "race",
+      "label": "Race Report",
+      "driver": "Max Verstappen",
+      "event": "2026 Abu Dhabi Grand Prix",
+      "visualSelector": "#gapChart",
+      "visualAlt": "Bar chart of the Red Bull minus McLaren points gap after every round of 2026: McLaren up to 83 ahead after Monza, Red Bull finishing one point ahead after Abu Dhabi."
     }
   ]
 }

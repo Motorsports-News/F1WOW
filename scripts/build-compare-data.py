@@ -32,12 +32,30 @@ TEAM_HEX = {'Mercedes': '#27F4D2', 'Red Bull': '#3671C6', 'Ferrari': '#E8002D', 
             'Williams': '#64C4FF', 'Aston Martin': '#229971', 'Cadillac': '#A7A9AC'}
 
 
+OFFLINE = False   # Jolpica down: season data from the data/api snapshot, everything else from cache
+
+
+def snapshot(path):
+    """data/api mirror (scripts/build-api-snapshot.py) for season endpoints, else None."""
+    m = re.match(rf'({YEAR}(?:/[a-z]+)?)(?:\.json)(?:\?limit=\d+(?:&offset=(\d+))?)?$', path)
+    if not m:
+        return None
+    paged = m.group(2) is not None and m.group(1).split('/')[-1] in ('results', 'sprint', 'qualifying')
+    f = ROOT + 'data/api/' + m.group(1) + (f'.o{m.group(2)}' if paged else '') + '.json'
+    return json.load(open(f, encoding='utf-8')) if os.path.exists(f) else None
+
+
 def get(path):
+    global OFFLINE
     url = f'{B}/{path}'
     key = CACHE + hashlib.md5(url.encode()).hexdigest() + '.json'
-    if not FRESH and os.path.exists(key):
+    if OFFLINE:
+        snap = snapshot(path)
+        if snap:
+            return snap
+    if (not FRESH or OFFLINE) and os.path.exists(key):
         return json.load(open(key, encoding='utf-8'))
-    for i in range(6):
+    for i in range(1 if OFFLINE else 4):
         try:
             time.sleep(0.9)
             data = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'f1wow-compare'}), timeout=40))
@@ -45,8 +63,12 @@ def get(path):
             return data
         except Exception as e:
             print('  retry', i + 1, path, e)
-            time.sleep(6 * (i + 1))
-    raise SystemExit('API failed: ' + path)
+            time.sleep(4 * (i + 1))
+    if not OFFLINE:
+        print('  Jolpica unreachable: using data/api snapshot + cache (career totals topped up from the snapshot)')
+        OFFLINE = True
+        return get(path)
+    raise SystemExit('API failed and nothing cached: ' + path)
 
 
 def pages(path, key):
@@ -143,7 +165,13 @@ for rd, q in qual.items():
     p1 = next((x for x in q['QualifyingResults'] if x['position'] == '1'), None)
     if p1:
         POLES[p1['Driver']['driverId']] += 1
-print('career totals...')
+# newest round in the cached season results = the round the cached career queries are current to
+CACHED_LAST = 0
+for off in range(0, 1000, 100):
+    k = CACHE + hashlib.md5(f'{B}/{YEAR}/results.json?limit=100&offset={off}'.encode()).hexdigest() + '.json'
+    if os.path.exists(k):
+        CACHED_LAST = max([CACHED_LAST] + [int(r['round']) for r in json.load(open(k, encoding='utf-8'))['MRData']['RaceTable']['Races']])
+print('career totals...' + (f' (offline: adding rounds after {CACHED_LAST})' if OFFLINE else ''))
 for did, d in drivers.items():
     c = {}
     first = get(f'drivers/{did}/results.json?limit=1')['MRData']
@@ -151,6 +179,13 @@ for did, d in drivers.items():
     c['debut'] = int(first['RaceTable']['Races'][0]['season']) if first['RaceTable']['Races'] else None
     c['wins'] = int(get(f'drivers/{did}/results/1.json?limit=1')['MRData']['total'])
     c['podiums'] = c['wins'] + sum(int(get(f'drivers/{did}/results/{p}.json?limit=1')['MRData']['total']) for p in (2, 3))
+    if OFFLINE:   # cached career queries predate the snapshot's newest rounds: add those rounds
+        for rd, race in res.items():
+            e = next((x for x in race['Results'] if x['Driver']['driverId'] == did), None)
+            if e and rd > CACHED_LAST:
+                c['starts'] += 1
+                c['wins'] += e['position'] == '1'
+                c['podiums'] += e['position'] in ('1', '2', '3')
     c['poles'] = POLES.get(did, 0)
     c['titles'] = sum(1 for yr, champ in CHAMPIONS.items() if champ == did)
     d['career'] = c

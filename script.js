@@ -11,6 +11,32 @@ function sanitizeHTML(str) {
 const API_BASE = 'https://api.jolpi.ca/ergast/f1';
 const CURRENT_YEAR = 2026;
 
+// Static mirror of the Jolpica endpoints, rebuilt after every race (scripts/build-api-snapshot.py).
+// 'https://api.jolpi.ca/ergast/f1/2026/results.json?limit=100&offset=200' -> 'data/api/2026/results.o200.json'
+function apiSnapshotPath(url) {
+    if (!url.startsWith(API_BASE + '/')) return null;
+    const u = new URL(url);
+    const path = u.pathname.replace(/^\/ergast\/f1\//, '').replace(/\.json$/, '');
+    const offset = parseInt(u.searchParams.get('offset') || '0', 10);
+    const paged = /\/(results|sprint|qualifying)$/.test(path) && u.searchParams.has('offset');
+    return 'data/api/' + path + (paged ? '.o' + offset : '') + '.json';
+}
+
+async function snapshotJson(url) {
+    const path = apiSnapshotPath(url);
+    if (!path) return null;
+    const res = await fetch(path + '?v=' + Math.floor(Date.now() / 600000));
+    if (!res.ok) return null;
+    const data = await res.json();
+    // honour small limits on single-race requests (race hub asks for the podium with limit=3)
+    const limit = parseInt(new URL(url).searchParams.get('limit') || '0', 10);
+    const races = data?.MRData?.RaceTable?.Races;
+    if (limit && limit < 30 && races?.length === 1 && races[0].Results) races[0].Results = races[0].Results.slice(0, limit);
+    return data;
+}
+
+let apiDownUntil = 0;   // after one hard failure, go straight to the snapshot for 2 minutes
+
 // Cached JSON fetch — jolpica allows ~500 req/hr/IP; cache 5 min per URL in localStorage
 async function cachedJson(url, ttlMs = 5 * 60 * 1000) {
     const key = 'f1wow_api_' + url;
@@ -18,6 +44,10 @@ async function cachedJson(url, ttlMs = 5 * 60 * 1000) {
         const hit = JSON.parse(localStorage.getItem(key));
         if (hit && Date.now() - hit.t < ttlMs) return hit.d;
     } catch (e) { /* corrupt entry — refetch */ }
+    if (Date.now() < apiDownUntil) {
+        const snap = await snapshotJson(url).catch(() => null);
+        if (snap) return snap;
+    }
     try {
         // Jolpica allows ~4 requests/second; a refused request (429, often surfacing as a CORS
         // error) is retried after a short back-off instead of failing the whole page.
@@ -36,7 +66,11 @@ async function cachedJson(url, ttlMs = 5 * 60 * 1000) {
         try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: data })); } catch (e) { /* storage full */ }
         return data;
     } catch (err) {
-        // API down or rate-limited: an older cached copy beats the hardcoded fallback
+        // API down or rate-limited: our published snapshot (updated after every race) first,
+        // then an older cached copy; both beat the hardcoded fallback
+        apiDownUntil = Date.now() + 2 * 60 * 1000;
+        const snap = await snapshotJson(url).catch(() => null);
+        if (snap) return snap;
         try {
             const stale = JSON.parse(localStorage.getItem(key));
             if (stale && stale.d) return stale.d;
@@ -595,6 +629,7 @@ function startCountdown() {
 
     let nextRaceName = null;
     let nextRaceDate = null;
+    let seasonOver = false;
 
     async function fetchNextRace() {
         try {
@@ -605,6 +640,8 @@ function startCountdown() {
             if (next) {
                 nextRaceName = next.raceName;
                 nextRaceDate = new Date(next.date + 'T' + (next.time || '14:00:00Z'));
+            } else if (races.length) {
+                seasonOver = true;
             }
         } catch (e) {
             // Fallback to hardcoded schedule — pick by date, never by a stale 'next' flag
@@ -617,8 +654,23 @@ function startCountdown() {
             if (next) {
                 nextRaceName = next.name + ' GP';
                 nextRaceDate = fallbackRaceDay(next);
+            } else {
+                seasonOver = true;
             }
         }
+    }
+
+    // Off-season: no race left on the calendar, so point at the final standings instead of a dead 00:00 clock
+    function showSeasonOver() {
+        const strip = document.querySelector('.race-strip');
+        const label = strip && strip.querySelector('.race-strip-label');
+        const raceNameEl = document.querySelector('.next-race-name');
+        const countdownEl = document.getElementById('countdown');
+        const link = strip && strip.querySelector('.race-strip-link');
+        if (label) label.textContent = 'Off-season';
+        if (raceNameEl) raceNameEl.textContent = CURRENT_YEAR + ' season complete';
+        if (countdownEl) countdownEl.style.display = 'none';
+        if (link) { link.href = 'championship.html'; link.innerHTML = 'Final standings &rarr;'; }
     }
 
     function updateCountdown() {
@@ -652,6 +704,7 @@ function startCountdown() {
     }
 
     fetchNextRace().then(() => {
+        if (!nextRaceDate && seasonOver) { showSeasonOver(); return; }
         updateCountdown();
         setInterval(updateCountdown, 1000);
     });

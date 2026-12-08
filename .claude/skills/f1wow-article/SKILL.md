@@ -106,6 +106,19 @@ visualAlt (real description of that chart)`. The generator picks lists/tables ba
 7. Append a dated entry to `PRODUCTION_AUDIT_2026-07-18.md` (untracked) and update this skill's changelog.
 
 ## 6. Traps (hard-won)
+- **Jolpica can be down for days** (Cloudflare 530 / error 1033 after Abu Dhabi 2026). Then: race data from **OpenF1**
+  (`https://api.openf1.org/v1/` — sessions?meeting_key=, session_result, championship_drivers/teams, position, laps,
+  stints, race_control; no key needed). Rebuild the site's mirror with
+  `WINNER_MS=<race ms> python scripts/build-api-snapshot.py --openf1 <round>:<race session_key>` — it fills the missing
+  round from OpenF1 in Jolpica format, recomputes standings and checks driver points against OpenF1. script.js
+  `cachedJson()` serves `data/api/` whenever Jolpica fails, so standings/graph/hub/calculator stay current. When Jolpica
+  is back, run `npm run compare-data` again (snapshot + head-to-head from official data).
+- OpenF1 stint `lap_start` of stint N+1 = the pit lap (matched Sky's laps). Lap chart = position at each lap's end
+  (position feed + lap timing); fine for a chart, but attribute exact pass laps to a written report.
+- Wide SVG charts on phones: don't shrink 720px charts to 350px (text becomes ~6px). Give the figure
+  `overflow-x:auto` and the svg `min-width:620px` under 600px, and say "swipe" in the note.
+- `gen-lead-visuals.js` hides `.note` elements: SVG annotation text must use another class (`ann`) or it vanishes
+  from the homepage image.
 - **After every race** also refresh the head-to-head tool: `npm run compare-data` (rebuilds data/compare-2026.json + the static teammate table in compare.html; ~170 API calls, cached per run). Jolpica's driver-scoped `qualifying/1` filter is unreliable (returned all of Hadjar's quali results) and `drivers/{id}/driverStandings` returns 400 — count poles from the global `qualifying/1` list and titles from per-season champions.
 - SEO head: `<title>` ≤60 chars (before " - F1wow News"), description ≤160, and `article:published_time` = JSON-LD datePublished = visible date. Cloning a shell copied the old article's published_time (Sep 5) into two December articles — article_kit.meta() now sets it and asserts lengths. Fix existing pages with `scripts/fix-seo-meta.py`. Kit smoke test writes `scratch-kit-test.html` in the site root: DELETE it before `npm run publish` or it lands in the sitemap.
 - Share card (og-<slug>.jpg) is built by `scripts/gen-og-cards.py` during `npm run publish`: headline (uppercase, Bahnschrift Bold Condensed) on the left, the article's `images/lead/<slug>.jpg` chart on the right. So the lead visual must exist BEFORE `npm run publish`, or the card falls back to text-only. Apps cache previews per URL: to force a fresh preview on an already-shared link, share `<url>?v=2`.
@@ -118,6 +131,8 @@ visualAlt (real description of that chart)`. The generator picks lists/tables ba
 - Homepage lead without a visual renders as a narrow text column — always provide one.
 
 ## Changelog
+- 2026-12-08 — Abu Dhabi race report (Verstappen win, Red Bull P3 by 1 pt after Norris penalty) built with Jolpica down:
+  OpenF1 + build-api-snapshot.py; new custom charts (lap chart, diverging points-gap bars) in gen-abu-dhabi-race-2026.py.
 - 2026-12-06 — Added compare.html (driver head-to-head) + `npm run compare-data` post-race step.
 - 2026-12-06 — SEO audit: fixed wrong published_time + over-long titles/descriptions on the two new articles; kit now enforces them.
 - 2026-12-06 — Share cards redesigned: condensed headline + article chart (owner: "thumbnail is just write up").
