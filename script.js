@@ -660,17 +660,32 @@ function startCountdown() {
         }
     }
 
-    // Off-season: no race left on the calendar, so point at the final standings instead of a dead 00:00 clock
-    function showSeasonOver() {
+    // Off-season: count the days to next season's opener (data/calendar-2027.json, built by
+    // scripts/gen-calendar-2027.py). Session times aren't published yet, so only days are shown.
+    async function showSeasonOver() {
         const strip = document.querySelector('.race-strip');
         const label = strip && strip.querySelector('.race-strip-label');
         const raceNameEl = document.querySelector('.next-race-name');
         const countdownEl = document.getElementById('countdown');
         const link = strip && strip.querySelector('.race-strip-link');
-        if (label) label.textContent = 'Off-season';
-        if (raceNameEl) raceNameEl.textContent = CURRENT_YEAR + ' season complete';
-        if (countdownEl) countdownEl.style.display = 'none';
-        if (link) { link.href = 'championship.html'; link.innerHTML = 'Final standings &rarr;'; }
+        let next = null;
+        try {
+            const res = await fetch('data/calendar-' + (CURRENT_YEAR + 1) + '.json');
+            if (res.ok) next = (await res.json()).races.find(r => new Date(r.raceDate + 'T23:59:00Z') > new Date());
+        } catch (e) { /* no next-season calendar yet */ }
+        if (link) { link.href = 'calendar.html'; link.innerHTML = (CURRENT_YEAR + 1) + ' calendar &rarr;'; }
+        if (!next) {
+            if (label) label.textContent = 'Off-season';
+            if (raceNameEl) raceNameEl.textContent = CURRENT_YEAR + ' season complete';
+            if (countdownEl) countdownEl.style.display = 'none';
+            return;
+        }
+        if (label) label.textContent = next.round === 1 ? 'Season opener' : 'Next race';
+        if (raceNameEl) raceNameEl.textContent = next.name + ' GP ' + next.raceDate.slice(0, 4) + ' · ' + next.dates;
+        const days = Math.max(0, Math.ceil((new Date(next.raceDate + 'T00:00:00Z') - Date.now()) / 86400000));
+        const d = document.getElementById('days');
+        if (d) d.textContent = String(days);
+        ['hours', 'minutes', 'seconds'].forEach(id => { const el = document.getElementById(id); if (el && el.parentElement) el.parentElement.style.display = 'none'; });
     }
 
     function updateCountdown() {

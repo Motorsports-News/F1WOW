@@ -1,0 +1,226 @@
+{
+ "season": 2027,
+ "source": "FIA WMSC, 16 Sep 2026",
+ "testing": {
+  "venue": "Bahrain",
+  "dates": "Feb 24–27"
+ },
+ "races": [
+  {
+   "round": 1,
+   "name": "Bahrain",
+   "circuit": "Bahrain International Circuit",
+   "city": "Sakhir",
+   "dates": "Mar 12–14",
+   "raceDate": "2027-03-14",
+   "sprint": true
+  },
+  {
+   "round": 2,
+   "name": "Saudi Arabia",
+   "circuit": "Jeddah Corniche Circuit",
+   "city": "Jeddah",
+   "dates": "Mar 19–21",
+   "raceDate": "2027-03-21",
+   "sprint": false
+  },
+  {
+   "round": 3,
+   "name": "Australia",
+   "circuit": "Albert Park",
+   "city": "Melbourne",
+   "dates": "Apr 2–4",
+   "raceDate": "2027-04-04",
+   "sprint": true
+  },
+  {
+   "round": 4,
+   "name": "Japan",
+   "circuit": "Suzuka",
+   "city": "Suzuka",
+   "dates": "Apr 9–11",
+   "raceDate": "2027-04-11",
+   "sprint": true
+  },
+  {
+   "round": 5,
+   "name": "China",
+   "circuit": "Shanghai International Circuit",
+   "city": "Shanghai",
+   "dates": "Apr 16–18",
+   "raceDate": "2027-04-18",
+   "sprint": false
+  },
+  {
+   "round": 6,
+   "name": "Miami",
+   "circuit": "Miami International Autodrome",
+   "city": "Miami",
+   "dates": "Apr 30 – May 2",
+   "raceDate": "2027-05-02",
+   "sprint": false
+  },
+  {
+   "round": 7,
+   "name": "Canada",
+   "circuit": "Circuit Gilles Villeneuve",
+   "city": "Montreal",
+   "dates": "May 21–23",
+   "raceDate": "2027-05-23",
+   "sprint": true
+  },
+  {
+   "round": 8,
+   "name": "Monaco",
+   "circuit": "Circuit de Monaco",
+   "city": "Monte Carlo",
+   "dates": "Jun 4–6",
+   "raceDate": "2027-06-06",
+   "sprint": true
+  },
+  {
+   "round": 9,
+   "name": "Portugal",
+   "circuit": "Algarve International Circuit",
+   "city": "Portimão",
+   "dates": "Jun 18–20",
+   "raceDate": "2027-06-20",
+   "sprint": false
+  },
+  {
+   "round": 10,
+   "name": "Great Britain",
+   "circuit": "Silverstone",
+   "city": "Silverstone",
+   "dates": "Jul 2–4",
+   "raceDate": "2027-07-04",
+   "sprint": true
+  },
+  {
+   "round": 11,
+   "name": "Austria",
+   "circuit": "Red Bull Ring",
+   "city": "Spielberg",
+   "dates": "Jul 9–11",
+   "raceDate": "2027-07-11",
+   "sprint": false
+  },
+  {
+   "round": 12,
+   "name": "Belgium",
+   "circuit": "Spa-Francorchamps",
+   "city": "Spa",
+   "dates": "Jul 23–25",
+   "raceDate": "2027-07-25",
+   "sprint": false
+  },
+  {
+   "round": 13,
+   "name": "Hungary",
+   "circuit": "Hungaroring",
+   "city": "Budapest",
+   "dates": "Jul 30 – Aug 1",
+   "raceDate": "2027-08-01",
+   "sprint": false
+  },
+  {
+   "round": 14,
+   "name": "Italy",
+   "circuit": "Monza",
+   "city": "Monza",
+   "dates": "Sep 3–5",
+   "raceDate": "2027-09-05",
+   "sprint": true
+  },
+  {
+   "round": 15,
+   "name": "Spain",
+   "circuit": "Madring",
+   "city": "Madrid",
+   "dates": "Sep 10–12",
+   "raceDate": "2027-09-12",
+   "sprint": false
+  },
+  {
+   "round": 16,
+   "name": "Azerbaijan",
+   "circuit": "Baku City Circuit",
+   "city": "Baku",
+   "dates": "Sep 24–26",
+   "raceDate": "2027-09-26",
+   "sprint": false
+  },
+  {
+   "round": 17,
+   "name": "Turkey",
+   "circuit": "Istanbul Park",
+   "city": "Istanbul",
+   "dates": "Oct 1–3",
+   "raceDate": "2027-10-03",
+   "sprint": false
+  },
+  {
+   "round": 18,
+   "name": "Singapore",
+   "circuit": "Marina Bay",
+   "city": "Singapore",
+   "dates": "Oct 8–10",
+   "raceDate": "2027-10-10",
+   "sprint": false
+  },
+  {
+   "round": 19,
+   "name": "United States",
+   "circuit": "Circuit of the Americas",
+   "city": "Austin",
+   "dates": "Oct 22–24",
+   "raceDate": "2027-10-24",
+   "sprint": false
+  },
+  {
+   "round": 20,
+   "name": "Mexico City",
+   "circuit": "Autódromo Hermanos Rodríguez",
+   "city": "Mexico City",
+   "dates": "Oct 29–31",
+   "raceDate": "2027-10-31",
+   "sprint": false
+  },
+  {
+   "round": 21,
+   "name": "São Paulo",
+   "circuit": "Interlagos",
+   "city": "São Paulo",
+   "dates": "Nov 5–7",
+   "raceDate": "2027-11-07",
+   "sprint": true
+  },
+  {
+   "round": 22,
+   "name": "Las Vegas",
+   "circuit": "Las Vegas Strip Circuit",
+   "city": "Las Vegas",
+   "dates": "Nov 18–20",
+   "raceDate": "2027-11-20",
+   "sprint": false
+  },
+  {
+   "round": 23,
+   "name": "Qatar",
+   "circuit": "Lusail International Circuit",
+   "city": "Lusail",
+   "dates": "Dec 3–5",
+   "raceDate": "2027-12-05",
+   "sprint": true
+  },
+  {
+   "round": 24,
+   "name": "Abu Dhabi",
+   "circuit": "Yas Marina",
+   "city": "Abu Dhabi",
+   "dates": "Dec 10–12",
+   "raceDate": "2027-12-12",
+   "sprint": true
+  }
+ ]
+}
