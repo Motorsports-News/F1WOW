@@ -23,7 +23,7 @@ async function initHomepageTracker() {
     try {
         const standingsPromise = cachedJson(`${API_BASE}/${CURRENT_YEAR}/driverstandings.json`);
         const mergedResultsPromise = fetchMergedSeasonResults();
-        const sprintDataPromise = cachedJson(`${API_BASE}/${CURRENT_YEAR}/sprint.json?limit=200`);
+        const sprintDataPromise = fetchSeasonSprints();
 
         const [standingsData, mergedResults, sprintData] = await Promise.all([
             standingsPromise, mergedResultsPromise, sprintDataPromise

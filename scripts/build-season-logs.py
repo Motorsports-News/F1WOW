@@ -21,12 +21,47 @@ for r in sprints:
         spr[(int(r['round']), e['Driver']['driverId'])] += float(e['points'])
 
 
+def is_finish(e):
+    return e['positionText'].isdigit() and FINISHED.match(e['status'])
+
+
 def cell(e):
-    if e['positionText'].isdigit() and FINISHED.match(e['status']):
+    """Same labels as the live renderer in script.js (initProfileSeasonLog)."""
+    if is_finish(e):
         return 'P' + e['positionText']
-    if e['positionText'].isdigit():
-        return f"{'Disqualified' if e['status'] == 'Disqualified' else 'Retired'} (classified P{e['positionText']})"
-    return {'R': 'Retired', 'W': 'Did not start', 'D': 'Disqualified', 'N': 'Not classified', 'E': 'Excluded'}.get(e['positionText'], e['status'])
+    if e['status'] in ('Did not start', 'Withdrew'):
+        return '<abbr title="Did not start">DNS</abbr>'
+    if e['status'] == 'Disqualified':
+        return '<abbr title="Disqualified">DSQ</abbr>'
+    return f'<abbr title="{e["status"]}">DNF</abbr>' + (f' (P{e["positionText"]})' if e['positionText'].isdigit() else '')
+
+
+cstand = json.load(open(ROOT + 'data/api/2026/constructorstandings.json', encoding='utf-8'))['MRData']['StandingsTable']['StandingsLists'][0]['ConstructorStandings']
+COFFICIAL = {x['Constructor']['constructorId']: float(x['points']) for x in cstand}
+nt = 0
+for page in sorted(glob.glob(ROOT + 'team-*.html')):
+    tid = page.split('team-', 1)[1][:-5]
+    s = open(page, encoding='utf-8').read()
+    m = re.search(r'(season points log">.*?<tbody>\n).*?(\n\s*</tbody>)', s, flags=re.S)
+    if not m:
+        continue
+    rows, total = [], 0.0
+    for r in races:
+        cars = [x for x in r['Results'] if x['Constructor']['constructorId'] == tid]
+        if not cars:
+            continue
+        pts = sum(float(x['points']) + spr[(int(r['round']), x['Driver']['driverId'])] for x in cars)
+        total += pts
+        fin = [int(x['positionText']) for x in cars if is_finish(x)]
+        best = 'P%d' % min(fin) if fin else ('DNS' if all(x['status'] in ('Did not start', 'Withdrew') for x in cars) else 'DNF')
+        rows.append(f'<tr class="standings-row"><td>{r["round"]}</td><td>{LOC(r)}</td><td>{best}</td><td>{pts:g}</td></tr>')
+    if abs(total - COFFICIAL.get(tid, 0)) > 0.01:
+        raise SystemExit(f'{tid}: team log adds up to {total:g}, official {COFFICIAL.get(tid)} - not written')
+    s = s.replace(m.group(0), m.group(1) + '\n'.join(rows) + m.group(2), 1)
+    open(page, 'w', encoding='utf-8', newline='').write(s)
+    nt += 1
+    print(f'  {tid:16} {len(rows):2} races, {total:g} pts = official')
+print(nt, 'team logs written')
 
 
 n = 0

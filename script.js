@@ -1773,6 +1773,26 @@ async function fetchMergedSeasonResults() {
     return Array.from(merged.values()).sort((a, b) => parseInt(a.round) - parseInt(b.round));
 }
 
+// Every sprint result of the season, paged like the race results (Jolpica caps limit at 100;
+// 2026 has 132 sprint entries, so a single limit=200 request silently dropped the last sprints).
+// Returns the usual MRData shape so callers can keep reading .MRData.RaceTable.Races.
+async function fetchSeasonSprints() {
+    const LIMIT = 100, races = [];
+    let total = Infinity;
+    for (let offset = 0; offset < total; offset += LIMIT) {
+        const data = await cachedJson(`${API_BASE}/${CURRENT_YEAR}/sprint.json?limit=${LIMIT}&offset=${offset}`);
+        total = parseInt(data.MRData.total);
+        races.push(...(data.MRData.RaceTable?.Races || []));
+    }
+    const merged = new Map();
+    races.forEach(r => {
+        if (!merged.has(r.round)) merged.set(r.round, { ...r, SprintResults: [...r.SprintResults] });
+        else merged.get(r.round).SprintResults.push(...r.SprintResults);
+    });
+    const list = Array.from(merged.values()).sort((a, b) => parseInt(a.round) - parseInt(b.round));
+    return { MRData: { total: String(total), RaceTable: { season: String(CURRENT_YEAR), Races: list } } };
+}
+
 async function initProfileSeasonLog() {
     const path = window.location.pathname;
     const driverMatch = path.match(/driver-([a-z0-9_]+)\.html/i);
@@ -1807,85 +1827,78 @@ async function initProfileSeasonLog() {
             }
         };
 
+        // A finish = classified AND running at the flag. Jolpica gives classified retirements a
+        // position too (status "Retired"), so the status decides, not the position.
+        const isFinish = x => /^\d+$/.test(x.positionText) && /^(Finished|Lapped|\+\d+ Laps?)$/.test(x.status);
+        const notStarted = x => /Did not start|Withdrew/.test(x.status);
+        const cellText = x => {
+            if (isFinish(x)) return 'P' + x.positionText;
+            if (notStarted(x)) return '<abbr title="Did not start">DNS</abbr>';
+            if (x.status === 'Disqualified') return '<abbr title="Disqualified">DSQ</abbr>';
+            return `<abbr title="${sanitizeHTML(x.status)}">DNF</abbr>` + (/^\d+$/.test(x.positionText) ? ` (P${x.positionText})` : '');
+        };
+        // Grand Prix + sprint points, so each row adds up to the official total
+        const sprintPts = {};
+        try {
+            const sd = await fetchSeasonSprints();
+            (sd?.MRData?.RaceTable?.Races || []).forEach(r => r.SprintResults.forEach(x => {
+                sprintPts[r.round + '|' + x.Driver.driverId] = parseFloat(x.points);
+            }));
+        } catch (e) { /* no sprint data: GP points only */ }
+        const fmtPts = n => String(Math.round(n * 10) / 10);
+
         if (driverMatch) {
             const driverId = driverMatch[1];
-            let dnfs = 0;
+            let dnfs = 0, wins = 0, podiums = 0, best = null;
             races.forEach(r => {
                 const label = r.Circuit?.Location?.locality || r.raceName.replace(' Grand Prix', '');
                 const res = r.Results.find(x => x.Driver.driverId === driverId);
                 if (!res) return;
-                const finished = (res.status === 'Finished' || res.status.includes('Lap'));
-                const pos = parseInt(res.position);
+                const fin = isFinish(res);
+                const pos = parseInt(res.positionText, 10);
                 let cls = 'standings-row';
-                if (!finished) { cls += ' is-dnf'; dnfs++; }
+                if (!fin) { cls += ' is-dnf'; if (!notStarted(res)) dnfs++; }
                 else if (pos === 1) cls += ' is-win';
                 else if (pos <= 3) cls += ' is-podium';
                 else if (pos <= 10) cls += ' is-points';
-                const result = finished ? `P${pos}` : `<abbr title="${sanitizeHTML(res.status)}">DNF</abbr>`;
-                rows += `<tr class="${cls}"><td>${r.round}</td><td>${sanitizeHTML(label)}</td><td>${result}</td><td>${res.points}</td></tr>`;
+                if (fin) { wins += pos === 1; podiums += pos <= 3; best = best === null ? pos : Math.min(best, pos); }
+                const pts = parseFloat(res.points) + (sprintPts[r.round + '|' + driverId] || 0);
+                rows += `<tr class="${cls}"><td>${r.round}</td><td>${sanitizeHTML(label)}</td><td>${cellText(res)}</td><td>${fmtPts(pts)}</td></tr>`;
             });
-            // refresh the summary sentence with live stats too
-            const finishes = [];
-            races.forEach(r => {
-                const res = r.Results.find(x => x.Driver.driverId === driverId);
-                if (res && (res.status === 'Finished' || res.status.includes('Lap'))) finishes.push(parseInt(res.position));
-            });
-            const podiums = finishes.filter(p => p <= 3).length;
-            const wins = finishes.filter(p => p === 1).length;
-            const best = finishes.length ? Math.min(...finishes) : null;
             injectLogChips([
                 { n: wins, label: 'Wins' },
                 { n: podiums, label: 'Podiums' },
                 { n: best ? 'P' + best : '—', label: 'Best' },
                 { n: dnfs, label: 'DNFs' }
             ]);
-            const summaryEl = document.querySelector('.profile-body > p');
-            if (summaryEl && best) {
-                const lastName = summaryEl.textContent.match(/^(\S+)/)?.[1] || '';
-                let facts = `Across ${races.length} races in 2026, ${lastName} has taken ${podiums} podium${podiums !== 1 ? 's' : ''}`;
-                if (wins) facts += ` and ${wins} win${wins !== 1 ? 's' : ''}`;
-                facts += `, with a best finish of P${best}.`;
-                const link = summaryEl.querySelector('a');
-                if (link) {
-                    summaryEl.innerHTML = summaryEl.innerHTML.split('</a>')[0] + '</a>. ' + facts;
-                } else {
-                    summaryEl.textContent = facts;
-                }
-            }
         } else if (teamMatch) {
             const teamId = teamMatch[1];
             let tWins = 0, tPodiums = 0, tBest = null, tDnf = 0;
             races.forEach(r => {
                 const label = r.Circuit?.Location?.locality || r.raceName.replace(' Grand Prix', '');
-                const teamResults = r.Results.filter(x => x.Constructor.constructorId === teamId);
-                if (!teamResults.length) return;
-                const pts = teamResults.reduce((sum, x) => sum + parseFloat(x.points), 0);
-                const best = Math.min(...teamResults.map(x => parseInt(x.position)));
-                const anyFinished = teamResults.some(x => x.status === 'Finished' || x.status.includes('Lap'));
+                const cars = r.Results.filter(x => x.Constructor.constructorId === teamId);
+                if (!cars.length) return;
+                const pts = cars.reduce((sum, x) => sum + parseFloat(x.points) + (sprintPts[r.round + '|' + x.Driver.driverId] || 0), 0);
+                const finishes = cars.filter(isFinish).map(x => parseInt(x.positionText, 10));
+                tDnf += cars.filter(x => !isFinish(x) && !notStarted(x)).length;
+                tWins += finishes.filter(p => p === 1).length;
+                tPodiums += finishes.filter(p => p <= 3).length;
+                const best = finishes.length ? Math.min(...finishes) : null;
                 let cls = 'standings-row';
-                if (!anyFinished) { cls += ' is-dnf'; tDnf++; }
-                else if (best === 1) { cls += ' is-win'; tWins++; }
-                else if (best <= 3) { cls += ' is-podium'; tPodiums++; }
+                if (best === null) cls += ' is-dnf';
+                else if (best === 1) cls += ' is-win';
+                else if (best <= 3) cls += ' is-podium';
                 else if (best <= 10) cls += ' is-points';
-                if (!tBest || best < tBest) tBest = best;
-                rows += `<tr class="${cls}"><td>${r.round}</td><td>${sanitizeHTML(label)}</td><td>P${best}</td><td>${pts}</td></tr>`;
+                if (best !== null && (tBest === null || best < tBest)) tBest = best;
+                const bestCell = best !== null ? 'P' + best : (cars.every(notStarted) ? 'DNS' : 'DNF');
+                rows += `<tr class="${cls}"><td>${r.round}</td><td>${sanitizeHTML(label)}</td><td>${bestCell}</td><td>${fmtPts(pts)}</td></tr>`;
             });
             injectLogChips([
                 { n: tWins, label: 'Wins' },
                 { n: tPodiums, label: 'Podiums' },
                 { n: tBest ? 'P' + tBest : '—', label: 'Best' },
-                { n: tDnf, label: 'DNFs' }
+                { n: tDnf, label: 'Retirements' }
             ]);
-            const teamSummary = document.querySelector('.profile-body > p');
-            const roundsRun = races.filter(r => r.Results.some(x => x.Constructor.constructorId === teamId)).length;
-            if (teamSummary && roundsRun) {
-                const tPts = races.reduce((sum, r) => sum + r.Results
-                    .filter(x => x.Constructor.constructorId === teamId)
-                    .reduce((a, x) => a + parseFloat(x.points), 0), 0);
-                teamSummary.textContent = `Across ${roundsRun} rounds in 2026, the team has scored ${tPts} Grand Prix points`
-                    + (tWins ? `, with ${tWins} win${tWins !== 1 ? 's' : ''} and ${tPodiums + tWins} podium${tPodiums + tWins !== 1 ? 's' : ''}.` : tPodiums ? `, with ${tPodiums} podium${tPodiums !== 1 ? 's' : ''}.` : '.')
-                    + (tBest ? ` Best result: P${tBest}.` : '');
-            }
         }
 
         if (rows) tbody.innerHTML = rows;

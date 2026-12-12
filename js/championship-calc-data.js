@@ -21,7 +21,7 @@ async function loadChampionshipCalcData(topN, onStandingsReady) {
     const standingsPromise = cachedJson(`${API_BASE}/${CURRENT_YEAR}/driverstandings.json`);
     const scheduleDataPromise = cachedJson(`${API_BASE}/${CURRENT_YEAR}.json?limit=30`);
     const mergedResultsPromise = fetchMergedSeasonResults();
-    const sprintDataPromise = cachedJson(`${API_BASE}/${CURRENT_YEAR}/sprint.json?limit=200`);
+    const sprintDataPromise = fetchSeasonSprints();
 
     const standingsData = await standingsPromise;
     const list = standingsData.MRData.StandingsTable.StandingsLists[0];
@@ -84,7 +84,7 @@ async function loadConstructorCalcData(topN, onStandingsReady) {
     const standingsPromise = cachedJson(`${API_BASE}/${CURRENT_YEAR}/constructorstandings.json`);
     const scheduleDataPromise = cachedJson(`${API_BASE}/${CURRENT_YEAR}.json?limit=30`);
     const mergedResultsPromise = fetchMergedSeasonResults();
-    const sprintDataPromise = cachedJson(`${API_BASE}/${CURRENT_YEAR}/sprint.json?limit=200`);
+    const sprintDataPromise = fetchSeasonSprints();
 
     const standingsData = await standingsPromise;
     const list = standingsData.MRData.StandingsTable.StandingsLists[0];

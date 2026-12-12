@@ -48,7 +48,7 @@
             if (!raced) return;
             pts += x.p;
             if (x.f) fin.push(x.f);
-            if (x.st) dnf++;
+            if (x.st && x.st !== 'W') dnf++;   // retirements: DNS is not a retirement
             if (y) { both++; if ((x.f || y.f) && (x.f || 99) < (y.f || 99)) rW++; }
         });
         return {

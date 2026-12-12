@@ -106,6 +106,15 @@ visualAlt (real description of that chart)`. The generator picks lists/tables ba
 7. Append a dated entry to `PRODUCTION_AUDIT_2026-07-18.md` (untracked) and update this skill's changelog.
 
 ## 6. Traps (hard-won)
+- **NEVER publish a stat that was not checked against a second source** (2026-12-12: owner was embarrassed by wrong
+  head-to-head numbers — Kimi "8 poles", "0 DNF"). Rules learnt:
+  - Pole = official credit: a fastest qualifier with a grid penalty loses it to the P1 starter (Las Vegas 2026 ->
+    Verstappen). Never count sprint poles. Never use "qualifying P1" alone.
+  - Retirement = race status, not position: Jolpica gives classified retirements a number (status "Retired").
+  - Jolpica history has errors (Sainz Brazil 2015 DNS marked Retired, Norris Mexico 2019 start marked Withdrew,
+    withdrawn entries missing). Career totals come from data/career-reference.json (official stats via Wikipedia).
+  - After every race `npm run compare-data` runs verify-compare-data.py and stops on any mismatch; also re-check
+    round results against OpenF1 session_result (done 2026-12-12: 960 values + 6 sprint weekends, 0 real mismatches).
 - **Jolpica can be down for days** (Cloudflare 530 / error 1033 after Abu Dhabi 2026). Then: race data from **OpenF1**
   (`https://api.openf1.org/v1/` — sessions?meeting_key=, session_result, championship_drivers/teams, position, laps,
   stints, race_control; no key needed). Rebuild the site's mirror with
