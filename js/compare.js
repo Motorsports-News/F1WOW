@@ -37,9 +37,10 @@
     function stats(d, other, idx) {
         let qW = 0, rW = 0, both = 0, pts = 0;
         const fin = [], qs = [];
-        let dnf = 0;
+        let dnf = 0, poles = 0;
         d.rounds.forEach((x, i) => {
             if (!idx.has(i) || !x) return;
+            if (x.pole) poles++;          // official pole (grid-penalty cases credited to the P1 starter)
             const y = other.rounds[i];
             const raced = D.rounds[i].raced;
             if (x.q) qs.push(x.q);
@@ -55,7 +56,7 @@
             pts: range === 'all' ? d.pts : pts,      // whole season: the official total
             wins: fin.filter(p => p === 1).length,
             pods: fin.filter(p => p <= 3).length,
-            poles: qs.filter(p => p === 1).length,
+            poles,
             top10: fin.filter(p => p <= 10).length,
             best: fin.length ? Math.min(...fin) : null,
             avgQ: qs.length ? qs.reduce((s, v) => s + v, 0) / qs.length : null
@@ -140,7 +141,12 @@
     function result(x, raced) {
         if (!x) return 'did not race';
         if (!raced) return x.q ? 'qualified P' + x.q : '–';
-        return x.f ? 'P' + x.f : (STATUS[x.st] || x.st || 'DNF');
+        return finishText(x);
+    }
+
+    function finishText(x) {
+        if (x.st) return (STATUS[x.st] || x.st) + (x.f ? ' (P' + x.f + ')' : '');
+        return x.f ? 'P' + x.f : 'DNF';
     }
 
     let scrubAt = null;
@@ -224,7 +230,7 @@
     }
 
     function career(a, b) {
-        const items = [['Race entries', 'starts', true], ['Wins', 'wins', true], ['Podiums', 'podiums', true], ['Poles', 'poles', true], ['Titles', 'titles', true], ['Debut', 'debut', false]];
+        const items = [['Starts', 'starts', true], ['Wins', 'wins', true], ['Podiums', 'podiums', true], ['Poles', 'poles', true], ['Titles', 'titles', true], ['Debut', 'debut', false]];
         return '<dl class="career">' + items.map(([lab, k, hb]) => {
             const va = a.career[k], vb = b.career[k];
             const wa = hb ? va > vb : va < vb, wb = hb ? vb > va : vb < va;

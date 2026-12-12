@@ -1,0 +1,29 @@
+{
+ "source": "Wikipedia driver infoboxes ({{F1stat}} template), read 2026-12-12; every infobox showed last entry = 2026 Abu Dhabi GP",
+ "asOf": {"season": 2026, "round": 23},
+ "fields": ["entries", "starts", "wins", "podiums", "poles", "titles", "debut"],
+ "drivers": {
+  "max_verstappen": [256, 256, 76, 141, 51, 4, 2015],
+  "piastri": [93, 91, 9, 31, 6, 0, 2023],
+  "antonelli": [47, 47, 10, 21, 7, 1, 2025],
+  "russell": [175, 175, 8, 33, 13, 0, 2019],
+  "norris": [175, 174, 14, 51, 20, 1, 2019],
+  "hamilton": [403, 403, 106, 209, 105, 7, 2007],
+  "leclerc": [196, 194, 9, 56, 27, 0, 2018],
+  "hadjar": [44, 43, 0, 4, 1, 0, 2025],
+  "gasly": [201, 200, 1, 5, 1, 0, 2017],
+  "bearman": [50, 50, 0, 0, 0, 0, 2024],
+  "colapinto": [50, 49, 0, 0, 0, 0, 2024],
+  "hulkenberg": [277, 272, 0, 1, 1, 0, 2010],
+  "lawson": [58, 58, 0, 0, 0, 0, 2023],
+  "sainz": [256, 252, 4, 29, 6, 0, 2015],
+  "rafael_camara": [4, 4, 0, 0, 0, 0, 2026],
+  "alonso": [451, 448, 32, 106, 22, 2, 2001],
+  "albon": [153, 149, 0, 2, 0, 0, 2019],
+  "stroll": [216, 212, 0, 3, 1, 0, 2017],
+  "perez": [308, 304, 6, 39, 3, 0, 2011],
+  "bortoleto": [47, 46, 0, 0, 0, 0, 2025],
+  "bottas": [270, 268, 10, 67, 20, 0, 2013],
+  "arvid_lindblad": [23, 22, 0, 0, 0, 0, 2026]
+ }
+}

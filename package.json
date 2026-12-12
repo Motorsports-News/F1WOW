@@ -2,7 +2,7 @@
   "scripts": {
     "generate-sitemap": "node scripts/generate-sitemap.js",
     "publish": "node scripts/build-home.js && python scripts/gen-og-cards.py && node scripts/generate-sitemap.js",
-    "compare-data": "python scripts/build-api-snapshot.py && python scripts/build-compare-data.py --fresh",
+    "compare-data": "python scripts/build-api-snapshot.py && python scripts/build-compare-data.py --fresh && python scripts/verify-compare-data.py && python scripts/build-profile-stats.py && python scripts/build-season-logs.py",
     "api-snapshot": "python scripts/build-api-snapshot.py"
   },
   "devDependencies": {
