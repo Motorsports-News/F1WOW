@@ -135,60 +135,21 @@
         @keyframes kerbScroll { to { background-position-x: -52px; } }
         @keyframes dashScroll { to { background-position-x: -120px; } }
 
-        /* Animated car */
         .car-layer {
             position: absolute;
             inset: 0;
             z-index: -1;
             pointer-events: none;
         }
-        .car-wrap {
-            position: absolute;
-            top: 58%;
-            width: 480px;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            will-change: transform;
-            animation: raceBy 3.4s linear infinite;
-        }
-        .speed-trail {
-            position: absolute;
-            top: 50%;
-            right: 72%;
-            transform: translateY(-50%);
-            width: 60vw;
-            height: 34px;
-            border-radius: 34px;
-            background: linear-gradient(90deg, transparent 0%, rgba(225,6,0,0.06) 30%, rgba(225,6,0,0.5) 82%, rgba(255,120,110,0.95) 100%);
-            filter: blur(4px);
-        }
-        .race-car {
-            display: block;
-            width: 100%;
-            height: auto;
-            color: #e10600;
-            filter: drop-shadow(0 0 12px rgba(225,6,0,0.85)) drop-shadow(0 8px 10px rgba(0,0,0,0.55));
-        }
-        @keyframes raceBy {
-            0%   { transform: translate(-40vw, -50%); opacity: 0; }
-            8%   { opacity: 1; }
-            92%  { opacity: 1; }
-            100% { transform: translate(104vw, -50%); opacity: 0; }
-        }
 
         @media (max-width: 600px) {
-            .car-wrap { width: 270px; }
-            .speed-trail { width: 50vw; height: 24px; }
         }
         /* LCP: hold hero animations static until first paint; an inline script adds
            .hero-paused before render and removes it on the next frame. No-JS fallback:
            .hero-paused is never set, so the car animates normally. */
-        .hero-paused .car-wrap { animation: none; opacity: 0; }
         .hero-paused .track::before,
         .hero-paused .track::after { animation: none; }
-        .hero-paused .speed-line { animation: none; }
         @media (prefers-reduced-motion: reduce) {
-            .car-wrap { animation: none; left: 50%; transform: translate(-50%, -50%); }
             .track::before, .track::after { animation: none; }
             .hero-speed-lines, .hero-content, .car-layer { transition: none; }
         }
@@ -206,9 +167,6 @@
         }
         .hero-section .track { height: 118px; }
         .hero-section .car-layer { z-index: 1; }  /* above the dark overlay, below the story text */
-        /* car-wrap is square and its keyframes shift it up 50%; the silhouette's wheels sit at ~67%
-           of the box, so top = 100% - 90px puts the wheels ~28px above the hero's bottom edge */
-        .hero-section .car-wrap { top: calc(100% - 90px); bottom: auto; width: 360px; }
         .hero-section .lead-story {
             grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
             border-bottom: none;
@@ -223,7 +181,6 @@
             .hero-section > .container.hero-lead { padding-top: 28px; padding-bottom: 112px; }
             .hero-section .lead-story { grid-template-columns: minmax(0, 1fr); }
             .hero-section .track { height: 92px; }
-            .hero-section .car-wrap { width: 210px; top: calc(100% - 58px); }
         }
     </style>
     <script>/* Pause hero animations before first paint so LCP fires on static content (removed on next frame) */
@@ -231,6 +188,58 @@
     <!-- Google AdSense -->
     <script>/* Defer AdSense until idle for faster first paint; literal tag retained in noscript for verification */(function(){var f=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8228873195232669';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback){window.requestIdleCallback(f,{timeout:3000});}else{window.addEventListener('load',f);}})();</script>
 <noscript><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8228873195232669" crossorigin="anonymous"></script></noscript>
+    <style>/* hero car band (scripts/apply-hero-car.py) */
+        .hero-section .track.hx-track { height: 118px; background: linear-gradient(180deg, #1b1b21, #131318); }
+        .hero-section .track.hx-track::before { height: 4px; animation-duration: .6s; opacity: .85; }
+        .hero-section .track.hx-track::after { content: none; }
+        .hx-car { position: absolute; bottom: 8px; left: 0; width: 420px; will-change: transform; }
+        .hx-svg { position: relative; display: block; width: 100%; height: auto; }
+        .hx-spin { animation: hxSpin .26s linear infinite; }
+        @keyframes hxSpin { to { transform: rotate(360deg); } }
+        .hx-lines { position: absolute; right: 99%; top: 16%; width: 40vw; height: 66%; pointer-events: none; }
+        .hx-lines i { position: absolute; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(244,244,244,.5)); }
+        .hx-lines i:nth-child(1) { top: 6%; width: 55%; } .hx-lines i:nth-child(2) { top: 34%; width: 92%; }
+        .hx-lines i:nth-child(3) { top: 60%; width: 38%; background: linear-gradient(90deg, transparent, rgba(225,6,0,.85)); }
+        .hx-lines i:nth-child(4) { top: 88%; width: 72%; }
+        .hero-paused .hx-car { animation: none; opacity: 0; }
+        @media (max-width: 860px) { .hero-section .track.hx-track { height: 92px; } .hx-car { width: 250px; } }
+        @media (prefers-reduced-motion: reduce) { .hx-car, .hx-spin { animation: none !important; } .hx-car { left: 50%; transform: translateX(-50%); } .hx-lines { display: none; } }
+
+        .hero-section .track.tc-track { height: 118px; z-index: 1; background: linear-gradient(180deg, #16161c, #101015); border-top: 1px solid rgba(255,255,255,.07); }
+        .hero-section .track.tc-track::before, .hero-section .track.tc-track::after { content: none; }
+        .tc-map { position: absolute; left: 0; right: 0; top: 4px; width: 100%; height: 66px; }
+        .tc-base { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 2; }
+        .tc-seg { fill: none; stroke-width: 2.5; stroke: transparent; transition: stroke .3s ease; }
+        .tc-seg.is-purple { stroke: #9d4edd; } .tc-seg.is-green { stroke: #22b26b; } .tc-seg.is-yellow { stroke: #e6b800; }
+        .tc-trail { fill: none; stroke: #e10600; stroke-width: 3.5; stroke-linecap: round; }
+        .tc-board { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 6px;
+            font-family: 'Barlow Condensed', sans-serif; font-weight: 700; color: #fff; font-size: 15px; }
+        .tc-lap { color: rgba(255,255,255,.65); margin-right: 6px; white-space: nowrap; } .tc-lap b { color: #fff; }
+        .tc-s { min-width: 46px; text-align: center; padding: 3px 6px; border-radius: 3px; background: rgba(255,255,255,.07); color: rgba(255,255,255,.5); transition: background-color .25s ease, color .25s ease; }
+        .tc-s.is-purple { background: #8e2bd6; color: #fff; } .tc-s.is-green { background: #1f9d55; color: #fff; } .tc-s.is-yellow { background: #d8a800; color: #111; }
+        .tc-time { min-width: 88px; margin-left: 8px; font-variant-numeric: tabular-nums; font-size: 19px; }
+        .tc-best { margin-left: 10px; padding: 3px 8px; border-radius: 3px; background: #8e2bd6; text-transform: uppercase; font-size: 12px; letter-spacing: .06em; opacity: 0; transition: opacity .3s ease; }
+        .tc-best.on { opacity: 1; }
+        @media (max-width: 860px) { .hero-section .track.tc-track { height: 92px; } .tc-map { height: 48px; } .tc-board { font-size: 13px; bottom: 6px; gap: 4px; }
+            .tc-best { display: none; } .tc-board { justify-content: center; } .tc-s { min-width: 34px; } .tc-time { font-size: 15px; min-width: 70px; } }
+
+        .hero-section .track.dx-track { height: 158px; }
+        .dx-map { top: 104px; height: 8px; }
+        .dx-tick { stroke: rgba(255,255,255,.35); }
+        .dx-board { bottom: 8px; }
+        .dx-car { bottom: 50px; width: 480px; animation: none; transform: translateX(-560px); }
+        .dx-lines { top: 30%; height: 50%; width: 30vw; }
+        .dx-lines i { background: linear-gradient(90deg, transparent, rgba(244,244,244,.28)) !important; }
+        .dx-lines i:nth-child(1) { top: 0; width: 70%; } .dx-lines i:nth-child(2) { top: 45%; width: 100%; } .dx-lines i:nth-child(3) { top: 90%; width: 50%; }
+        .hero-section > .container.hero-lead { padding-bottom: 190px; }
+        @media (max-width: 860px) { .hero-section .track.dx-track { height: 118px; } .dx-map { top: 76px; } .dx-car { width: 280px; bottom: 38px; }
+            .hero-section > .container.hero-lead { padding-bottom: 140px; } }
+
+        .hero-section .car-layer { perspective: 1400px; }
+        .dx-car { transform-style: preserve-3d; backface-visibility: hidden; }
+        .dx-car .hx-svg { transform: rotateY(var(--yaw, 0deg)); transform-origin: 50% 80%; transition: none; }
+        .dx-lines i { background: linear-gradient(90deg, transparent, rgba(244,244,244,.22)) !important; }
+    </style>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -272,23 +281,86 @@
     <main class="main" id="main">
         <!-- Hero Section -->
         <section class="hero-section">
-            <!-- Race Track -->
-            <div class="track"></div>
-            <!-- Animated F1 Car -->
-            <div class="car-layer">
-                <div class="car-wrap">
-                    <div class="speed-trail"></div>
-                    <svg class="race-car" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
-                        <path fill="currentColor" d="M355.975 292.25a24.82 24.82 0 1 0 24.82-24.81a24.84 24.84 0 0 0-24.82 24.81m-253-24.81a24.81 24.81 0 1 1-24.82 24.81a24.84 24.84 0 0 1 24.81-24.81zm-76.67-71.52h67.25l-13.61 49.28l92-50.28h57.36l1.26 34.68l32 14.76l11.74-14.44h15.62l3.16 16c137.56-13 192.61 29.17 192.61 29.17s-7.52 5-25.93 8.39c-3.88 3.31-3.66 14.44-3.66 14.44h24.2v16h-52v-27.48c-1.84.07-4.45.41-7.06.47a40.81 40.81 0 1 0-77.25 23h-204.24a40.81 40.81 0 1 0-77.61-17.67c0 1.24.06 2.46.17 3.67h-36z"/>
-                    </svg>
+            <!-- Race Track: the car's run is a lap; sectors light up as it passes -->
+            <div class="track tc-track dx-track">
+                <svg class="tc-map dx-map" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true">
+                    <path id="tcPath" d="M0 10 H1200" class="tc-base"/>
+                    <path id="tcSeg1" d="M0 10 H1200" class="tc-seg"/><path id="tcSeg2" d="M0 10 H1200" class="tc-seg"/><path id="tcSeg3" d="M0 10 H1200" class="tc-seg"/>
+                    <line x1="400" x2="400" y1="0" y2="20" class="dx-tick"/><line x1="800" x2="800" y1="0" y2="20" class="dx-tick"/>
+                    <circle id="tcDot" r="0"/>
+                </svg>
+                <div class="container tc-board dx-board" aria-hidden="true">
+                    <span class="tc-lap">Lap <b id="tcLapN">1</b>/58</span>
+                    <span class="tc-s" id="tcS1">S1</span><span class="tc-s" id="tcS2">S2</span><span class="tc-s" id="tcS3">S3</span>
+                    <span class="tc-time" id="tcTime">0:00.000</span>
+                    <span class="tc-best" id="tcBest">Fastest lap</span>
                 </div>
             </div>
-            <!-- Speed Lines Overlay -->
-            <div class="hero-speed-lines">
-                <div class="speed-line"></div>
-                <div class="speed-line"></div>
-                <div class="speed-line"></div>
-            </div>
+            <div class="car-layer"><div class="hx-car dx-car"><span class="hx-lines dx-lines"><i></i><i></i><i></i></span><svg class="hx-svg" viewBox="0 0 520 112" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" text-rendering="geometricPrecision"><defs>
+  <linearGradient id="cb3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a43"/><stop offset=".35" stop-color="#1f1f26"/><stop offset=".75" stop-color="#121217"/><stop offset="1" stop-color="#07070a"/></linearGradient>
+  <linearGradient id="rd3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a3d"/><stop offset=".45" stop-color="#e10600"/><stop offset="1" stop-color="#8a0300"/></linearGradient>
+  <linearGradient id="spec" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="tyre" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#2a2a30"/><stop offset=".7" stop-color="#121215"/><stop offset="1" stop-color="#050506"/></radialGradient>
+  <radialGradient id="rimR" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#4a4d55"/><stop offset=".6" stop-color="#202228"/><stop offset="1" stop-color="#0d0e11"/></radialGradient>
+  <radialGradient id="rimF" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#4a4d55"/><stop offset=".6" stop-color="#202228"/><stop offset="1" stop-color="#0d0e11"/></radialGradient>
+  <radialGradient id="hub" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e10600"/><stop offset="1" stop-color="#6e0200"/></radialGradient>
+  <linearGradient id="haloG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b6e76"/><stop offset=".5" stop-color="#e8e9ec"/><stop offset="1" stop-color="#6b6e76"/></linearGradient>
+  <radialGradient id="helm" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#d6d6da"/><stop offset="1" stop-color="#8c8c93"/></radialGradient>
+  <filter id="soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+  <ellipse cx="252" cy="104" rx="236" ry="6" fill="#000" opacity=".75" filter="url(#soft)"/>
+  <ellipse cx="96" cy="104" rx="34" ry="3" fill="#000"/><ellipse cx="404" cy="104" rx="34" ry="3" fill="#000"/>
+  <!-- far-side rear wing endplate + wing mount (depth) -->
+  <path d="M20 17 L57 15 L60 62 L46 69 L23 61 Z" fill="#0b0b0e"/>
+  <path d="M50 62 L66 70 M46 40 C54 44 58 52 62 60" stroke="#55565d" stroke-width="2.4" fill="none"/>
+  <path d="M14 19 L52 17 L55 66 L41 73 L17 64 Z" fill="url(#cb3)" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+  <path d="M17 25 L52 24" stroke="url(#rd3)" stroke-width="5.5"/><path d="M18 34 L53 33" stroke="#e10600" stroke-width="2.6"/>
+  <path d="M96 71 L132 60 M96 71 L134 78 M404 71 L360 57 M404 71 L362 74 M404 71 L372 50" stroke="#6a6c73" stroke-width="1.6" fill="none"/>
+  <circle cx="270" cy="43" r="8.5" fill="url(#helm)"/><path d="M264.5 40.5 H278.5" stroke="#e10600" stroke-width="3.4"/>
+  <!-- body with depth -->
+  <path d="M58 60 C110 53 152 41 192 31 L204 22 C209 17 222 16 229 20 L237 32 L246 46 L302 48 C342 52 402 60 470 70 C477 71 480 73 479 76 C478 78 474 79 470 79 C432 78 404 78 374 80 L360 86 L334 96 L142 98 L112 96 C92 92 72 86 58 80 Z" fill="url(#cb3)"/>
+  <path d="M100 76 C130 66 172 58 214 54 L306 52 C350 55 410 62 470 71 L471 74 C410 66 350 60 300 60 C250 62 190 68 150 76 C130 80 114 84 104 86 Z" fill="url(#rd3)"/>
+  <path d="M192 31 L204 22 C209 17 222 16 229 20 L237 32 C224 30 206 30 192 31 Z" fill="url(#rd3)"/>
+  <!-- specular highlights along the top surfaces -->
+  <path d="M70 58 C110 52 152 41 190 32" stroke="url(#spec)" stroke-width="1.6" fill="none"/>
+  <path d="M308 50 C350 54 410 61 466 69" stroke="url(#spec)" stroke-width="1.4" fill="none"/>
+  <path d="M206 21 C212 18 220 18 226 20" stroke="rgba(255,255,255,.6)" stroke-width="1.2" fill="none"/>
+  <!-- sidepod volume: shadow under the shoulder, inlet, undercut -->
+  <path d="M306 54 C262 52 204 54 152 62 C130 66 112 72 100 78" stroke="rgba(255,255,255,.22)" stroke-width="1" fill="none"/>
+  <path d="M295 71 C270 83 222 89 168 91 L150 94 L300 92 Z" fill="rgba(0,0,0,.55)"/>
+  <path d="M306 54 C298 55 293 62 295 71" stroke="#0a0a0d" stroke-width="3" fill="none"/><path d="M304 55 C297 57 294 63 296 70" stroke="rgba(255,255,255,.35)" stroke-width="1" fill="none"/>
+  <path d="M142 98 L334 96" stroke="#000" stroke-width="2"/>
+  <!-- brand: crisp, outlined so it reads while moving -->
+  <text x="232" y="80.5" text-anchor="middle" fill="#fff" stroke="#3a0100" stroke-width="2.4" paint-order="stroke" font-family="Barlow Condensed, sans-serif" font-weight="800" font-style="italic" font-size="24" letter-spacing="1.6">F1WOW</text>
+  <text x="34" y="56" text-anchor="middle" fill="#fff" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="9" letter-spacing=".5">F1WOW</text>
+  <!-- halo + mirror -->
+  <path d="M246 46 C254 30 290 27 305 44" stroke="url(#haloG)" stroke-width="3" fill="none"/>
+  <path d="M300 33 L309 47" stroke="#b7b9bf" stroke-width="2.4"/>
+  <path d="M302 45 h9 v-4 h-9 z" fill="#2a2a30" stroke="rgba(255,255,255,.4)" stroke-width=".8"/>
+  <!-- front wing with depth (far endplate behind) -->
+  <path d="M424 94 L492 89 L494 97 L422 99 Z" fill="#0b0b0e"/>
+  <path d="M420 96 L488 91 L491 100 L418 102 Z" fill="url(#cb3)" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+  <path d="M424 90 C446 88 468 84 489 77" stroke="url(#rd3)" stroke-width="3.2" fill="none"/><path d="M489 75 L491 100" stroke="#b7b9bf" stroke-width="1.4"/>
+  <g transform="translate(96 71)">
+      <ellipse cx="5" cy="-1" rx="31" ry="33" fill="#050507"/>
+      <circle r="33" fill="url(#tyre)"/>
+      <circle r="33" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+      <circle r="28.5" fill="none" stroke="#e10600" stroke-width="2.2"/>
+      <circle r="22" fill="url(#rimR)"/>
+      <g class="hx-spin" stroke="#c9ccd2" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round"><path d="M0 -6 L0 -20" transform="rotate(0)"/><path d="M0 -6 L0 -20" transform="rotate(36)"/><path d="M0 -6 L0 -20" transform="rotate(72)"/><path d="M0 -6 L0 -20" transform="rotate(108)"/><path d="M0 -6 L0 -20" transform="rotate(144)"/><path d="M0 -6 L0 -20" transform="rotate(180)"/><path d="M0 -6 L0 -20" transform="rotate(216)"/><path d="M0 -6 L0 -20" transform="rotate(252)"/><path d="M0 -6 L0 -20" transform="rotate(288)"/><path d="M0 -6 L0 -20" transform="rotate(324)"/></g>
+      <circle r="22" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+      <circle r="6" fill="url(#hub)"/>
+      <path d="M-24 -18 A30 30 0 0 1 10 -30" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"/></g><g transform="translate(404 71)">
+      <ellipse cx="5" cy="-1" rx="31" ry="33" fill="#050507"/>
+      <circle r="33" fill="url(#tyre)"/>
+      <circle r="33" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+      <circle r="28.5" fill="none" stroke="#e10600" stroke-width="2.2"/>
+      <circle r="22" fill="url(#rimF)"/>
+      <g class="hx-spin" stroke="#c9ccd2" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round"><path d="M0 -6 L0 -20" transform="rotate(0)"/><path d="M0 -6 L0 -20" transform="rotate(36)"/><path d="M0 -6 L0 -20" transform="rotate(72)"/><path d="M0 -6 L0 -20" transform="rotate(108)"/><path d="M0 -6 L0 -20" transform="rotate(144)"/><path d="M0 -6 L0 -20" transform="rotate(180)"/><path d="M0 -6 L0 -20" transform="rotate(216)"/><path d="M0 -6 L0 -20" transform="rotate(252)"/><path d="M0 -6 L0 -20" transform="rotate(288)"/><path d="M0 -6 L0 -20" transform="rotate(324)"/></g>
+      <circle r="22" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+      <circle r="6" fill="url(#hub)"/>
+      <path d="M-24 -18 A30 30 0 0 1 10 -30" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"/></g>
+</svg></div></div>
             <div class="container hero-lead">
                 <h1 class="visually-hidden">F1wow News: Formula 1 news, results and analysis</h1>
                 <!-- Lead story (builder-owned) -->
@@ -483,6 +555,48 @@
 
     <script>/* Release hero animations after the first frame has painted */
     requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove('hero-paused');});});</script>
+<script>
+(function () {
+    var path = document.getElementById('tcPath'), trail = document.getElementById('tcTrail'), dot = document.getElementById('tcDot');
+    if (!path) return;
+    var L = path.getTotalLength(), LAP = 4600, TRAIL = 140;
+    var secs = ['tcS1', 'tcS2', 'tcS3'].map(function (id) { return document.getElementById(id); });
+    var segs = ['tcSeg1', 'tcSeg2', 'tcSeg3'].map(function (id) { return document.getElementById(id); });
+    var timeEl = document.getElementById('tcTime'), lapEl = document.getElementById('tcLapN'), best = document.getElementById('tcBest');
+    var plan = [['is-green', 'is-green', 'is-yellow'], ['is-green', 'is-purple', 'is-green'], ['is-purple', 'is-purple', 'is-purple']];
+    segs.forEach(function (s, i) { s.style.strokeDasharray = '0 ' + (i * L / 3) + ' ' + (L / 3) + ' ' + L; });
+    if (trail) trail.style.strokeDasharray = TRAIL + ' ' + L;
+    var car = document.querySelector('.dx-car');
+    function moveCar(f) { if (!car) return; var x = Math.round(f * (window.innerWidth + 620) - (car.offsetWidth + 40)); car.style.transform = 'translate3d(' + x + 'px,0,0)'; var mid = (x + car.offsetWidth / 2) / window.innerWidth - .5; car.style.setProperty('--yaw', (-mid * 28).toFixed(1) + 'deg'); }
+    function place(f) {
+        var p = path.getPointAtLength(f * L);
+        dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
+        if (trail) trail.style.strokeDashoffset = -(f * L - TRAIL);
+        moveCar(f);
+    }
+    function paint(i, c) { secs[i].className = 'tc-s ' + c; if (segs[i]) segs[i].setAttribute('class', 'tc-seg ' + c); }
+    function clear() { secs.forEach(function (s, i) { s.className = 'tc-s'; if (segs[i]) segs[i].setAttribute('class', 'tc-seg'); }); }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { place(.5); plan[2].forEach(function (c, i) { paint(i, c); }); timeEl.textContent = '1:27.335'; return; }
+    var t0 = null, lap = -1, clearAt = 0;
+    function frame(t) {
+        if (document.documentElement.classList.contains('hero-paused')) { requestAnimationFrame(frame); return; }
+        if (t0 === null) t0 = t;
+        var el = t - t0, n = Math.floor(el / LAP), f = (el % LAP) / LAP, c = plan[n % 3];
+        if (n !== lap) {
+            if (lap >= 0) { paint(2, plan[lap % 3][2]); if (best && lap % 3 === 2) best.classList.add('on'); clearAt = t + 900; }
+            lap = n;
+        }
+        if (clearAt && t >= clearAt) { clearAt = 0; clear(); if (best) best.classList.remove('on'); }
+        lapEl.textContent = (lap % 58) + 1;
+        place(f);
+        if (!clearAt) for (var i = 0; i < 2; i++) if (f >= (i + 1) / 3 && secs[i].className === 'tc-s') paint(i, c[i]);
+        var ms = Math.round(f * (n % 3 === 2 ? 87335 : 88120 + (n % 3) * 210));
+        timeEl.textContent = Math.floor(ms / 60000) + ':' + ('0' + Math.floor(ms / 1000) % 60).slice(-2) + '.' + ('00' + ms % 1000).slice(-3);
+        requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+})();
+</script>
     <script src="script.js?v=20261212b"></script>
     <script src="js/homepage-tracker.js?v=20261212a"></script>
     <script>
