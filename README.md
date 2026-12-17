@@ -73,13 +73,6 @@ The site fetches live data on every page load — **no manual updates needed** a
 
 Hardcoded fallback data is included in case the API is unreachable.
 
-## 🛠️ Tech Stack
-
-- **HTML5 / CSS3 / Vanilla JS** — No frameworks, no build step
-- **Jolpica F1 API** — Live race data (free, no auth required)
-- **Formspree** — Newsletter email collection
-- **GitHub Pages** — Hosting
-- **Google Analytics** — Traffic tracking
 
 ## 📱 Browser Support
 
