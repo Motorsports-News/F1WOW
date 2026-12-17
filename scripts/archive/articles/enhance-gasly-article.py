@@ -13,7 +13,7 @@
 import json, os, re, sys
 
 sys.stdout.reconfigure(encoding='utf-8')
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 ART = os.path.join(ROOT, 'gasly-maiden-pole-italian-gp-2026.html')
 s = open(ART, encoding='utf-8').read()
 

@@ -2,7 +2,7 @@
 # Written as a script (not a heredoc) per the project's Git Bash heredoc caveat.
 import json, os
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 path = os.path.join(ROOT, 'articles.json')
 
 entry = {

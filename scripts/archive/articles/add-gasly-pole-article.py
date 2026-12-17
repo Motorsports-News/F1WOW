@@ -1,7 +1,7 @@
 # One-off: insert the Gasly maiden-pole article at the top of articles.json.
 import json, os
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 path = os.path.join(ROOT, 'articles.json')
 
 entry = {

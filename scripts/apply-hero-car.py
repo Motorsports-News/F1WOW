@@ -1,11 +1,11 @@
 """Put the chosen hero car band (D1 3D: 2.5D car whose run is a lap, sector boxes S1-S3) on index.html.
-Source of the markup/CSS/JS: scripts/scratch-hero/gen-hero-d1-3d.py (owner chose it 2026-12-16).
+Source of the markup/CSS/JS: scripts/hero/gen-hero-d1-3d.py (owner chose it 2026-12-16).
 Replaces the old track + clip-art car markup, removes the old car CSS, adds the new CSS + JS."""
 import re
 
 ROOT = 'E:/Insta/'
-g = open(ROOT + 'scripts/scratch-hero/gen-hero-d1-3d.py', encoding='utf-8').read()
-ns = {'__file__': ROOT + 'scripts/scratch-hero/gen-hero-d1-3d.py'}
+g = open(ROOT + 'scripts/hero/gen-hero-d1-3d.py', encoding='utf-8').read()
+ns = {'__file__': ROOT + 'scripts/hero/gen-hero-d1-3d.py'}
 exec(g[:g.index('s = src[:A0] + HTML')], ns)          # defines HTML, CSS, JS3 (uses current index.html as src)
 HTML, CSS, JS = ns['HTML'], ns['CSS'], ns['JS3']
 

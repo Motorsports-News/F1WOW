@@ -58,3 +58,7 @@ preview_*/
 /f1-hero-*.html
 # source artwork that the site does not reference
 /assets-source/
+
+# generated hero previews
+scripts/hero/*.html
+scripts/hero/*.png

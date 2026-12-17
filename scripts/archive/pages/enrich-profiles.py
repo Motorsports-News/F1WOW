@@ -10,7 +10,7 @@
 # points per round, or a team gets double-counted per-round rows).
 import json, os
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 os.chdir(ROOT)
 
 data = json.load(open('full_season_results_fixed.json', encoding='utf-8'))

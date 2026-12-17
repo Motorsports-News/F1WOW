@@ -1,7 +1,7 @@
 # Generate clean "How to Watch F1 2026" guide pages (global hub + India).
 # Card-based, scannable. Verify broadcaster details each season.
 import re, os
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 SITE = 'https://f1wownews.com'
 
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()

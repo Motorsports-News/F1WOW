@@ -2,7 +2,7 @@
 # (_drivers.txt / _teams.txt) and articles.json. Re-runnable.
 import json, os, re, unicodedata
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 SITE = 'https://f1wownews.com'
 
 TEAM_HEX = {

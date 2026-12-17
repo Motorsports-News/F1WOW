@@ -6,6 +6,9 @@ import os
 ROOT = 'E:/Insta/'
 OUT = os.path.dirname(os.path.abspath(__file__)) + '/'
 src = open(ROOT + 'index.html', encoding='utf-8').read()
+if '<!-- Race Track -->' not in src:       # the new car band is already on index.html: start from the pre-car homepage
+    import subprocess
+    src = subprocess.check_output(['git', 'show', 'c333e52:index.html'], cwd=ROOT).decode('utf-8')
 A0 = src.index('            <!-- Race Track -->')
 A1 = src.index('            <div class="container hero-lead">')
 
