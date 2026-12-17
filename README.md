@@ -1,93 +1,62 @@
-# F1wow News Website
+# F1wow News
 
-A Formula 1 news and analysis website featuring live standings, race calendar, championship graphs, and in-depth race reports — all auto-updating from the official F1 API.
+Independent Formula 1 news and analysis site: race reports, explainers, live standings, a championship
+calculator and a driver head-to-head tool. Plain static HTML, CSS and JavaScript on GitHub Pages, no framework.
 
-## 🌐 Live Site
+**Live site:** https://f1wownews.com/ (every push to `main` deploys in 1–2 minutes)
 
-[https://f1wownews.com/](https://f1wownews.com/)
+## How the site works
 
-## ✨ Features
+- **Pages are hand-written static HTML.** The file path is the web address (`abu-dhabi-gp-2026-race-report-....html`
+  is `f1wownews.com/abu-dhabi-gp-2026-race-report-....html`), so pages stay at the repository root. Do not rename or
+  move them: Google, social shares and bookmarks use these addresses.
+- **One shared `styles.css` and `script.js`.** Both are linked with a `?v=` cache-bust version; changing either means
+  bumping the version in every HTML page (`npm run check` flags a mismatch).
+- **Live data** comes from the [Jolpica F1 API](https://api.jolpi.ca). If it is down, `script.js` falls back to a
+  static mirror kept in `data/api/`, rebuilt after every race.
+- **Share images** (`og-*.jpg`) stay at the root because social apps have cached those addresses.
 
-- **Live Data** — Driver/constructor standings, race calendar, countdown, and championship graph all pull from the [Jolpica F1 API](https://api.jolpi.ca) automatically after each race
-- **Animated Hero** — F1 car silhouette racing across a track with 3D mouse-parallax tilt
-- **Race Reports** — Detailed articles for each Grand Prix with results, analysis, and expert quotes
-- **Championship Graph** — Interactive SVG chart showing points progression across the season
-- **Newsletter** — Email collection via [Formspree](https://formspree.io)
-- **SEO Optimized** — Canonical URLs, Open Graph, Twitter Cards, structured data, XML sitemap
-- **Performance** — Only 2 Google Fonts (Chakra Petch + Orbitron), optimized assets, no heavy frameworks
+## Folders
 
-## 📁 Project Structure
+| Path | Contents |
+|---|---|
+| `*.html` (root) | Pages and articles |
+| `styles.css`, `script.js` | Shared styling and behaviour |
+| `js/` | Page-specific scripts: head-to-head, championship calculator, homepage tracker, newsletter |
+| `data/` | Generated data: head-to-head (`compare-2026.json`), career reference, 2027 calendar, API mirror (`data/api/`) |
+| `images/` | Images used by pages, including the homepage lead visuals (`images/lead/`) |
+| `api/` | Newsletter serverless function (Vercel, optional) |
+| `scripts/` | Build and check tools. See [`scripts/README.md`](scripts/README.md) |
+| `docs/` | Design notes and plans |
+| `articles.json`, `data.json`, `sitemap.xml` | Article list, generated site data, sitemap (built by `npm run publish`) |
 
-```
-├── index.html              # Homepage with hero, featured article, news grid
-├── championship.html       # Live standings + championship graph
-├── calendar.html           # Live race calendar with results
-├── subscribe.html          # Newsletter subscription (Formspree)
-├── styles.css              # Main stylesheet
-├── script.js               # All JS (API fetching, countdown, search, UI)
-├── sitemap.xml             # Auto-generated XML sitemap
-├── favicon1.svg            # Site favicon
-├── ARTICLE_TEMPLATE.html   # Template for new articles
-│
-├── Articles (race reports & news)
-│   ├── canada-gp-2026.html
-│   ├── japan-gp-2026.html
-│   ├── antonelli-maiden-win.html
-│   ├── lambiase-mclaren-2028.html
-│   ├── wheatley-departs-audi-f1.html
-│   └── ... (12 total)
-│
-├── images/                 # Article images
-├── api/                    # Serverless function (Vercel, optional)
-└── scripts/                # Build tools (sitemap generator)
-```
-
-## 🚀 Quick Start
+## Everyday commands
 
 ```bash
-git clone https://github.com/Motorsports-News/F1WOW.git
-cd F1WOW
-python -m http.server 8080
-# Open http://localhost:8080
+python server.py            # local preview at http://localhost:8000 (no-cache; do not use http.server)
+npm run publish             # after adding an article: homepage, archive, share images, sitemap
+npm run compare-data        # after every race: API mirror, head-to-head, profile stats, season logs, stats check
+npm run check               # before every push: links, images, cache-bust versions, sitemap, stats
 ```
 
-## 📝 Adding New Articles
+## Adding an article
 
-1. Copy `ARTICLE_TEMPLATE.html` → `your-article.html`
-2. Fill in content, meta tags, and structured data
-3. Add article card to `index.html` articles grid (with `data-team` attribute for team-colored accent)
-4. Regenerate sitemap: `node scripts/generate-sitemap.js`
-5. Commit and push to `main`
+1. Start from the article skill: `.claude/skills/f1wow-article/SKILL.md` (research, `scripts/article_kit.py`, preview).
+2. Add an entry to `articles.json`, then run `npm run publish`.
+3. Preview locally, run `npm run check`, then commit and push to `main`.
 
-## 🔄 Auto-Updating Data
+Never edit inside `<!-- BUILD:*:START/END -->` markers; the builders own those regions.
 
-The site fetches live data on every page load — **no manual updates needed** after races:
+## Principles
 
-| Data | Source | Updates |
-|------|--------|---------|
-| Driver standings | Jolpica API | After each race |
-| Constructor standings | Jolpica API | After each race |
-| Race calendar + winners | Jolpica API | After each race |
-| Next race countdown | Jolpica API | Automatic |
-| Championship graph | Jolpica API (results + sprints) | After each race |
+- Every statistic is verified against a second source before it is published.
+- Times shown to readers are in IST where relevant; no emoji in headings, no glow effects, no "live" labels on
+  animations that are not live data.
+- Design identity: F1 red `#E10600` on near-black, Barlow Condensed and Chakra Petch.
 
-Hardcoded fallback data is included in case the API is unreachable.
+## Credits and licence
 
+All F1-related names and marks belong to their respective owners; this is an unofficial fan site.
+Early hero car icon: [game-icons.net](https://game-icons.net) (CC BY 3.0); the current car is an original drawing.
 
-## 📱 Browser Support
-
-- Chrome / Edge / Firefox / Safari (latest)
-- Mobile responsive
-
-## 📄 License
-
-All F1 related content belongs to their respective owners.
-F1 car silhouette icon: [game-icons.net](https://game-icons.net) (CC BY 3.0).
-
-## 🔗 Social
-
-- **Instagram**: [@f1wow](https://instagram.com/f1wow)
-
----
-
-**Built with ❤️ for F1 fans**
+Instagram: [@f1wow](https://instagram.com/f1wow)

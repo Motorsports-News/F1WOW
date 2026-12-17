@@ -99,6 +99,7 @@ visualAlt (real description of that chart)`. The generator picks lists/tables ba
 3. `npm run publish` → homepage lead/secondary/latest, stories.html, category pages, OG cards, sitemap.
 4. Screenshot desktop 1366 + mobile 390 (`node scripts/scratch-shot-one.js <page> <out.png> <w> <h> [full]`), look
    at every chart, and run an overflow check (no label outside the viewport on 390). Fix before showing the owner.
+4b. `npm run check` (broken links/images, cache-bust versions, sitemap, stats) must print 0 errors.
 5. Give the owner: local article URL + homepage URL + a short list of what's in it + anything derived/unverified.
 6. On "push": `git add -u` + the new files explicitly (`<slug>.html`, `og-<slug>.jpg`, `images/lead/<slug>.jpg`,
    generator) — never scratch files, PRODUCTION_AUDIT, CLAUDE.md. Commit with the attribution trailer, push,
