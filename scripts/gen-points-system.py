@@ -126,7 +126,7 @@ head = head.replace('</head>', CSS + '\n</head>', 1)
 
 body = '''    <main class="main" id="main">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="index.html">Home</a>
+            <a href="/">Home</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">F1 2026 Points System Explained</span>
         </nav>

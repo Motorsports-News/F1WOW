@@ -35,7 +35,7 @@ async function generateSitemap() {
     });
 
     const urls = files.map(file => {
-        const url = `${SITE_URL}/${file}`;
+        const url = file === 'index.html' ? `${SITE_URL}/` : `${SITE_URL}/${file}`;   // homepage = clean canonical address
         const priority = priorities[file] || (file.includes('-') ? 0.9 : 0.7);
         const changefreq = changeFreq[file] || 'monthly';
 

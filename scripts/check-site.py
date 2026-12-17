@@ -96,6 +96,16 @@ for f in tracked:
         if not exists(path):
             errors.append(f'BROKEN REF  {f}  ->  {r}')
 
+# Home must be linked as "/" (clean address), never "index.html" (it shows /index.html in the address bar)
+for f in tracked:
+    if f.endswith('.html') and '/' not in f:
+        t = read(f)
+        k = t.count('href="index.html"') + t.count('"item": "https://f1wownews.com/index.html"')
+        if k:
+            errors.append(f'HOME LINK    {f}: {k} link(s) to index.html - use href="/" (python scripts/fix-home-links.py)')
+if '<loc>https://f1wownews.com/index.html</loc>' in read('sitemap.xml'):
+    errors.append('SITEMAP      homepage listed as /index.html - must be https://f1wownews.com/')
+
 # ------------------------------------------------------------------ 2. cache-bust versions
 vers = {}
 for f in tracked:

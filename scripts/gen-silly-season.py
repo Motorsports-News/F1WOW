@@ -31,7 +31,7 @@ head = re.sub(r'"name": "Hungarian GP 2026 Race Report"', '"name": "F1 2026 Sill
 
 body = '''    <main class="main" id="main">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="index.html">Home</a>
+            <a href="/">Home</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">F1 2026 Silly Season</span>
         </nav>
