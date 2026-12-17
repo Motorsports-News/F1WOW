@@ -33,3 +33,28 @@ build/
 __pycache__/
 .superpowers/
 .worktrees/
+
+# ---- Local-only working files (kept on disk, never published) ----
+# scratch output, caches, screenshots from build/test scripts
+scripts/scratch*
+preview_*/
+.impeccable/
+# internal notes and plans
+/CLAUDE.md
+/ADSENSE_FIX_PLAN.md
+/ARTICLE_GUIDE.md
+/ARTICLE_TEMPLATE.html
+/FEATURE_IDEAS.md
+/PRODUCTION_AUDIT*.md
+/calc_points.txt
+# design experiments (the real pages are championship.html, championship-calculator.html, index.html)
+/championship-calculator-prototype.html
+/championship-graph-alternative.html
+/championship-graph-interactive.html
+/championship-matched.html
+/championship-professional.html
+/championship-standings-interactive.html
+/enhanced-hero-section.html
+/f1-hero-*.html
+# source artwork that the site does not reference
+/assets-source/
