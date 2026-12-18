@@ -200,6 +200,12 @@ async function fetchDriverStandings() {
     }
 }
 
+// " \u00b7 3 wins" for the standings rows (wins come from the same standings response, so they can never be stale)
+function winsText(w) {
+    const n = parseInt(w, 10);
+    return n > 0 ? ' \u00b7 ' + n + (n === 1 ? ' win' : ' wins') : '';
+}
+
 // Display driver standings
 function displayDriverStandings(standings) {
     const container = document.getElementById('driverStandings');
@@ -217,7 +223,7 @@ function displayDriverStandings(standings) {
                 <div class="standing-info">
                     <div>
                         <div class="standing-name">${sanitizeHTML(driver.Driver.givenName + ' ' + driver.Driver.familyName)}</div>
-                        <div style="font-size: 0.75rem; color: var(--f1-light-gray);">${sanitizeHTML(teamName)}</div>
+                        <div style="font-size: 0.75rem; color: var(--f1-light-gray);">${sanitizeHTML(teamName)}${winsText(driver.wins)}</div>
                     </div>
                 </div>
                 <div class="standing-points">${driver.points} pts</div>
@@ -261,7 +267,10 @@ function displayConstructorStandings(standings) {
                 <div class="standing-position">${team.position}</div>
                 <div class="team-logo ${logoClass}">${shortName}</div>
                 <div class="standing-info">
-                    <div class="standing-name">${sanitizeHTML(team.Constructor.name)}</div>
+                    <div>
+                        <div class="standing-name">${sanitizeHTML(team.Constructor.name)}</div>
+                        ${winsText(team.wins) ? `<div style="font-size: 0.75rem; color: var(--f1-light-gray);">${winsText(team.wins).replace(' \u00b7 ', '')}</div>` : ''}
+                    </div>
                 </div>
                 <div class="standing-points">${team.points} pts</div>
                 <svg class="standing-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>

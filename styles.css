@@ -5182,16 +5182,22 @@ a.standing-item:hover .standing-name { color: var(--f1-red); }
 .watch-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
 .watch-flag { font-size: 1.5rem; line-height: 1; }
 .watch-card h3 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-weight: 800; font-size: 1.35rem; color: var(--f1-white); }
-.watch-badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 12px; }
-.watch-badge { display: inline-block; font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px; }
-.watch-badge.live { background: var(--f1-red); color: #fff; }
-.watch-badge.free { background: var(--positive); color: #08210f; }
-.watch-badge.global { background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid var(--border-color); }
+/* plain text labels (no pill badges): "GLOBAL* · LIVE", coloured by meaning, dot-separated */
+.watch-badges { display: block; margin: 6px 0 10px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+.watch-badge { display: inline; padding: 0; border: 0; border-radius: 0; background: none; }
+.watch-badge + .watch-badge::before { content: '\00a0\00b7\00a0'; color: rgba(255, 255, 255, 0.4); font-weight: 400; }
+.watch-badge.live { color: var(--red-text, #ff5a4d); }
+.watch-badge.free { color: var(--positive); }
+.watch-badge.global { color: rgba(255, 255, 255, 0.72); }
+.watch-card .opt a { color: #fff; text-decoration: underline; text-decoration-color: var(--f1-red); text-underline-offset: 3px; }
+.watch-card .opt a:hover { color: var(--red-text, #ff5a4d); }
 .watch-card p { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; margin: 0; }
 .watch-card .opt { margin-top: 12px; font-size: 0.9rem; color: var(--text-muted); line-height: 1.55; }
 .watch-card .opt strong { color: var(--f1-white); }
-.watch-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; }
-.watch-chip { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-color); border-radius: 999px; padding: 9px 15px; font-size: 0.85rem; color: var(--f1-white); }
+.watch-chips { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 16px 0 4px; }
+/* plain inline text with dot separators instead of pill chips */
+.watch-chip { background: none; border: 0; border-radius: 0; padding: 0; font-size: 0.92rem; color: rgba(255, 255, 255, 0.82); }
+.watch-chip + .watch-chip::before { content: '\00a0\00b7\00a0'; color: rgba(255, 255, 255, 0.4); margin: 0 6px 0 4px; }
 .watch-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
 .watch-price .p { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 2rem; color: var(--f1-white); }
 .watch-price .l { color: var(--text-muted); font-size: 0.9rem; }
@@ -5850,3 +5856,55 @@ main .article-share { background: none; border-top: 1px solid rgba(255, 255, 255
 .pager-btn[aria-current="page"] { color: #fff; border-bottom-color: var(--f1-red, #E10600); cursor: default; }
 .pager-btn:disabled { color: rgba(255, 255, 255, 0.28); cursor: default; }
 .pager-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ============================================
+   MOBILE MENU (hamburger): below 1040px the 8-link nav no longer fits, so it becomes a dropdown panel
+   (replaces the swipeable second row, which cut links off on phones)
+   ============================================ */
+@media (max-width: 1040px) {
+    .header { padding-bottom: 12px; }
+    .header .container { flex-wrap: nowrap; row-gap: 0; }
+    .mobile-menu-toggle {
+        display: flex !important;
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 6px;
+    }
+    .mobile-menu-toggle:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.55); }
+    .header .nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 3px);
+        left: 0;
+        right: 0;
+        order: 0;
+        flex: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        width: auto;
+        padding: 4px 0 8px;
+        overflow: visible;
+        background: #14141a;
+        border-bottom: 2px solid var(--f1-red);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+    }
+    .header .nav.active { display: flex; }
+    .header .nav-link {
+        width: auto;
+        padding: 14px 22px;
+        font-size: 1.05rem;
+        justify-content: flex-start;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .header .nav-link::after { display: none; }
+    .header .nav-link[aria-current="page"] { color: #fff; background: rgba(255, 255, 255, 0.07); }
+    .header .nav .nav-link-social { display: flex; align-items: center; width: auto; height: auto; border: 0; border-radius: 0; flex-shrink: 1; gap: 12px; padding: 14px 22px; }
+    .header .nav-link-social::after { display: inline; content: 'Instagram'; position: static; height: auto; background: none; font-size: 1.05rem; }
+}
