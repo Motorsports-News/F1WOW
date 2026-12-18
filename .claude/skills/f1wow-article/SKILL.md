@@ -147,6 +147,10 @@ visualAlt (real description of that chart)`. The generator picks lists/tables ba
 - Homepage lead without a visual renders as a narrow text column — always provide one.
 
 ## Changelog
+- 2026-12-18 — Season review (scripts/gen-season-review-2026.py): ALL numbers derived from data/api/2026 with asserts against official standings,
+  title-clinch round computed (strict lead > points left incl. sprints). New #winStrip CSS tile chart. Trap: an apostrophe in a Python
+  single-quoted excerpt broke the generator; the excerpt wrongly said 'one point short of McLaren' (Red Bull finished AHEAD) - re-read every
+  excerpt/standfirst against the table. check-site only sees git-tracked files: `git add` new files before `npm run check`.
 - 2026-12-08 — Abu Dhabi race report (Verstappen win, Red Bull P3 by 1 pt after Norris penalty) built with Jolpica down:
   OpenF1 + build-api-snapshot.py; new custom charts (lap chart, diverging points-gap bars) in gen-abu-dhabi-race-2026.py.
 - 2026-12-06 — Added compare.html (driver head-to-head) + `npm run compare-data` post-race step.

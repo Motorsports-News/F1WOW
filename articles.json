@@ -441,6 +441,19 @@
       "event": "2026 Abu Dhabi Grand Prix",
       "visualSelector": "#gapChart",
       "visualAlt": "Bar chart of the Red Bull minus McLaren points gap after every round of 2026: McLaren up to 83 ahead after Monza, Red Bull finishing one point ahead after Abu Dhabi."
+    },
+    {
+      "slug": "f1-2026-season-review-antonelli-title-in-numbers.html",
+      "title": "F1 2026 Season Review: Antonelli's Title in Numbers",
+      "featuredTitle": "Antonelli's Title Year: The 2026 F1 Season in Numbers",
+      "excerpt": "Ten wins, a title clinched with four rounds to spare and a late Red Bull surge that took third in the teams’ table by one point. Every winner and the full points race.",
+      "date": "2026-12-18",
+      "category": "news",
+      "label": "Season Review",
+      "driver": "Kimi Antonelli",
+      "event": "2026 Season",
+      "visualSelector": "#winStrip",
+      "visualAlt": "Winners of all 23 rounds of the 2026 Formula 1 season, coloured by team: Mercedes 13, Red Bull 5, McLaren 3, Ferrari 2"
     }
   ]
 }
