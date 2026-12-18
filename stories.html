@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Stories - F1wow News</title>
+    <title>All Articles - F1wow News</title>
     <meta name="description" content="Every F1wow story of the 2026 Formula 1 season: race reports, news, technical analysis and stat attacks, newest first.">
     <link rel="canonical" href="https://f1wownews.com/stories.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://f1wownews.com/stories.html">
-    <meta property="og:title" content="All Stories - F1wow News">
+    <meta property="og:title" content="All Articles - F1wow News">
     <meta property="og:description" content="Every F1wow story of the 2026 Formula 1 season: race reports, news, technical analysis and stat attacks, newest first.">
     <meta property="og:image" content="https://f1wownews.com/og-default.jpg">
     <meta property="og:site_name" content="F1wow News">
     <link rel="icon" type="image/svg+xml" href="favicon1.svg">
-    <link rel="stylesheet" href="styles.css?v=20261206a">
+    <link rel="stylesheet" href="styles.css?v=20261218a">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;600;700;800&display=swap"></noscript>
@@ -34,6 +34,27 @@
     <!-- Google AdSense -->
     <script>/* Defer AdSense until idle for faster first paint; literal tag retained in noscript for verification */(function(){var f=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8228873195232669';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback){window.requestIdleCallback(f,{timeout:3000});}else{window.addEventListener('load',f);}})();</script>
 <noscript><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8228873195232669" crossorigin="anonymous"></script></noscript>
+    <style>
+    /* Compact archive header: smaller title, slimmer search, smaller tabs (the page is a list, the header should not outweigh it) */
+    .stories-archive { padding-top: 28px !important; }
+    .stories-archive .page-title { font-size: clamp(1.9rem, 3.4vw, 2.5rem); margin: 0 0 4px; line-height: 1; }
+    .stories-archive .page-intro { font-size: 0.95rem; margin: 0 0 14px; }
+    .stories-archive .compact-search-wrapper { max-width: 640px; width: 100%; margin: 0 0 12px; }
+    .stories-archive .compact-search-container { padding: 6px 10px; min-height: 0; border-radius: 10px; box-shadow: none; }
+    .stories-archive .compact-search-container .search-input { padding: 9px 8px; font-size: 1rem; }
+    .stories-archive .search-toggle { padding: 5px 7px; }
+    .stories-archive .category-tabs-wrapper { margin: 0 0 6px; padding: 8px 0; }
+    .stories-archive .category-tab { padding: 6px 13px; font-size: 0.85rem; gap: 6px; }
+    .stories-archive .category-tab .tab-icon { width: 15px; height: 15px; }
+    .stories-archive .articles-count { font-size: 0.88rem; }
+    .stories-archive .articles-grid { border-top: 0 !important; }
+    .stories-archive .page-title, .stories-archive .page-intro { text-align: center; }
+    .stories-archive .compact-search-wrapper { margin-left: auto !important; margin-right: auto !important; }
+    .stories-archive .category-tabs-wrapper { max-width: 640px; margin: 0 auto 4px; flex-direction: column; align-items: center; gap: 8px; border-bottom: 0; padding-bottom: 14px; }
+    .stories-archive .category-tabs { justify-content: center; }
+    .stories-archive .articles-count { display: none; }
+
+    </style>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -56,7 +77,7 @@
             </button>
             <nav class="nav" id="navMenu" aria-label="Main">
                 <a href="/" class="nav-link">Home</a>
-                <a href="stories.html" class="nav-link" aria-current="page">Stories</a>
+                <a href="stories.html" class="nav-link" aria-current="page">Articles</a>
                 <a href="compare.html" class="nav-link">Head-to-Head</a>
                 <a href="race-hub.html" class="nav-link">Race Hub</a>
                 <a href="championship.html" class="nav-link">Standings</a>
@@ -73,8 +94,8 @@
     <main class="main" id="main">
         <div class="container">
             <section class="stories-archive" style="padding-top: 40px;">
-                <h1 class="page-title">All stories</h1>
-                <p class="page-intro">Every F1wow story this season, newest first.</p>
+                <h1 class="page-title">Articles</h1>
+                <p class="page-intro">Every F1wow article this season, newest first.</p>
                 <div class="compact-search-wrapper">
                 <div class="compact-search-container">
                     <div class="search-icon">
@@ -131,6 +152,7 @@
                 <div class="articles-grid" id="articlesGrid">
                     <!-- BUILD:GRID:START -->
                     <a href="f1-2026-season-review-antonelli-title-in-numbers.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb" aria-hidden="true"><img src="images/lead/f1-2026-season-review-antonelli-title-in-numbers.jpg" alt="" loading="lazy" decoding="async" width="240" height="120"></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Season Review</span>
@@ -141,6 +163,7 @@
                         </div>
                     </a>
                     <a href="abu-dhabi-gp-2026-race-report-verstappen-red-bull-third.html" class="article-preview-card" data-category="race">
+                        <span class="story-thumb" aria-hidden="true"><img src="images/lead/abu-dhabi-gp-2026-race-report-verstappen-red-bull-third.jpg" alt="" loading="lazy" decoding="async" width="240" height="120"></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Race Report</span>
@@ -151,6 +174,7 @@
                         </div>
                     </a>
                     <a href="abu-dhabi-2026-finale-what-is-at-stake.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb" aria-hidden="true"><img src="images/lead/abu-dhabi-2026-finale-what-is-at-stake.jpg" alt="" loading="lazy" decoding="async" width="240" height="120"></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Explainer</span>
@@ -161,6 +185,7 @@
                         </div>
                     </a>
                     <a href="hadjar-maiden-pole-abu-dhabi-gp-2026.html" class="article-preview-card" data-category="race">
+                        <span class="story-thumb" aria-hidden="true"><img src="images/lead/hadjar-maiden-pole-abu-dhabi-gp-2026.jpg" alt="" loading="lazy" decoding="async" width="240" height="120"></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Qualifying</span>
@@ -171,6 +196,7 @@
                         </div>
                     </a>
                     <a href="gasly-maiden-pole-italian-gp-2026.html" class="article-preview-card" data-category="race">
+                        <span class="story-thumb" aria-hidden="true"><img src="images/lead/gasly-maiden-pole-italian-gp-2026.jpg" alt="" loading="lazy" decoding="async" width="240" height="120"></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Qualifying</span>
@@ -181,6 +207,7 @@
                         </div>
                     </a>
                     <a href="ferrari-monza-upgrade-2026-italian-gp.html" class="article-preview-card" data-category="technical">
+                        <span class="story-thumb story-thumb--tile story-thumb--technical" aria-hidden="true"><b>Italian GP 2026</b><i>Technical Analysis</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Technical Analysis</span>
@@ -191,6 +218,7 @@
                         </div>
                     </a>
                     <a href="verstappen-error-free-streak-2026.html" class="article-preview-card" data-category="race">
+                        <span class="story-thumb" aria-hidden="true"><img src="images/lead/verstappen-error-free-streak-2026.jpg" alt="" loading="lazy" decoding="async" width="240" height="120"></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Stat Attack</span>
@@ -201,6 +229,7 @@
                         </div>
                     </a>
                     <a href="dutch-gp-2026-race.html" class="article-preview-card" data-category="race">
+                        <span class="story-thumb" aria-hidden="true"><img src="images/lead/dutch-gp-2026-race.jpg" alt="" loading="lazy" decoding="async" width="240" height="120"></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Race Analysis</span>
@@ -211,6 +240,7 @@
                         </div>
                     </a>
                     <a href="verstappen-red-bull-2030-contract-stats.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>2026 Driver Market</b><i>Breaking News</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Breaking News</span>
@@ -221,6 +251,7 @@
                         </div>
                     </a>
                     <a href="leclerc-20-pole-club-only-non-champion.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>F1 Records</b><i>Stat Attack</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Stat Attack</span>
@@ -231,6 +262,7 @@
                         </div>
                     </a>
                     <a href="ferrari-monza-aduo-engine-15hp-2026.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>2026 Italian Grand Prix</b><i>Ferrari</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Ferrari</span>
@@ -241,6 +273,7 @@
                         </div>
                     </a>
                     <a href="budkowski-cadillac-team-principal-2026.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>2026 F1 Season</b><i>Cadillac</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Cadillac</span>
@@ -251,6 +284,7 @@
                         </div>
                     </a>
                     <a href="sainz-red-bull-perez-williams-2027-driver-market.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>2026 F1 Driver Market</b><i>Driver Market</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Driver Market</span>
@@ -261,6 +295,7 @@
                         </div>
                     </a>
                     <a href="ferrari-2026-upgrade-roadmap.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>Ferrari SF-26 Development</b><i>Upgrade Watch</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Upgrade Watch</span>
@@ -271,6 +306,7 @@
                         </div>
                     </a>
                     <a href="f1-2026-points-system-explained.html" class="article-preview-card" data-category="technical">
+                        <span class="story-thumb" aria-hidden="true"><img src="images/lead/f1-2026-points-system-explained.jpg" alt="" loading="lazy" decoding="async" width="240" height="120"></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Technical Explainer</span>
@@ -281,6 +317,7 @@
                         </div>
                     </a>
                     <a href="f1-highest-win-percentage-single-season.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>F1 Records</b><i>Stat Attack</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Stat Attack</span>
@@ -291,6 +328,7 @@
                         </div>
                     </a>
                     <a href="f1-2027-barcelona-imola-testing-return.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>2027 F1 Calendar</b><i>News</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">News</span>
@@ -301,6 +339,7 @@
                         </div>
                     </a>
                     <a href="f1-2026-silly-season-driver-market.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>2026 Formula 1 Season</b><i>Driver Market</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Driver Market</span>
@@ -311,6 +350,7 @@
                         </div>
                     </a>
                     <a href="f1-2026-regulations-explained.html" class="article-preview-card" data-category="technical">
+                        <span class="story-thumb" aria-hidden="true"><img src="images/lead/f1-2026-regulations-explained.jpg" alt="" loading="lazy" decoding="async" width="240" height="120"></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Technical Explainer</span>
@@ -321,6 +361,7 @@
                         </div>
                     </a>
                     <a href="f1-2026-mid-season-review.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>2026 Season</b><i>Mid-Season Review</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Mid-Season Review</span>
@@ -331,6 +372,7 @@
                         </div>
                     </a>
                     <a href="hungarian-gp-2026-race.html" class="article-preview-card" data-category="race">
+                        <span class="story-thumb story-thumb--tile story-thumb--race" aria-hidden="true"><b>Hungarian GP 2026</b><i>Race Report</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Race Report</span>
@@ -341,6 +383,7 @@
                         </div>
                     </a>
                     <a href="hamilton-grid-penalty-hungarian-gp-2026.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>Hungarian GP 2026</b><i>Breaking</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Breaking</span>
@@ -351,6 +394,7 @@
                         </div>
                     </a>
                     <a href="hungarian-gp-2026-qualifying.html" class="article-preview-card" data-category="race">
+                        <span class="story-thumb story-thumb--tile story-thumb--race" aria-hidden="true"><b>Hungarian GP 2026</b><i>Qualifying</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Qualifying</span>
@@ -361,6 +405,7 @@
                         </div>
                     </a>
                     <a href="fmsci-national-sports-federation-recognition.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>Indian Motorsport</b><i>News</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">News</span>
@@ -371,6 +416,7 @@
                         </div>
                     </a>
                     <a href="malaysia-f1-calendar-replacement.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>2026 Calendar</b><i>News</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">News</span>
@@ -381,6 +427,7 @@
                         </div>
                     </a>
                     <a href="most-positions-gained-2026.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>2026 Season</b><i>Stat Attack</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Stat Attack</span>
@@ -391,6 +438,7 @@
                         </div>
                     </a>
                     <a href="belgian-gp-2026.html" class="article-preview-card" data-category="race">
+                        <span class="story-thumb story-thumb--tile story-thumb--race" aria-hidden="true"><b>Belgian GP 2026</b><i>Race Report</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Race Report</span>
@@ -401,6 +449,7 @@
                         </div>
                     </a>
                     <a href="hamilton-ferrari-barcelona-win.html" class="article-preview-card" data-category="race">
+                        <span class="story-thumb story-thumb--tile story-thumb--race" aria-hidden="true"><b>Barcelona GP 2026</b><i>Race Report</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Race Report</span>
@@ -411,6 +460,7 @@
                         </div>
                     </a>
                     <a href="canada-gp-2026.html" class="article-preview-card" data-category="race">
+                        <span class="story-thumb story-thumb--tile story-thumb--race" aria-hidden="true"><b>Race Report</b><i>Race Report</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Race Report</span>
@@ -421,6 +471,7 @@
                         </div>
                     </a>
                     <a href="lambiase-mclaren-2028.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>Breaking News</b><i>Breaking News</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Breaking News</span>
@@ -431,6 +482,7 @@
                         </div>
                     </a>
                     <a href="rb-spring-edition-japanese-gp.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb" aria-hidden="true"><img src="images/lead/rb-spring-edition-japanese-gp.jpg" alt="" loading="lazy" decoding="async" width="240" height="120"></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Team Announcement</span>
@@ -441,6 +493,7 @@
                         </div>
                     </a>
                     <a href="wheatley-departs-audi-f1.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>Breaking News</b><i>Breaking News</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Breaking News</span>
@@ -451,6 +504,7 @@
                         </div>
                     </a>
                     <a href="piastri-unwanted-record.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>News</b><i>News</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">News</span>
@@ -461,6 +515,7 @@
                         </div>
                     </a>
                     <a href="japan-gp-2026.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>Race Preview</b><i>Race Preview</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Race Preview</span>
@@ -471,6 +526,7 @@
                         </div>
                     </a>
                     <a href="f1-33-day-break-japan-miami.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>F1 Calendar</b><i>F1 Calendar</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">F1 Calendar</span>
@@ -481,6 +537,7 @@
                         </div>
                     </a>
                     <a href="regulations-2026-article.html" class="article-preview-card" data-category="technical">
+                        <span class="story-thumb story-thumb--tile story-thumb--technical" aria-hidden="true"><b>Technical Analysis</b><i>Technical Analysis</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Technical Analysis</span>
@@ -491,6 +548,7 @@
                         </div>
                     </a>
                     <a href="cancellation-article.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>Breaking News</b><i>Breaking News</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Breaking News</span>
@@ -501,6 +559,7 @@
                         </div>
                     </a>
                     <a href="china-gp.html" class="article-preview-card" data-category="race">
+                        <span class="story-thumb story-thumb--tile story-thumb--race" aria-hidden="true"><b>Race Report</b><i>Race Report</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Race Report</span>
@@ -511,6 +570,7 @@
                         </div>
                     </a>
                     <a href="antonelli-maiden-win.html" class="article-preview-card" data-category="race">
+                        <span class="story-thumb story-thumb--tile story-thumb--race" aria-hidden="true"><b>Race Report</b><i>Race Report</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Race Report</span>
@@ -521,6 +581,7 @@
                         </div>
                     </a>
                     <a href="alonso-vibrations-retirement.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>Race Report</b><i>Race Report</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Race Report</span>
@@ -531,6 +592,7 @@
                         </div>
                     </a>
                     <a href="verstappen-article.html" class="article-preview-card" data-category="news">
+                        <span class="story-thumb story-thumb--tile story-thumb--news" aria-hidden="true"><b>News</b><i>News</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">News</span>
@@ -541,6 +603,7 @@
                         </div>
                     </a>
                     <a href="australia-gp.html" class="article-preview-card" data-category="race">
+                        <span class="story-thumb story-thumb--tile story-thumb--race" aria-hidden="true"><b>Race Report</b><i>Race Report</i></span>
                         <div class="article-preview-content">
                             <div class="article-preview-meta">
                                 <span class="preview-category">Race Report</span>
@@ -552,6 +615,7 @@
                     </a>
                 <!-- BUILD:GRID:END -->
                 </div>
+                <nav class="pager" id="pager" aria-label="Story pages" hidden></nav>
             </section>
         </div>
     </main>
@@ -564,8 +628,8 @@
                     <p class="footer-tagline">Independent Formula 1 news and analysis from the <a href="https://instagram.com/f1wow" target="_blank" rel="noopener">@f1wow</a> community.</p>
                 </div>
                 <div class="footer-col">
-                    <p class="footer-heading">Stories</p>
-                    <a href="stories.html">All stories</a>
+                    <p class="footer-heading">Articles</p>
+                    <a href="stories.html">All articles</a>
                     <a href="race-reports.html">Race reports</a>
                     <a href="news.html">News</a>
                     <a href="technical.html">Technical</a>
@@ -598,5 +662,62 @@
     </footer>
 
     <script src="script.js?v=20261212b"></script>
+    <script>
+    // Pagination on top of the existing search + category filters: those hide cards with style.display; we only page the cards that are still visible.
+    (function () {
+        var grid = document.getElementById('articlesGrid'), pager = document.getElementById('pager');
+        if (!grid || !pager) return;
+        var SIZE = 10, page = 1, timer = null;
+        var cards = [].slice.call(grid.querySelectorAll('.article-preview-card'));
+        function visible() { return cards.filter(function (c) { return c.style.display !== 'none'; }); }
+        function btn(label, p, extra) {
+            var b = document.createElement('button'); b.type = 'button'; b.className = 'pager-btn'; b.textContent = label;
+            if (extra === 'current') { b.setAttribute('aria-current', 'page'); b.setAttribute('aria-label', 'Page ' + label + ', current page'); }
+            else if (extra === 'disabled') b.disabled = true;
+            else { b.setAttribute('aria-label', /^\d+$/.test(label) ? 'Page ' + label : label + ' page'); b.addEventListener('click', function () { go(p); }); }
+            return b;
+        }
+        function numbers(pages) {
+            var out = [], add = function (n) { if (out.indexOf(n) < 0) out.push(n); };
+            add(1); for (var i = page - 1; i <= page + 1; i++) if (i > 1 && i < pages) add(i); add(pages);
+            return out.sort(function (a, b) { return a - b; });
+        }
+        function render() {
+            var vis = visible(), pages = Math.max(1, Math.ceil(vis.length / SIZE));
+            if (page > pages) page = pages;
+            cards.forEach(function (c) { c.classList.add('is-paged-out'); });
+            vis.slice((page - 1) * SIZE, page * SIZE).forEach(function (c) { c.classList.remove('is-paged-out'); });
+            pager.innerHTML = '';
+            if (pages <= 1) { pager.hidden = true; return; }
+            pager.hidden = false;
+            var from = (page - 1) * SIZE + 1, to = Math.min(vis.length, page * SIZE);
+            var st = document.createElement('p'); st.className = 'pager-status'; st.setAttribute('aria-live', 'polite');
+            st.textContent = 'Showing ' + from + '\u2013' + to + ' of ' + vis.length + ' articles'; pager.appendChild(st);
+            pager.appendChild(btn('Previous', page - 1, page === 1 ? 'disabled' : ''));
+            var last = 0;
+            numbers(pages).forEach(function (n) {
+                if (last && n - last > 1) { var e = document.createElement('span'); e.textContent = '\u2026'; e.style.color = 'rgba(255,255,255,.4)'; pager.appendChild(e); }
+                pager.appendChild(btn(String(n), n, n === page ? 'current' : '')); last = n;
+            });
+            pager.appendChild(btn('Next', page + 1, page === pages ? 'disabled' : ''));
+        }
+        function go(p) { page = p; render(); grid.scrollIntoView({ block: 'start' }); }
+        // The shared category-tab code matches the card's label text ("Season Review" never matches "news"), so the News tab showed 9 of 25 articles.
+        // Filter on data-category instead, in the capture phase so the old handler does not run.
+        var tabs = document.querySelector('.category-tabs'), countEl = document.getElementById('articlesCount');
+        if (tabs) tabs.addEventListener('click', function (e) {
+            var tab = e.target.closest('.category-tab'); if (!tab) return;
+            e.stopPropagation();
+            [].forEach.call(tabs.querySelectorAll('.category-tab'), function (t) { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+            tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
+            var cat = tab.dataset.category, n = 0;
+            cards.forEach(function (c) { var on = cat === 'all' || c.dataset.category === cat; c.style.display = on ? 'flex' : 'none'; if (on) n++; });
+            if (countEl) countEl.textContent = n;
+        }, true);
+        new MutationObserver(function () { clearTimeout(timer); timer = setTimeout(function () { page = 1; render(); }, 0); })
+            .observe(grid, { subtree: true, attributes: true, attributeFilter: ['style'] });
+        render();
+    })();
+    </script>
 </body>
 </html>

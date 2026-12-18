@@ -45,9 +45,17 @@ const esc = s => String(s).replace(/&(?!amp;|lt;|gt;|quot;|#)/g, '&amp;').replac
 const visualPath = a => `images/lead/${a.slug.replace(/\.html$/, '.jpg')}`;
 const hasVisual = a => a.visual !== false && fs.existsSync(path.join(root, visualPath(a)));
 
+function thumbBlock(a, indent) {
+    // lead chart/photo when the article has one; otherwise a typographic tile from the event (or label) so every row has a consistent visual
+    if (hasVisual(a)) {
+        return `${indent}    <span class="story-thumb" aria-hidden="true"><img src="${visualPath(a)}" alt="" loading="lazy" decoding="async" width="240" height="120"></span>\n`;
+    }
+    return `${indent}    <span class="story-thumb story-thumb--tile story-thumb--${a.category}" aria-hidden="true"><b>${esc(a.event || a.label)}</b><i>${esc(a.label)}</i></span>\n`;
+}
+
 function gridCard(a, indent) {
     return `${indent}<a href="${a.slug}" class="article-preview-card" data-category="${a.category}">
-${indent}    <div class="article-preview-content">
+${thumbBlock(a, indent)}${indent}    <div class="article-preview-content">
 ${indent}        <div class="article-preview-meta">
 ${indent}            <span class="preview-category">${esc(a.label)}</span>
 ${indent}            <span class="preview-date">${fmtDate(a.date)}</span>
@@ -110,7 +118,7 @@ const latest = articles.slice(1 + SECONDARY_COUNT, 1 + SECONDARY_COUNT + LATEST_
 idx = splice(idx, 'LEAD', leadBlock(newest), 'index.html');
 idx = splice(idx, 'SECONDARY', secondaryBlock(secondary), 'index.html');
 idx = splice(idx, 'LATEST', latestBlock(latest), 'index.html');
-idx = idx.replace(/(<a href="stories\.html" class="section-link">All )\d+( stories)/, `$1${articles.length}$2`);
+idx = idx.replace(/(<a href="stories\.html" class="section-link">All )\d+( articles)/, `$1${articles.length}$2`);
 fs.writeFileSync(path.join(root, 'index.html'), idx);
 console.log(`index.html: lead=${newest.slug}${hasVisual(newest) ? ' (with visual)' : ''}, secondary=${secondary.length}, latest=${latest.length}`);
 
