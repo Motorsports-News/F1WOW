@@ -226,7 +226,7 @@
                 <th scope="col" class="ca">${esc(a.code)} quali</th><th scope="col" class="ca">${esc(a.code)} race</th>
                 <th scope="col" class="cb">${esc(b.code)} quali</th><th scope="col" class="cb">${esc(b.code)} race</th></tr></thead>
             <tbody>${rows}</tbody></table></div>
-            <p class="cmp-note">Highlighted: who finished ahead in that session. &ndash; means the driver did not take part. Tap a race to see it on the graph.</p>`;
+            <p class="cmp-note">Highlighted: who finished ahead in that session. &ndash; means the driver did not take part. Tap a race to see it on the graph. A retirement is any race not finished at the flag, including those where the driver was still classified, such as &ldquo;DNF (P16)&rdquo;; races a driver did not start are not counted as retirements.</p>`;
     }
 
     function career(a, b) {

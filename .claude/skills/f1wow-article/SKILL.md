@@ -107,6 +107,12 @@ visualAlt (real description of that chart)`. The generator picks lists/tables ba
 7. Append a dated entry to `PRODUCTION_AUDIT_2026-07-18.md` (untracked) and update this skill's changelog.
 
 ## 6. Traps (hard-won)
+- **Every race fact comes from data/api/2026/ (official results), never from memory or a model's recollection.** The 2026-12-18 audit
+  of the 38 older articles found invented race details (a wrong pole sitter, whole top-10 tables with drivers who never started, wrong
+  teams, a "debut pole" for a second-season driver, "five in a row" that was four, retirements shown as finishes, quotes nobody said).
+  Rules: (1) build result/grid/gap/points tables programmatically from data/api, never type them; (2) a direct quote needs a source you
+  opened - no source, no quote; (3) check titles/meta for the same claims as the body; (4) "fastest lap" earns no point since 2025;
+  (5) after writing, run an independent fact-check pass (a second agent, read-only) before asking the owner to push.
 - **NEVER publish a stat that was not checked against a second source** (2026-12-12: owner was embarrassed by wrong
   head-to-head numbers — Kimi "8 poles", "0 DNF"). Rules learnt:
   - Pole = official credit: a fastest qualifier with a grid penalty loses it to the P1 starter (Las Vegas 2026 ->

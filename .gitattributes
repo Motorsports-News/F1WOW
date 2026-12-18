@@ -1,0 +1,2 @@
+# Keep line endings consistent (LF in the repo and on checkout) so Windows stops converting files and warning on every commit.
+* text=auto eol=lf
