@@ -91,6 +91,9 @@ CSS = '''
 
 p = ROOT + 'calendar.html'
 s = open(p, encoding='utf-8').read()
+if '<!-- BUILD:CALENDAR:START -->' in s:   # the page is now owned by gen-calendar-page.py (tabs, filters, 2026 results)
+    print('calendar.html is built by gen-calendar-page.py: only data/calendar-2027.json written')
+    sys.exit(0)
 if '<!-- BUILD:CAL2027:START -->' in s:
     s = re.sub(r'<!-- BUILD:CAL2027:START -->.*?<!-- BUILD:CAL2027:END -->', lambda m: BLOCK, s, flags=re.S)
 else:
