@@ -174,7 +174,7 @@ def drv_table():
     rows = ''
     for i, c in enumerate(order_d, 1):
         tm = ', '.join(tn(t) for t in teams_of[c])
-        rows += (f'<tr><td class="rk">{i}</td><td>{team_dot(teams_of[c][-1])}{html.escape(full_names[c])}</td><td class="tm">{html.escape(tm)}</td>'
+        rows += (f'<tr><td class="rk">{i}</td><td>{team_dot(teams_of[c][-1])}{html.escape(full_names[c])}<span class="tm-sub">{html.escape(tm)}</span></td><td class="tm">{html.escape(tm)}</td>'
                  f'<td class="n">{pts[c]:g}</td><td class="n">{wins.get(c, 0)}</td><td class="n">{podiums.get(c, 0)}</td><td class="n">{poles.get(c, 0)}</td></tr>')
     return f'''                    <div class="table-wrap"><table class="stand-table" id="driverTable">
                         <caption class="sr-only">Final 2026 drivers&rsquo; standings with wins, podiums and poles</caption>
@@ -217,7 +217,9 @@ STAND_CSS = '''
 .stand-table .tm{color:rgba(255,255,255,.68)}
 .stand-table .tdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:baseline}
 .stand-table tbody tr:first-child td{color:#fff;font-weight:600}
-@media (max-width:600px){.stand-table{font-size:.84rem}.stand-table th,.stand-table td{padding:7px 6px}.stand-table .tm,.stand-table th.tmh{display:none}}
+.stand-table .tm-sub{display:none}
+.stand-table tbody tr:nth-child(-n+3) .rk{color:#27F4D2;font-weight:700}
+@media (max-width:600px){.stand-table{font-size:.84rem}.stand-table th,.stand-table td{padding:7px 6px}.stand-table .tm,.stand-table th.tmh{display:none}.stand-table .tm-sub{display:block;font-size:.74rem;color:rgba(255,255,255,.6);margin:1px 0 0 18px}}
 '''
 WIN_CSS = '''
 .winstrip{list-style:none;margin:20px 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
@@ -233,8 +235,15 @@ win_strip = f'''                    <ol class="winstrip" id="winStrip" role="lis
 '''
 labels = [f'R{i}' for i in range(1, 24)]
 series = [(names[c], DRV_COL[c], [h.get(c, 0) for h in hist_d]) for c in ('ANT', 'VER', 'NOR', 'HAM')]
+PTS_DATA = dict(labels=labels, names=[w[1] for w in winners], win=[names[w[2]] for w in winners],
+                series=[dict(n=nm, c=col, v=[int(v) for v in vals]) for nm, col, vals in series])
 progress = K.line_chart(series, labels, 450, 50, 'Cumulative championship points after each of the 23 rounds for Antonelli, Verstappen, Norris and Hamilton',
                         annotate=(clinch - 1, f'Title clinched, R{clinch}'), label_every=4)
+progress = progress.replace('<figure class="duel">', '<figure class="duel" id="ptsChart" tabindex="0" aria-describedby="ptsHint">')
+assert 'id="ptsChart"' in progress
+_code = {names[c]: c for c in names}
+for _s in PTS_DATA['series']:   # the tooltip repeats the chart numbers: they must equal the official totals
+    assert _s['v'][-1] == pts[_code[_s['n']]]
 late_chart = K.bar_list([(names[c], v, f'{v:g}', tn(teams_of[c][-1]), c == 'VER') for c, v in late_d[:6]],
                         'Points scored by each driver over rounds 16 to 23', 'lateBars',
                         'Points scored in rounds 16&ndash;23 (Sepang to Abu Dhabi), sprint points included.')
@@ -266,13 +275,50 @@ def duel_line(d, a_name, b_name):
             f'(races with both on the grid for the same team, by classified result).')
 
 
+TIP_CSS = '''
+#ptsChart{position:relative;outline-offset:4px}
+#ptsChart:focus-visible{outline:2px solid #27F4D2}
+.pt-tip{position:absolute;top:6px;left:0;background:#0e0e12;border:1px solid rgba(255,255,255,.2);padding:8px 11px;font-size:.8rem;line-height:1.35;display:flex;flex-direction:column;gap:2px;pointer-events:none;z-index:3;min-width:150px}
+.pt-tip b{color:#fff;font-weight:600;margin-bottom:2px}
+.pt-guide{stroke:rgba(255,255,255,.5);stroke-width:1;stroke-dasharray:3 3}
+'''
+PTS_JS = '''
+(function () {
+    var fig = document.getElementById('ptsChart'); if (!fig) return;
+    var D = __DATA__, svg = fig.querySelector('svg'), W = 720, L = 44, R = 110, n = D.labels.length, cur = n - 1;
+    var tip = document.createElement('div'); tip.className = 'pt-tip'; tip.hidden = true; fig.appendChild(tip);
+    var g = document.createElementNS('http://www.w3.org/2000/svg', 'line'); g.setAttribute('class', 'pt-guide'); g.setAttribute('y1', 16); g.setAttribute('y2', 266); g.style.display = 'none'; svg.appendChild(g);
+    function hide() { tip.hidden = true; g.style.display = 'none'; }
+    function show(i) {
+        cur = Math.max(0, Math.min(n - 1, i));
+        var x = L + (W - L - R) * (cur / (n - 1)); g.setAttribute('x1', x); g.setAttribute('x2', x); g.style.display = '';
+        var rows = D.series.map(function (s) { return {n: s.n, c: s.c, v: s.v[cur]}; }).sort(function (a, b) { return b.v - a.v; });
+        tip.innerHTML = '<b>' + D.labels[cur] + ' ' + D.names[cur] + ' &middot; won by ' + D.win[cur] + '</b>' +
+            rows.map(function (r) { return '<span style="color:' + r.c + '">' + r.n + ' ' + r.v + '</span>'; }).join('');
+        tip.hidden = false;
+        var sr = svg.getBoundingClientRect(), fr = fig.getBoundingClientRect(), px = (x / W) * sr.width + (sr.left - fr.left);
+        var left = px + 12; if (left + tip.offsetWidth > fr.width - 4) left = px - tip.offsetWidth - 12;
+        tip.style.left = Math.max(4, left) + 'px';
+    }
+    function idx(e) { var r = svg.getBoundingClientRect(); return Math.round(((e.clientX - r.left) / r.width * W - L) / (W - L - R) * (n - 1)); }
+    fig.addEventListener('pointermove', function (e) { show(idx(e)); });
+    fig.addEventListener('pointerdown', function (e) { show(idx(e)); });
+    fig.addEventListener('pointerleave', hide);
+    fig.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { show(cur - 1); e.preventDefault(); }
+        else if (e.key === 'ArrowRight') { show(cur + 1); e.preventDefault(); }
+        else if (e.key === 'Escape') { hide(); }
+    });
+})();
+'''.replace('__DATA__', json.dumps(PTS_DATA))
+
 # ---- page ---------------------------------------------------------------------------------------------
 a = K.Article(SLUG)
 a.meta(title="F1 2026 Season Review: Antonelli's Title in Numbers",
        h1="Antonelli's Title Year: The 2026 F1 Season in Numbers",
        desc="Kimi Antonelli won the 2026 F1 title with 442 points, 10 wins and a clinch in Mexico City. Every winner, the points race and the late Red Bull surge.",
        date='2026-12-18', crumb='2026 Season Review', event='2026 Formula 1 season')
-a.accent('#27F4D2').css(K.CHART_CSS + WIN_CSS + STAND_CSS)
+a.accent('#27F4D2').css(K.CHART_CSS + WIN_CSS + STAND_CSS + TIP_CSS)
 
 body = (
     K.hero('Season Review', '2026-12-18', 'December 18, 2026', 'Antonelli&rsquo;s Title Year: The 2026 F1 Season in Numbers',
@@ -298,7 +344,7 @@ body = (
                 f'nobody could catch him, with {23 - clinch} rounds still to run. At 20 years and 68 days he is the youngest world champion in history, ahead of Sebastian Vettel&rsquo;s '
                 '23 years and four months (Formula1.com, Al Jazeera), and the first Italian champion since Alberto Ascari in 1953.',
                 progress,
-                K.note(f'Cumulative points after each round, sprint points included. Four of the top six drivers are shown; Russell finished third on {pts["RUS"]:g}.'))
+                K.note(f'Cumulative points after each round, sprint points included. Four of the top six drivers are shown; Russell finished third on {pts["RUS"]:g}. <span id="ptsHint">Hover, tap or use the arrow keys on the chart to read any round.</span>'))
     + K.section('Sprint weekends',
                 f'There were six sprint weekends, at the {sprint_gps} Grands Prix. Russell won three of the six sprints; Norris, Antonelli and Verstappen won one each. '
                 f'Only at Singapore did the sprint winner also win the Grand Prix, which Verstappen did on both days.',
@@ -354,7 +400,7 @@ a.related([
     ('verstappen-error-free-streak-2026.html', 'Stat Attack', 'The 219 Races Since Verstappen Last Crashed Alone'),
 ])
 a.share('Antonelli&rsquo;s title year in numbers: 10 wins, 442 points, and the Red Bull late surge.')
-a.js(K.COUNTDOWN_JS + '\n' + K.STRIP_JS)
+a.js(K.COUNTDOWN_JS + '\n' + K.STRIP_JS + '\n' + PTS_JS)
 a.write()
 _f = 'E:/Insta/' + SLUG  # the cloned shell carries the previous article's tag: set the right one
 _t = open(_f, encoding='utf-8', newline='').read()

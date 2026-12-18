@@ -64,6 +64,7 @@
                     <span class="hero-badge" id="hubRound">Race Weekend</span>
                     <h1 class="hero-title" id="hubTitle">Race Hub</h1>
                     <p class="hero-subtitle" id="hubCircuit">Loading this weekend's Grand Prix...</p>
+                    <span class="hero-badge" id="hubNext" hidden style="margin-top:14px"></span>
                     <div class="countdown-container" id="countdown" style="justify-content: center;">
                         <div class="countdown-item"><span class="countdown-number" id="days">00</span><span class="countdown-label">Days</span></div>
                         <div class="countdown-item"><span class="countdown-number" id="hours">00</span><span class="countdown-label">Hours</span></div>
@@ -73,10 +74,10 @@
                 </div>
             </section>
 
-            <p class="hub-intro" style="color:var(--text-muted);line-height:1.75;max-width:820px;margin:0 auto 30px;font-size:1.02rem;">Every session of this Grand Prix weekend in your local time, and the podium as soon as the chequered flag falls. Further ahead: the <a href="calendar.html">full 2026 calendar</a> and the <a href="championship.html">title fight</a>.</p>
+            <p class="hub-intro" id="hubIntro" style="color:var(--text-muted);line-height:1.75;max-width:820px;margin:0 auto 30px;font-size:1.02rem;">Every session of this Grand Prix weekend in your local time, and the podium as soon as the chequered flag falls. Further ahead: the <a href="calendar.html">full 2026 calendar</a> and the <a href="championship.html">title fight</a>.</p>
 
-            <section class="hub-section">
-                <div class="section-header"><h2>Weekend Schedule</h2></div>
+            <section class="hub-section" id="hubSchedule">
+                <div class="section-header"><h2 id="hubSchedTitle">Weekend Schedule</h2></div>
                 <p class="hub-tz-note" id="hubTz"></p>
                 <div class="hub-sessions" id="hubSessions"><div class="loading">Loading sessions...</div></div>
             </section>
@@ -160,11 +161,25 @@
                 if (!races.length) return;
                 const now = Date.now();
                 // current weekend counts until 24h after lights-out; else next upcoming; else finale
-                const race = races.find(r => new Date(r.date + 'T' + (r.time || '14:00:00Z')).getTime() + 86400000 > now) || races[races.length - 1];
+                const live = races.find(r => new Date(r.date + 'T' + (r.time || '14:00:00Z')).getTime() + 86400000 > now);
+                const seasonDone = !live;   // every 2026 round is over: show the season-complete view, not a stale "next race"
+                const race = live || races[races.length - 1];
 
-                document.getElementById('hubRound').textContent = 'Round ' + race.round + ' · 2026';
-                document.getElementById('hubTitle').textContent = race.raceName;
-                document.getElementById('hubCircuit').textContent = race.Circuit.circuitName + ' — ' + race.Circuit.Location.locality + ', ' + race.Circuit.Location.country;
+                document.getElementById('hubRound').textContent = seasonDone ? 'Season complete \u00b7 2026' : 'Round ' + race.round + ' \u00b7 2026';
+                document.getElementById('hubTitle').textContent = seasonDone ? '2026 Season Complete' : race.raceName;
+                const circuit = race.Circuit.circuitName + ' \u2014 ' + race.Circuit.Location.locality + ', ' + race.Circuit.Location.country;
+                document.getElementById('hubCircuit').textContent = seasonDone ? 'Final round: ' + race.raceName + ' \u00b7 ' + circuit : circuit;
+                if (seasonDone) {
+                    document.getElementById('hubSchedTitle').textContent = 'Final Weekend: ' + race.raceName;
+                    document.getElementById('hubIntro').innerHTML = 'The 2026 season is complete. Here is how the final race finished, the session times of that weekend, and how long until 2027 starts. Further ahead: the <a href="calendar.html">2027 calendar</a> and the <a href="championship.html">final standings</a>.';
+                    const resultsSec = document.getElementById('hubResultsSection'), schedSec = document.getElementById('hubSchedule');
+                    schedSec.parentNode.insertBefore(resultsSec, schedSec);   // result first, schedule second
+                    fetch('data/calendar-2027.json').then(r => r.ok ? r.json() : null).then(c => {
+                        const nx = c && c.races.find(x => new Date(x.raceDate + 'T23:59:00Z') > new Date());
+                        const badge = document.getElementById('hubNext');
+                        if (nx && badge) { badge.textContent = 'Next: ' + nx.name + ' GP 2027 \u00b7 ' + nx.dates; badge.hidden = false; }
+                    }).catch(() => {});
+                }
                 document.getElementById('hubTz').textContent = 'All times shown in your local timezone (' + Intl.DateTimeFormat().resolvedOptions().timeZone + ')';
 
                 const S = [['FirstPractice', 'Practice 1'], ['SecondPractice', 'Practice 2'], ['ThirdPractice', 'Practice 3'], ['SprintQualifying', 'Sprint Qualifying'], ['Sprint', 'Sprint'], ['Qualifying', 'Qualifying']];

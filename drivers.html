@@ -70,56 +70,56 @@
                     <span class="roster-pos">1</span>
                     <span class="roster-num">12</span>
                     <span class="roster-name">Andrea Kimi Antonelli</span>
-                    <span class="roster-team">Mercedes</span>
+                    <span class="roster-team">Mercedes<span class="roster-stats" data-round="23"> &middot; 10&nbsp;wins &middot; 18&nbsp;podiums &middot; 7&nbsp;poles</span></span>
                     <span class="roster-pts">442<small>pts</small></span>
                 </a>
                 <a href="driver-max_verstappen.html" class="roster-card" style="--team:#3671C6">
                     <span class="roster-pos">2</span>
                     <span class="roster-num">3</span>
                     <span class="roster-name">Max Verstappen</span>
-                    <span class="roster-team">Red Bull</span>
+                    <span class="roster-team">Red Bull<span class="roster-stats" data-round="23"> &middot; 5&nbsp;wins &middot; 14&nbsp;podiums &middot; 3&nbsp;poles</span></span>
                     <span class="roster-pts">341<small>pts</small></span>
                 </a>
                 <a href="driver-russell.html" class="roster-card" style="--team:#27F4D2">
                     <span class="roster-pos">3</span>
                     <span class="roster-num">63</span>
                     <span class="roster-name">George Russell</span>
-                    <span class="roster-team">Mercedes</span>
+                    <span class="roster-team">Mercedes<span class="roster-stats" data-round="23"> &middot; 3&nbsp;wins &middot; 9&nbsp;podiums &middot; 6&nbsp;poles</span></span>
                     <span class="roster-pts">294<small>pts</small></span>
                 </a>
                 <a href="driver-norris.html" class="roster-card" style="--team:#FF8700">
                     <span class="roster-pos">4</span>
                     <span class="roster-num">1</span>
                     <span class="roster-name">Lando Norris</span>
-                    <span class="roster-team">McLaren</span>
+                    <span class="roster-team">McLaren<span class="roster-stats" data-round="23"> &middot; 3&nbsp;wins &middot; 7&nbsp;podiums &middot; 4&nbsp;poles</span></span>
                     <span class="roster-pts">284<small>pts</small></span>
                 </a>
                 <a href="driver-hamilton.html" class="roster-card" style="--team:#F91536">
                     <span class="roster-pos">5</span>
                     <span class="roster-num">44</span>
                     <span class="roster-name">Lewis Hamilton</span>
-                    <span class="roster-team">Ferrari</span>
+                    <span class="roster-team">Ferrari<span class="roster-stats" data-round="23"> &middot; 1&nbsp;win &middot; 7&nbsp;podiums &middot; 1&nbsp;pole</span></span>
                     <span class="roster-pts">283<small>pts</small></span>
                 </a>
                 <a href="driver-leclerc.html" class="roster-card" style="--team:#F91536">
                     <span class="roster-pos">6</span>
                     <span class="roster-num">16</span>
                     <span class="roster-name">Charles Leclerc</span>
-                    <span class="roster-team">Ferrari</span>
+                    <span class="roster-team">Ferrari<span class="roster-stats" data-round="23"> &middot; 1&nbsp;win &middot; 6&nbsp;podiums</span></span>
                     <span class="roster-pts">262<small>pts</small></span>
                 </a>
                 <a href="driver-piastri.html" class="roster-card" style="--team:#FF8700">
                     <span class="roster-pos">7</span>
                     <span class="roster-num">81</span>
                     <span class="roster-name">Oscar Piastri</span>
-                    <span class="roster-team">McLaren</span>
+                    <span class="roster-team">McLaren<span class="roster-stats" data-round="23"> &middot; 5&nbsp;podiums</span></span>
                     <span class="roster-pts">200<small>pts</small></span>
                 </a>
                 <a href="driver-hadjar.html" class="roster-card" style="--team:#3671C6">
                     <span class="roster-pos">8</span>
                     <span class="roster-num">6</span>
                     <span class="roster-name">Isack Hadjar</span>
-                    <span class="roster-team">Red Bull</span>
+                    <span class="roster-team">Red Bull<span class="roster-stats" data-round="23"> &middot; 3&nbsp;podiums &middot; 1&nbsp;pole</span></span>
                     <span class="roster-pts">130<small>pts</small></span>
                 </a>
                 <a href="driver-lawson.html" class="roster-card" style="--team:#5E8FAA">
@@ -133,7 +133,7 @@
                     <span class="roster-pos">10</span>
                     <span class="roster-num">10</span>
                     <span class="roster-name">Pierre Gasly</span>
-                    <span class="roster-team">Alpine F1 Team</span>
+                    <span class="roster-team">Alpine F1 Team<span class="roster-stats" data-round="23"> &middot; 1&nbsp;pole</span></span>
                     <span class="roster-pts">54<small>pts</small></span>
                 </a>
                 <a href="driver-arvid_lindblad.html" class="roster-card" style="--team:#5E8FAA">
@@ -265,5 +265,17 @@
     </footer>
     <script src="script.js?v=20261212b"></script>
 
+    <script>
+    // The wins/podiums/poles line is baked at publish time (data-round). If the live standings are from a later round, hide it rather than show stale numbers.
+    (async function () {
+        try {
+            const el = document.querySelector('.roster-stats'); if (!el) return;
+            const kind = document.querySelector('a.roster-card[href^="team-"]') ? 'constructorstandings' : 'driverstandings';
+            const d = await cachedJson(`${API_BASE}/${CURRENT_YEAR}/${kind}.json`);
+            const live = parseInt(d?.MRData?.StandingsTable?.StandingsLists?.[0]?.round, 10);
+            if (live && live !== parseInt(el.dataset.round, 10)) document.querySelectorAll('.roster-stats').forEach(x => { x.hidden = true; });
+        } catch (e) { /* offline: keep the baked line */ }
+    })();
+    </script>
 </body>
 </html>

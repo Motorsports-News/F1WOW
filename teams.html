@@ -69,21 +69,33 @@
                 <a href="team-mercedes.html" class="roster-card" style="--team:#27F4D2">
                     <span class="roster-pos">1</span>
                     <span class="roster-name">Mercedes</span>
+                    <span class="roster-team"><span class="roster-stats" data-round="23">13&nbsp;wins &middot; 27&nbsp;podiums &middot; 13&nbsp;poles</span></span>
+                    <span class="roster-team"></span>
+                    <span class="roster-team"></span>
                     <span class="roster-pts">736<small>pts</small></span>
                 </a>
                 <a href="team-ferrari.html" class="roster-card" style="--team:#F91536">
                     <span class="roster-pos">2</span>
                     <span class="roster-name">Ferrari</span>
+                    <span class="roster-team"><span class="roster-stats" data-round="23">2&nbsp;wins &middot; 13&nbsp;podiums &middot; 1&nbsp;pole</span></span>
+                    <span class="roster-team"></span>
+                    <span class="roster-team"></span>
                     <span class="roster-pts">545<small>pts</small></span>
                 </a>
                 <a href="team-red_bull.html" class="roster-card" style="--team:#3671C6">
                     <span class="roster-pos">3</span>
                     <span class="roster-name">Red Bull</span>
+                    <span class="roster-team"><span class="roster-stats" data-round="23">5&nbsp;wins &middot; 17&nbsp;podiums &middot; 4&nbsp;poles</span></span>
+                    <span class="roster-team"></span>
+                    <span class="roster-team"></span>
                     <span class="roster-pts">485<small>pts</small></span>
                 </a>
                 <a href="team-mclaren.html" class="roster-card" style="--team:#FF8700">
                     <span class="roster-pos">4</span>
                     <span class="roster-name">McLaren</span>
+                    <span class="roster-team"><span class="roster-stats" data-round="23">3&nbsp;wins &middot; 12&nbsp;podiums &middot; 4&nbsp;poles</span></span>
+                    <span class="roster-team"></span>
+                    <span class="roster-team"></span>
                     <span class="roster-pts">484<small>pts</small></span>
                 </a>
                 <a href="team-rb.html" class="roster-card" style="--team:#5E8FAA">
@@ -94,6 +106,9 @@
                 <a href="team-alpine.html" class="roster-card" style="--team:#FF87BC">
                     <span class="roster-pos">6</span>
                     <span class="roster-name">Alpine F1 Team</span>
+                    <span class="roster-team"><span class="roster-stats" data-round="23">1&nbsp;pole</span></span>
+                    <span class="roster-team"></span>
+                    <span class="roster-team"></span>
                     <span class="roster-pts">89<small>pts</small></span>
                 </a>
                 <a href="team-haas.html" class="roster-card" style="--team:#B6BABD">
@@ -166,5 +181,17 @@
     </footer>
     <script src="script.js?v=20261212b"></script>
 
+    <script>
+    // The wins/podiums/poles line is baked at publish time (data-round). If the live standings are from a later round, hide it rather than show stale numbers.
+    (async function () {
+        try {
+            const el = document.querySelector('.roster-stats'); if (!el) return;
+            const kind = document.querySelector('a.roster-card[href^="team-"]') ? 'constructorstandings' : 'driverstandings';
+            const d = await cachedJson(`${API_BASE}/${CURRENT_YEAR}/${kind}.json`);
+            const live = parseInt(d?.MRData?.StandingsTable?.StandingsLists?.[0]?.round, 10);
+            if (live && live !== parseInt(el.dataset.round, 10)) document.querySelectorAll('.roster-stats').forEach(x => { x.hidden = true; });
+        } catch (e) { /* offline: keep the baked line */ }
+    })();
+    </script>
 </body>
 </html>

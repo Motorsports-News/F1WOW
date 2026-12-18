@@ -6,6 +6,8 @@ script.js `initLiveRosters()` refreshes these from the live API, but the baked v
  - team-*.html "2026 Driver Line-up": every driver who raced for the team (mid-season swaps included), with this team's points
    A card is a link (and live-refreshed with season totals) only if the driver raced for this team ALL season; a driver who moved
    or was a stand-in gets a plain card with the points he scored for THIS team and his rounds, e.g. "Liam Lawson (R12-R14)".
+ - drivers.html / teams.html: a muted "10 wins · 18 podiums · 7 poles" line (zeros omitted), tagged data-round so the page can hide it
+   when the live standings are newer than the baked numbers
 Run: python scripts/build-rosters.py"""
 import collections
 import json
@@ -108,3 +110,53 @@ def refresh(page, prefix, table):
 
 refresh('drivers.html', 'driver', dpos)
 refresh('teams.html', 'team', tpos)
+
+
+# ------------------------------------------------------------ drivers.html / teams.html: wins / podiums / poles line
+d_w, d_p, d_pol = collections.Counter(), collections.Counter(), collections.Counter()
+t_w, t_p, t_pol = collections.Counter(), collections.Counter(), collections.Counter()
+for r in races:
+    for e in r['Results']:
+        d, t = e['Driver']['driverId'], e['Constructor']['constructorId']
+        if e['position'] == '1':
+            d_w[d] += 1
+            t_w[t] += 1
+        if e['position'] in ('1', '2', '3'):
+            d_p[d] += 1
+            t_p[t] += 1
+        if e['grid'] == '1':          # official pole = the driver who actually starts P1
+            d_pol[d] += 1
+            t_pol[t] += 1
+
+
+def stats_text(w, p, pol):
+    parts = [f'{n}&nbsp;{one if n == 1 else many}' for n, one, many in ((w, 'win', 'wins'), (p, 'podium', 'podiums'), (pol, 'pole', 'poles')) if n]
+    return ' &middot; '.join(parts)
+
+
+def add_stats(page, prefix, w, p, pol, with_team_line):
+    s = open(ROOT + page, encoding='utf-8').read()
+    pat = re.compile(r'<a href="' + prefix + r'-([a-z_]+)\.html" class="roster-card".*?</a>', re.S)
+
+    def fix(m):
+        ident, t = m.group(1), m.group(0)
+        line = stats_text(w[ident], p[ident], pol[ident])
+        t = re.sub(r'<span class="roster-stats"[^>]*>.*?</span>', '', t, flags=re.S)           # idempotent
+        t = re.sub(r'(<span class="roster-team">)([^<]*?)( &middot; [^<]*)?(</span>)', r'\g<1>\2\4', t) if with_team_line else \
+            re.sub(r'\s*<span class="roster-team"><span class="roster-stats"></span></span>', '', t)
+        if not line:
+            return t
+        tag = f'<span class="roster-stats" data-round="{last_round}"> &middot; {line}</span>' if with_team_line else \
+            f'<span class="roster-stats" data-round="{last_round}">{line}</span>'
+        if with_team_line:
+            return re.sub(r'(<span class="roster-team">[^<]*)(</span>)', lambda z: z.group(1) + tag + z.group(2), t, count=1)
+        return re.sub(r'(<span class="roster-name">[^<]*</span>)', lambda z: z.group(1) + '\n                    <span class="roster-team">' + tag + '</span>', t, count=1)
+
+    new = pat.sub(fix, s)
+    if new != s:
+        open(ROOT + page, 'w', encoding='utf-8', newline='').write(new)
+    print(f'{page}: stats line on {len(re.findall("roster-stats", new))} cards')
+
+
+add_stats('drivers.html', 'driver', d_w, d_p, d_pol, True)
+add_stats('teams.html', 'team', t_w, t_p, t_pol, False)
