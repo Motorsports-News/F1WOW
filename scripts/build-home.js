@@ -111,16 +111,7 @@ function splice(content, tag, replacement, file) {
     return content.slice(0, i + start.length) + '\n' + replacement + '\n                ' + content.slice(j);
 }
 
-// ---- index.html (front page) ----
-let idx = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const secondary = articles.slice(1, 1 + SECONDARY_COUNT);
-const latest = articles.slice(1 + SECONDARY_COUNT, 1 + SECONDARY_COUNT + LATEST_COUNT);
-idx = splice(idx, 'LEAD', leadBlock(newest), 'index.html');
-idx = splice(idx, 'SECONDARY', secondaryBlock(secondary), 'index.html');
-idx = splice(idx, 'LATEST', latestBlock(latest), 'index.html');
-idx = idx.replace(/(<a href="stories\.html" class="section-link">All )\d+( articles)/, `$1${articles.length}$2`);
-fs.writeFileSync(path.join(root, 'index.html'), idx);
-console.log(`index.html: lead=${newest.slug}${hasVisual(newest) ? ' (with visual)' : ''}, secondary=${secondary.length}, latest=${latest.length}`);
+// ---- index.html (front page): owned by scripts/gen-home-season.py (Season Edition), which npm run publish runs right after this script ----
 
 // ---- stories.html (full archive with search + filters) ----
 let st = fs.readFileSync(path.join(root, 'stories.html'), 'utf8');
