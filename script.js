@@ -35,6 +35,17 @@ async function snapshotJson(url) {
     return data;
 }
 
+// Season complete (data/api/meta.json, written by build-api-snapshot.py): nothing can change any more, so serve the snapshot
+// and do not spend the visitor's Jolpica quota (~500 requests/hour/IP) or wait for a slow/rate-limited API.
+let seasonMetaPromise = null;
+function seasonComplete() {
+    if (!seasonMetaPromise) {
+        seasonMetaPromise = fetch('data/api/meta.json?v=' + Math.floor(Date.now() / 600000))
+            .then(r => r.ok ? r.json() : null).then(m => !!(m && m.complete && m.year === CURRENT_YEAR)).catch(() => false);
+    }
+    return seasonMetaPromise;
+}
+
 let apiDownUntil = 0;   // after one hard failure, go straight to the snapshot for 2 minutes
 
 // Cached JSON fetch — jolpica allows ~500 req/hr/IP; cache 5 min per URL in localStorage
@@ -44,7 +55,7 @@ async function cachedJson(url, ttlMs = 5 * 60 * 1000) {
         const hit = JSON.parse(localStorage.getItem(key));
         if (hit && Date.now() - hit.t < ttlMs) return hit.d;
     } catch (e) { /* corrupt entry — refetch */ }
-    if (Date.now() < apiDownUntil) {
+    if (Date.now() < apiDownUntil || (url.startsWith(API_BASE + '/' + CURRENT_YEAR) && await seasonComplete())) {
         const snap = await snapshotJson(url).catch(() => null);
         if (snap) return snap;
     }

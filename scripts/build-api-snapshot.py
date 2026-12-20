@@ -229,7 +229,9 @@ winners = [{**{k: v for k, v in r.items() if k != 'Results'}, 'Results': r['Resu
 write(f'{YEAR}/results/1.json', race_table(winners, f'{YEAR}/results/1', len(winners)))
 for rd, r in results.items():
     write(f'{YEAR}/{rd}/results.json', race_table([r], f'{YEAR}/{rd}/results', len(r['Results'])))
-json.dump({'updated': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'lastRound': last,
+# complete = every scheduled round has results: the site then serves this snapshot first and stops calling Jolpica for that season (script.js cachedJson)
+json.dump({'updated': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'year': YEAR, 'lastRound': last,
+           'complete': bool(schedule) and last >= max(int(r['round']) for r in schedule),
            'source': 'jolpica' if JOLPICA_UP else 'jolpica-cache+openf1'},
           open(OUT + 'meta.json', 'w'), separators=(',', ':'))
 for row in cstand['MRData']['StandingsTable']['StandingsLists'][0]['ConstructorStandings'][:5]:
