@@ -454,6 +454,18 @@
       "event": "2026 Season",
       "visualSelector": "#winStrip",
       "visualAlt": "Winners of all 23 rounds of the 2026 Formula 1 season, coloured by team: Mercedes 13, Red Bull 5, McLaren 3, Ferrari 2"
+    },
+    {
+      "slug": "f1-2027-pre-season-guide-launches-testing-opener.html",
+      "title": "F1 2027 Pre-Season Guide: Launch and Testing Dates",
+      "featuredTitle": "F1 2027 Pre-Season Guide: Launches, Testing and the Opener",
+      "excerpt": "Williams show their FW50 on February 8, Ferrari follow on the 17th and F1 stages a Milan launch on the 18th. Then one four-day Bahrain test, February 24-27, before the March 12 opener.",
+      "date": "2026-12-20",
+      "category": "news",
+      "label": "Guide",
+      "event": "2027 Pre-Season",
+      "visualSelector": "#keyDates",
+      "visualAlt": "Timeline of the 2027 pre-season: Williams launch 8 Feb, Ferrari 17 Feb, F1 Milan launch 18 Feb, Bahrain test 24-27 Feb, Bahrain Grand Prix 12-14 March"
     }
   ]
 }
