@@ -1,8 +1,8 @@
-"""Homepage "Season Edition" (off-season): champion hero, season numbers, top stories with thumbnails, title race, tools, latest.
-Owns everything inside <main> of index.html. Keeps (from the existing page) the animated car band, the next-race strip and the subscribe block.
-Everything numeric is derived from data/api/2026 (official results mirror); stories come from articles.json.
+"""Homepage bottom blocks for the off-season: "The title race" (final top 10 + points chart with hover tooltip) and "Explore" (tools).
+Owns <!-- BUILD:SEASONBOTTOM:START/END --> in index.html (first run replaces the old Championship Battle band). The hero, top stories and
+latest list stay builder-owned (scripts/build-home.js: lead, secondary, latest). Numbers come from data/api/2026.
 Run: python scripts/gen-home-season.py     (npm run publish runs it after build-home.js)
-When the 2027 season starts this page must be replaced by the race-weekend homepage (see CLAUDE.md pending queue)."""
+When the 2027 season starts, retire this block together with the 2026-only content."""
 import collections
 import html
 import json
@@ -65,11 +65,6 @@ assert clinch == 19
 
 # ---------------------------------------------------------------- pieces
 src = open(ROOT + 'index.html', encoding='utf-8').read().replace('\r\n', '\n')
-m = re.search(r'(<main class="main" id="main">\n)(.*)(\n    </main>)', src, flags=re.S)
-body = m.group(2)
-car = body[body.index('<section class="hero-section">'):body.index('<div class="container hero-lead')]
-strip = body[body.index('<!-- Broadcast strip'):body.index('<div class="container content-section front-page">')]
-sub = body[body.index('<!-- Subscribe Section -->'):]
 review = open(ROOT + 'f1-2026-season-review-antonelli-title-in-numbers.html', encoding='utf-8').read().replace('\r\n', '\n')
 _i = review.index("(function () {\n    var fig = document.getElementById('ptsChart')")
 chart_js = '<script>\n' + review[_i:review.index('})();', _i) + len('})();')] + '\n</script>'
@@ -92,36 +87,14 @@ chart = chart.replace('<figure class="duel">', '<figure class="duel" id="ptsChar
 chart_js = re.sub(r'var D = \{.*?\}, svg = ', lambda _: 'var D = ' + json.dumps(PTS_DATA) + ', svg = ', chart_js, count=1, flags=re.S)
 assert json.dumps(PTS_DATA) in chart_js
 
-# stories: newest first, ties broken by manifest order (same rule as build-home.js); the season review itself is the hero CTA
-order = [a for _, a in sorted(enumerate(ART), key=lambda x: (x[1]['date'], x[0]), reverse=True)]
-REVIEW = 'f1-2026-season-review-antonelli-title-in-numbers.html'
-rest = [a for a in order if a['slug'] != REVIEW]
-stories, latest = rest[:3], rest[3:9]
-MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-sd = lambda iso: f'{MON[int(iso[5:7]) - 1]} {int(iso[8:10])}'  # noqa: E731
-sdl = lambda iso: f'{MON[int(iso[5:7]) - 1]} {int(iso[8:10])}, {iso[:4]}'  # noqa: E731
-
-
-def thumb(a):
-    p = f"images/lead/{a['slug'][:-5]}.jpg"
-    if os.path.exists(ROOT + p) and a.get('visual') is not False:
-        return f'<span class="story-thumb hs-thumb" aria-hidden="true"><img src="{p}" alt="" loading="lazy" decoding="async" width="480" height="240"></span>'
-    return f'<span class="story-thumb story-thumb--tile hs-thumb" aria-hidden="true"><b>{esc(a.get("event") or a["label"])}</b><i>{esc(a["label"])}</i></span>'
-
-
-story_cards = ''.join(f'''                    <article class="hs-story"><a href="{a['slug']}">{thumb(a)}<span class="hs-kick">{esc(a['label'])}</span><h3>{esc(a.get('featuredTitle') or a['title'])}</h3><p>{esc(a['excerpt'])}</p><time datetime="{a['date']}">{sdl(a['date'])}</time></a></article>
-''' for a in stories)
-latest_rows = ''.join(f'''                        <li class="latest-item"><time datetime="{a['date']}" class="latest-date">{sd(a['date'])}</time><a href="{a['slug']}" class="latest-title">{esc(a.get('featuredTitle') or a['title'])}</a><span class="latest-label">{esc(a['label'])}</span></li>
-''' for a in latest)
-
 TEAMNAME = {'mercedes': 'Mercedes', 'red_bull': 'Red Bull', 'mclaren': 'McLaren', 'ferrari': 'Ferrari', 'rb': 'Racing Bulls', 'alpine': 'Alpine'}
 last_team = {}
 for r in RACES:
     for e in r['Results']:
         last_team[e['Driver']['driverId']] = e['Constructor']['constructorId']
 stand_rows = ''
-for i, s in enumerate(DST[:10], 1):
-    d = s['Driver']['driverId']
+for i, st in enumerate(DST[:10], 1):
+    d = st['Driver']['driverId']
     page = f'driver-{d}.html'
     assert os.path.exists(ROOT + page), page
     stand_rows += (f'                        <li><a href="{page}"><span class="hs-pos">{i}</span><span class="hs-nm">{esc(name[d])}<small>{esc(TEAMNAME.get(last_team[d], last_team[d]))}</small></span>'
@@ -137,40 +110,7 @@ tools = [
 ]
 tool_cards = ''.join(f'                    <a class="hs-tool" href="{h}"><b>{t}</b><span>{d}</span><em>{m}</em></a>\n' for h, t, d, m in tools)
 
-HERO = f'''<div class="container hero-lead hs-lead">
-                <h1 class="visually-hidden">F1wow News: Formula 1 news, results and analysis</h1>
-                <div>
-                    <p class="hs-kicker">2026 World Champion</p>
-                    <p class="hs-name">Antonelli</p>
-                    <p class="hs-sub">Mercedes, #12, aged 20. Clinched the title at the Mexico City Grand Prix with {23 - clinch} rounds to spare, and the youngest champion in Formula 1 history.</p>
-                    <div class="hs-stats"><div><b>{pts[champ]:g}</b><span>Points</span></div><div><b>{wins[champ]}</b><span>Wins</span></div><div><b>{poles[champ]}</b><span>Poles</span></div><div><b>{pod[champ]}</b><span>Podiums</span></div></div>
-                    <div class="hs-cta"><a href="{REVIEW}">Read the season review</a><a href="championship.html">Final standings</a></div>
-                </div>
-                <div class="hs-board">
-                    <h2>Every 2026 winner</h2>
-                    <ol class="hs-win" aria-label="Winner of each of the 23 rounds">{win_tiles}</ol>
-                    <p class="hs-key">Mercedes won {team_wins['Mercedes']} of 23, Red Bull {team_wins['Red Bull']}, McLaren {team_wins['McLaren']}, Ferrari {team_wins['Ferrari']}. Bar colour is the winning team.</p>
-                </div>
-            </div>
-        </section>
-'''
-
-BODY = f'''
-        <div class="container content-section front-page">
-            <section class="hs-facts" aria-label="The season in four numbers">
-                <a href="{REVIEW}"><b>{gap:g}</b><span>points between Antonelli and Verstappen, the champion&rsquo;s margin</span></a>
-                <a href="{REVIEW}"><b>{team_wins['Mercedes']} of 23</b><span>Grands Prix won by Mercedes, who took the constructors&rsquo; title on {cpts['Mercedes']:g}</span></a>
-                <a href="{REVIEW}"><b>{abs(cpts['Red Bull'] - cpts['McLaren']):g} pt</b><span>separated Red Bull ({cpts['Red Bull']:g}) and McLaren ({cpts['McLaren']:g}) for third in the teams&rsquo; table</span></a>
-                <a href="{REVIEW}"><b>{len(wins)}</b><span>different drivers won a race: Antonelli, Verstappen, Russell, Norris, Hamilton, Leclerc</span></a>
-            </section>
-
-            <!-- Top stories: the three newest articles after the season review (builder: gen-home-season.py) -->
-            <section aria-labelledby="hsStories">
-                <div class="hs-h"><h2 id="hsStories">Top stories</h2><a href="stories.html">All {len(ART)} articles</a></div>
-                <div class="hs-stories">
-{story_cards}                </div>
-            </section>
-
+BOTTOM = f'''<!-- BUILD:SEASONBOTTOM:START -->
             <section aria-labelledby="hsTitle">
                 <div class="hs-h"><h2 id="hsTitle">The title race</h2><a href="championship.html">Full standings &amp; graph</a></div>
                 <div class="hs-title">
@@ -184,24 +124,22 @@ BODY = f'''
                 </div>
             </section>
 
-            <section aria-labelledby="hsTools">
+            <section aria-labelledby="hsTools" class="hs-explore">
                 <div class="hs-h"><h2 id="hsTools">Explore</h2></div>
                 <div class="hs-tools">
 {tool_cards}                </div>
             </section>
+{chart_js}
+            <!-- BUILD:SEASONBOTTOM:END -->'''
 
-            <section class="front-latest" aria-labelledby="latestHeading">
-                <div class="hs-h"><h2 id="latestHeading">Latest</h2><a href="stories.html">All {len(ART)} articles</a></div>
-                <ol class="latest-list">
-{latest_rows}                </ol>
-            </section>
-        </div>
-
-        '''
-
-new_main = ('        ' + car + HERO + '        ' + strip + BODY + sub).rstrip('\n') + '\n' + chart_js
-out = src[:m.start(2)] + new_main + src[m.end(2):]
-# the chart script goes inside <main>, before </main>; keep the page's CRLF/LF style
-nl = '\r\n' if '\r\n' in open(ROOT + 'index.html', encoding='utf-8', newline='').read() else '\n'
-open(ROOT + 'index.html', 'w', encoding='utf-8', newline='').write(out.replace('\n', nl))
-print(f'index.html: season edition written ({len(stories)} stories, {len(latest)} latest, champion {name[champ]} {pts[champ]:g})')
+p = ROOT + 'index.html'
+raw = open(p, encoding='utf-8', newline='').read()
+nl = '\r\n' if '\r\n' in raw else '\n'
+idx = raw.replace('\r\n', '\n')
+if '<!-- BUILD:SEASONBOTTOM:START -->' in idx:
+    idx = re.sub(r'<!-- BUILD:SEASONBOTTOM:START -->.*?<!-- BUILD:SEASONBOTTOM:END -->', lambda _: BOTTOM, idx, flags=re.S)
+else:
+    idx, n = re.subn(r'<section class="battle-band" aria-label="Championship battle">.*?</section>', lambda _: BOTTOM, idx, count=1, flags=re.S)
+    assert n == 1, 'battle-band section not found'
+open(p, 'w', encoding='utf-8', newline='').write(idx.replace('\n', nl))
+print(f'index.html: season bottom blocks written (champion {name[champ]} {pts[champ]:g}, {len(DST[:10])} standings rows)')
