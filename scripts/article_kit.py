@@ -258,16 +258,18 @@ _sys.path.insert(0, ROOT + 'scripts')
 from finale_charts import CHART_CSS, reach, butterfly  # noqa: E402
 
 
-def line_chart(series, labels, ymax, ystep, aria, annotate=None, label_every=5):
+def line_chart(series, labels, ymax, ystep, aria, annotate=None, label_every=5, xtitle=None, ytitle=None):
     """Multi-line SVG chart. series: [(name, colour, [values...])]; labels: x labels per point.
     annotate: (index, text) puts a note at that x. End labels show name + last value."""
     W, H, L, R, T, B = 720, 300, 44, 110, 16, 34
+    if xtitle or ytitle:      # room for axis titles: wider left margin, taller bottom
+        H, L, B = 336, 64, 62
     n = len(labels)
     x = lambda i: L + (W - L - R) * (i / (n - 1))
     y = lambda v: T + (H - T - B) * (1 - v / ymax)
     grid = ''.join(f'<line x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/><text class="ylab" x="{L - 8}" y="{y(v) + 4:.1f}" text-anchor="end">{v}</text>'
                    for v in range(0, ymax + 1, ystep))
-    xl = ''.join(f'<text class="xlab" x="{x(i):.1f}" y="{H - 12}" text-anchor="middle">{labels[i]}</text>'
+    xl = ''.join(f'<text class="xlab" x="{x(i):.1f}" y="{H - B + 22}" text-anchor="middle">{labels[i]}</text>'
                  for i in range(n) if i % label_every == 0 or i == n - 1)
     lines, ends = '', ''
     for k, (name, col, vals) in enumerate(series):
@@ -278,8 +280,14 @@ def line_chart(series, labels, ymax, ystep, aria, annotate=None, label_every=5):
     if annotate:
         i, text = annotate
         ann = f'<line class="gapline" x1="{x(i):.1f}" x2="{x(i):.1f}" y1="{T}" y2="{H - B}"/><text class="note" x="{x(i) - 6:.1f}" y="{T + 14}" text-anchor="end">{text}</text>'
-    return f'''                    <figure class="duel"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(aria, quote=True)}">
-                        <g class="grid">{grid}</g>{xl}{ann}{lines}{ends}
+    axt = ''
+    if ytitle:
+        mid = (T + H - B) / 2
+        axt += f'<text class="axt" transform="rotate(-90 14 {mid:.1f})" x="14" y="{mid:.1f}" text-anchor="middle">{ytitle}</text>'
+    if xtitle:
+        axt += f'<text class="axt" x="{(L + W - R) / 2:.1f}" y="{H - 8}" text-anchor="middle">{xtitle}</text>'
+    return f'''                    <figure class="duel"><svg viewBox="0 0 {W} {H}" data-geom="{W},{L},{R},{T},{H - B}" role="img" aria-label="{html.escape(aria, quote=True)}">
+                        <g class="grid">{grid}</g>{xl}{axt}{ann}{lines}{ends}
                     </svg></figure>
 '''
 

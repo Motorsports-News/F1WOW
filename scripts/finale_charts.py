@@ -26,7 +26,8 @@ CHART_CSS = '''
         .duel { margin: 22px 0 6px; }
         .duel svg { width: 100%; height: auto; display: block; overflow: visible; }
         .duel .grid line { stroke: rgba(255, 255, 255, 0.08); }
-        .duel .ylab, .duel .xlab { fill: rgba(255, 255, 255, 0.55); font-size: 11px; font-family: 'Chakra Petch', sans-serif; }
+        .duel .ylab, .duel .xlab { fill: rgba(255, 255, 255, 0.8); font-size: 12px; font-family: 'Chakra Petch', sans-serif; }
+        .duel .axt { fill: rgba(255, 255, 255, 0.72); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; font-family: 'Chakra Petch', sans-serif; }
         .duel .end { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; }
         .duel .note { fill: rgba(255, 255, 255, 0.85); font-size: 12px; font-family: 'Chakra Petch', sans-serif; }
         .duel .gapline { stroke: rgba(255, 255, 255, 0.5); stroke-dasharray: 3 3; }

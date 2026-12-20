@@ -219,14 +219,14 @@ STAND_CSS = '''
 .stand-table tbody tr:first-child td{color:#fff;font-weight:600}
 .stand-table .tm-sub{display:none}
 .stand-table tbody tr:nth-child(-n+3) .rk{color:#27F4D2;font-weight:700}
-@media (max-width:600px){.stand-table{font-size:.84rem}.stand-table th,.stand-table td{padding:7px 6px}.stand-table .tm,.stand-table th.tmh{display:none}.stand-table .tm-sub{display:block;font-size:.74rem;color:rgba(255,255,255,.6);margin:1px 0 0 18px}}
+@media (max-width:600px){.stand-table{font-size:.84rem}.stand-table th,.stand-table td{padding:7px 6px}.stand-table .tm,.stand-table th.tmh{display:none}.stand-table .tm-sub{display:block;font-size:.8rem;color:rgba(255,255,255,.6);margin:1px 0 0 18px}}
 '''
 WIN_CSS = '''
 .winstrip{list-style:none;margin:20px 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
 .winstrip li{background:#14141a;border:1px solid rgba(255,255,255,.08);border-bottom:4px solid var(--team);padding:8px 8px 7px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.winstrip .wr{font-size:.72rem;color:rgba(255,255,255,.55);letter-spacing:.04em}
+.winstrip .wr{font-size:.78rem;color:rgba(255,255,255,.55);letter-spacing:.04em}
 .winstrip b{font-family:'Barlow Condensed',sans-serif;font-size:1.45rem;line-height:1;color:#fff}
-.winstrip .wn{font-size:.7rem;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.winstrip .wn{font-size:.78rem;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 '''
 
 tiles = ''.join(f'<li style="--team:{TEAM_COL.get(t, "#888")}"><span class="wr">R{rd}</span><b>{c}</b><span class="wn">{html.escape(n)}</span></li>' for rd, n, c, t in winners)
@@ -237,8 +237,8 @@ labels = [f'R{i}' for i in range(1, 24)]
 series = [(names[c], DRV_COL[c], [h.get(c, 0) for h in hist_d]) for c in ('ANT', 'VER', 'NOR', 'HAM')]
 PTS_DATA = dict(labels=labels, names=[w[1] for w in winners], win=[names[w[2]] for w in winners],
                 series=[dict(n=nm, c=col, v=[int(v) for v in vals]) for nm, col, vals in series])
-progress = K.line_chart(series, labels, 450, 50, 'Cumulative championship points after each of the 23 rounds for Antonelli, Verstappen, Norris and Hamilton',
-                        annotate=(clinch - 1, f'Title clinched, R{clinch}'), label_every=4)
+progress = K.line_chart(series, labels, 450, 50, 'Cumulative championship points after each of the 23 rounds of the 2026 season for Antonelli, Verstappen, Norris and Hamilton',
+                        annotate=(clinch - 1, f'Title clinched, R{clinch}'), label_every=4, xtitle='Round, 2026 season', ytitle='Championship points')
 progress = progress.replace('<figure class="duel">', '<figure class="duel" id="ptsChart" tabindex="0" aria-describedby="ptsHint">')
 assert 'id="ptsChart"' in progress
 _code = {names[c]: c for c in names}
@@ -278,16 +278,21 @@ def duel_line(d, a_name, b_name):
 TIP_CSS = '''
 #ptsChart{position:relative;outline-offset:4px}
 #ptsChart:focus-visible{outline:2px solid #27F4D2}
+#ptsChart text{font-size:12px}
+.only-m{display:none}
+@media (max-width:600px){.only-m{display:inline}}
+@media (max-width:600px){#ptsChart{overflow-x:auto}#ptsChart svg{min-width:720px}}
 .pt-tip{position:absolute;top:6px;left:0;background:#0e0e12;border:1px solid rgba(255,255,255,.2);padding:8px 11px;font-size:.8rem;line-height:1.35;display:flex;flex-direction:column;gap:2px;pointer-events:none;z-index:3;min-width:150px}
+.pt-tip[hidden]{display:none}
 .pt-tip b{color:#fff;font-weight:600;margin-bottom:2px}
 .pt-guide{stroke:rgba(255,255,255,.5);stroke-width:1;stroke-dasharray:3 3}
 '''
 PTS_JS = '''
 (function () {
     var fig = document.getElementById('ptsChart'); if (!fig) return;
-    var D = __DATA__, svg = fig.querySelector('svg'), W = 720, L = 44, R = 110, n = D.labels.length, cur = n - 1;
+    var D = __DATA__, svg = fig.querySelector('svg'), geom = svg.dataset.geom.split(',').map(Number), W = geom[0], L = geom[1], R = geom[2], n = D.labels.length, cur = n - 1;
     var tip = document.createElement('div'); tip.className = 'pt-tip'; tip.hidden = true; fig.appendChild(tip);
-    var g = document.createElementNS('http://www.w3.org/2000/svg', 'line'); g.setAttribute('class', 'pt-guide'); g.setAttribute('y1', 16); g.setAttribute('y2', 266); g.style.display = 'none'; svg.appendChild(g);
+    var g = document.createElementNS('http://www.w3.org/2000/svg', 'line'); g.setAttribute('class', 'pt-guide'); g.setAttribute('y1', geom[3]); g.setAttribute('y2', geom[4]); g.style.display = 'none'; svg.appendChild(g);
     function hide() { tip.hidden = true; g.style.display = 'none'; }
     function show(i) {
         cur = Math.max(0, Math.min(n - 1, i));
@@ -344,7 +349,7 @@ body = (
                 f'nobody could catch him, with {23 - clinch} rounds still to run. At 20 years and 68 days he is the youngest world champion in history, ahead of Sebastian Vettel&rsquo;s '
                 '23 years and four months (Formula1.com, Al Jazeera), and the first Italian champion since Alberto Ascari in 1953.',
                 progress,
-                K.note(f'Cumulative points after each round, sprint points included. Four of the top six drivers are shown; Russell finished third on {pts["RUS"]:g}. <span id="ptsHint">Hover, tap or use the arrow keys on the chart to read any round.</span>'))
+                K.note(f'Cumulative points after each round, sprint points included. Four of the top six drivers are shown; Russell finished third on {pts["RUS"]:g}. <span id="ptsHint">Hover, tap or use the arrow keys on the chart to read any round.</span><span class="only-m"> Swipe the chart sideways to see the whole season.</span>'))
     + K.section('Sprint weekends',
                 f'There were six sprint weekends, at the {sprint_gps} Grands Prix. Russell won three of the six sprints; Norris, Antonelli and Verstappen won one each. '
                 f'Only at Singapore did the sprint winner also win the Grand Prix, which Verstappen did on both days.',

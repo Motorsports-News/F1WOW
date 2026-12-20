@@ -5908,3 +5908,11 @@ main .article-share { background: none; border-top: 1px solid rgba(255, 255, 255
     .header .nav .nav-link-social { display: flex; align-items: center; width: auto; height: auto; border: 0; border-radius: 0; flex-shrink: 1; gap: 12px; padding: 14px 22px; }
     .header .nav-link-social::after { display: inline; content: 'Instagram'; position: static; height: auto; background: none; font-size: 1.05rem; }
 }
+
+/* ============================================
+   READABILITY FLOOR: body-level text never below 12px, links and buttons at least ~32px tall
+   ============================================ */
+.footer-col a { display: block; padding: 5px 0; }
+.countdown-label, .race-strip .countdown-label, .race-strip-label { font-size: 0.78rem; }
+.title-tracker-link { padding-top: 6px; padding-bottom: 6px; display: inline-block; }
+.latest-title, .race-strip-link, .battle-band-link, .section-link { padding-top: 5px; padding-bottom: 5px; }
