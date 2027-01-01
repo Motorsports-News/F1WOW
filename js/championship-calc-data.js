@@ -3,8 +3,10 @@ function lastResultRound(mergedResults) {
     return (mergedResults || []).reduce((m, r) => (r.Results && r.Results.length ? Math.max(m, parseInt(r.round)) : m), 0);
 }
 
-// Fetches and shapes live 2026 season data for the championship calculator.
-// Depends on globals from script.js: cachedJson, API_BASE, CURRENT_YEAR, fetchMergedSeasonResults.
+let calcSeason = null;   // the season being calculated, set by the loaders below (resultsSeason() in script.js)
+
+// Fetches and shapes live season data for the championship calculator.
+// Depends on globals from script.js: cachedJson, API_BASE, resultsSeason, fetchMergedSeasonResults.
 // Browser-only - not required() by the Node engine tests (see Task 5 notes in the plan).
 
 // onStandingsReady(quickDrivers), if given, fires as soon as the standings fetch
@@ -15,11 +17,12 @@ function lastResultRound(mergedResults) {
 // renderStandings) - no history/pace yet, those need the other fetches.
 async function loadChampionshipCalcData(topN, onStandingsReady) {
     topN = topN || 12;
+    calcSeason = await resultsSeason();
 
     // Start every fetch immediately so none of them wait on each other - but await
     // the standings one alone first so its callback can fire as early as possible.
-    const standingsPromise = cachedJson(`${API_BASE}/${CURRENT_YEAR}/driverstandings.json`);
-    const scheduleDataPromise = cachedJson(`${API_BASE}/${CURRENT_YEAR}.json?limit=30`);
+    const standingsPromise = cachedJson(`${API_BASE}/${calcSeason}/driverstandings.json`);
+    const scheduleDataPromise = cachedJson(`${API_BASE}/${calcSeason}.json?limit=30`);
     const mergedResultsPromise = fetchMergedSeasonResults();
     const sprintDataPromise = fetchSeasonSprints();
 
@@ -80,9 +83,10 @@ async function loadChampionshipCalcData(topN, onStandingsReady) {
 // Same early-callback reasoning as loadChampionshipCalcData's onStandingsReady.
 async function loadConstructorCalcData(topN, onStandingsReady) {
     topN = topN || 8;
+    calcSeason = await resultsSeason();
 
-    const standingsPromise = cachedJson(`${API_BASE}/${CURRENT_YEAR}/constructorstandings.json`);
-    const scheduleDataPromise = cachedJson(`${API_BASE}/${CURRENT_YEAR}.json?limit=30`);
+    const standingsPromise = cachedJson(`${API_BASE}/${calcSeason}/constructorstandings.json`);
+    const scheduleDataPromise = cachedJson(`${API_BASE}/${calcSeason}.json?limit=30`);
     const mergedResultsPromise = fetchMergedSeasonResults();
     const sprintDataPromise = fetchSeasonSprints();
 

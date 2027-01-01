@@ -87,7 +87,7 @@
     <main class="main" id="main">
         <div class="container content-section">
             <header class="page-head">
-                <h1 class="page-title">2026 Standings</h1>
+                <h1 class="page-title"><span data-season>2026</span> Standings</h1>
                 <p class="page-intro">Live driver and constructor tables from the official results feed, and the race-by-race graph of how the 2026 title fight took shape. The story behind the numbers: our <a href="f1-2026-mid-season-review.html">mid-season review</a>.</p>
                 <nav class="page-jump" aria-label="On this page">
                     <a href="#standings">Tables</a>
@@ -100,7 +100,7 @@
                 <div class="standings-grid">
                     <!-- Driver Standings -->
                     <div class="standings-card">
-                        <h2>Driver Championship <span class="year">2026</span></h2>
+                        <h2>Driver Championship <span class="year" data-season>2026</span></h2>
                         <div id="driverStandings" class="standings-list">
                             <div class="loading">Loading standings...</div>
                         </div>
@@ -108,7 +108,7 @@
 
                     <!-- Constructor Standings -->
                     <div class="standings-card">
-                        <h2>Constructor Championship <span class="year">2026</span></h2>
+                        <h2>Constructor Championship <span class="year" data-season>2026</span></h2>
                         <div id="constructorStandings" class="standings-list">
                             <div class="loading">Loading standings...</div>
                         </div>
@@ -393,7 +393,7 @@
             stroke-width: 2;
         }
     </style>
-    <script src="script.js?v=20261220a"></script>
+    <script src="script.js?v=20270101a"></script>
     <script>
         // Enhanced Championship Graph
         (function() {
@@ -776,7 +776,7 @@
             }
 
             // ---- Live data from Jolpica/Ergast API ----
-            const GRAPH_API = 'https://api.jolpi.ca/ergast/f1/2026';
+            
             const TEAM_STYLE = {
                 mercedes: { color: '#27F4D2', short: 'MER' },
                 ferrari: { color: '#F91536', short: 'FER' },
@@ -800,7 +800,7 @@
                 let offset = 0, total = Infinity;
                 while (offset < total) {
                     // cachedJson (script.js) caches, retries and falls back to the published snapshot
-                    const data = await cachedJson(`${GRAPH_API}/${path}.json?limit=100&offset=${offset}`);
+                    const data = await cachedJson(`${API_BASE}/${await resultsSeason()}/${path}.json?limit=100&offset=${offset}`);
                     total = parseInt(data.MRData.total);
                     races.push(...(data.MRData.RaceTable?.Races || []));
                     offset += 100;

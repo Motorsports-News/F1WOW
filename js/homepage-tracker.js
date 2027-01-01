@@ -2,7 +2,7 @@
 // sitting beside (not below) the existing Championship Battle standings.
 // Same race-by-race draw-in animation as championship.html's progression
 // graph, click a dot to see that race's cumulative points.
-// Depends on globals from script.js: cachedJson, API_BASE, CURRENT_YEAR,
+// Depends on globals from script.js: cachedJson, API_BASE, resultsSeason,
 // fetchMergedSeasonResults, sanitizeHTML.
 const TRACKER_SECONDS_PER_RACE = 0.35;
 const trackerPrefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,7 +21,7 @@ async function initHomepageTracker() {
     };
 
     try {
-        const standingsPromise = cachedJson(`${API_BASE}/${CURRENT_YEAR}/driverstandings.json`);
+        const standingsPromise = cachedJson(`${API_BASE}/${await resultsSeason()}/driverstandings.json`);
         const mergedResultsPromise = fetchMergedSeasonResults();
         const sprintDataPromise = fetchSeasonSprints();
 

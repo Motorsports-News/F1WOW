@@ -139,11 +139,11 @@
         </div>
     </footer>
 
-    <script src="script.js?v=20261220a"></script>
+    <script src="script.js?v=20270101a"></script>
 
     <script>
     (function () {
-        const API = 'https://api.jolpi.ca/ergast/f1/2026';
+        const API = API_BASE + '/' + CURRENT_YEAR, YEAR = CURRENT_YEAR;
         const fmt = (d, t) => new Date(d + 'T' + (t || '12:00:00Z')).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
         function sessionRow(label, date, time, now, isRace) {
@@ -162,22 +162,21 @@
                 const now = Date.now();
                 // current weekend counts until 24h after lights-out; else next upcoming; else finale
                 const live = races.find(r => new Date(r.date + 'T' + (r.time || '14:00:00Z')).getTime() + 86400000 > now);
-                const seasonDone = !live;   // every 2026 round is over: show the season-complete view, not a stale "next race"
+                const seasonDone = !live;   // every round is over: show the season-complete view, not a stale "next race"
                 const race = live || races[races.length - 1];
 
-                document.getElementById('hubRound').textContent = seasonDone ? 'Season complete \u00b7 2026' : 'Round ' + race.round + ' \u00b7 2026';
-                document.getElementById('hubTitle').textContent = seasonDone ? '2026 Season Complete' : race.raceName;
+                document.getElementById('hubRound').textContent = seasonDone ? 'Season complete \u00b7 ' + YEAR : 'Round ' + race.round + ' \u00b7 ' + YEAR;
+                document.getElementById('hubTitle').textContent = seasonDone ? YEAR + ' Season Complete' : race.raceName;
                 const circuit = race.Circuit.circuitName + ' \u2014 ' + race.Circuit.Location.locality + ', ' + race.Circuit.Location.country;
                 document.getElementById('hubCircuit').textContent = seasonDone ? 'Final round: ' + race.raceName + ' \u00b7 ' + circuit : circuit;
                 if (seasonDone) {
                     document.getElementById('hubSchedTitle').textContent = 'Final Weekend: ' + race.raceName;
-                    document.getElementById('hubIntro').innerHTML = 'The 2026 season is complete. Here is how the final race finished, the session times of that weekend, and how long until 2027 starts. Further ahead: the <a href="calendar.html">2027 calendar</a> and the <a href="championship.html">final standings</a>.';
+                    document.getElementById('hubIntro').innerHTML = 'The ' + YEAR + ' season is complete. Here is how the final race finished, the session times of that weekend, and how long until ' + (YEAR + 1) + ' starts. Further ahead: the <a href="calendar.html">2027 calendar</a> and the <a href="championship.html">final standings</a>.';
                     const resultsSec = document.getElementById('hubResultsSection'), schedSec = document.getElementById('hubSchedule');
                     schedSec.parentNode.insertBefore(resultsSec, schedSec);   // result first, schedule second
-                    fetch('data/calendar-2027.json').then(r => r.ok ? r.json() : null).then(c => {
-                        const nx = c && c.races.find(x => new Date(x.raceDate + 'T23:59:00Z') > new Date());
+                    nextRaceFromCalendar(YEAR + 1).then(nx => {
                         const badge = document.getElementById('hubNext');
-                        if (nx && badge) { badge.textContent = 'Next: ' + nx.name + ' GP 2027 \u00b7 ' + nx.dates; badge.hidden = false; }
+                        if (nx && badge) { badge.textContent = 'Next: ' + nx.name + ' GP ' + (YEAR + 1) + ' \u00b7 ' + nx.dates; badge.hidden = false; }
                     }).catch(() => {});
                 }
                 document.getElementById('hubTz').textContent = 'All times shown in your local timezone (' + Intl.DateTimeFormat().resolvedOptions().timeZone + ')';
@@ -203,14 +202,13 @@
                 } catch (e) { /* no results yet */ }
             } catch (e) {
                 // API unreachable and nothing cached: name the next race from the built-in calendar (by date)
-                const now = Date.now();
-                const next = RACE_SCHEDULE_2026.find(r => !r.cancelled && fallbackRaceDay(r) && fallbackRaceDay(r).getTime() > now);
+                const next = await nextRaceFromCalendar(YEAR);
                 if (next) {
-                    document.getElementById('hubRound').textContent = 'Round ' + next.round + ' · 2026';
+                    document.getElementById('hubRound').textContent = 'Round ' + next.round + ' \u00b7 ' + YEAR;
                     document.getElementById('hubTitle').textContent = next.name + ' Grand Prix';
-                    document.getElementById('hubCircuit').textContent = next.location + ' · ' + next.date;
+                    document.getElementById('hubCircuit').textContent = next.circuit + ' \u00b7 ' + next.dates;
                 } else {
-                    document.getElementById('hubCircuit').textContent = 'The 2026 season is complete.';
+                    document.getElementById('hubCircuit').textContent = 'The ' + YEAR + ' season is complete.';
                 }
                 document.getElementById('hubSessions').innerHTML = '<p style="color: rgba(255,255,255,0.65)">Could not load live data. Check the <a href="calendar.html">calendar</a>.</p>';
             }

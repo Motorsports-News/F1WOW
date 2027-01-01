@@ -9,6 +9,8 @@ function sanitizeHTML(str) {
 
 // F1 API Endpoints - Primary and backup
 const API_BASE = 'https://api.jolpi.ca/ergast/f1';
+// THE season switch. Change it to the new year in race week of round 1 (see scripts/README.md, "New season").
+// Until that season has a race result, standings, graph, calculator and profiles keep showing last season's final numbers, labelled as such.
 const CURRENT_YEAR = 2026;
 
 // Static mirror of the Jolpica endpoints, rebuilt after every race (scripts/build-api-snapshot.py).
@@ -46,6 +48,45 @@ function seasonComplete() {
     return seasonMetaPromise;
 }
 
+// A finished season never changes: serve our published copy first and leave Jolpica alone.
+async function snapshotFirst(url) {
+    const m = url.match(/\/f1\/(\d{4})(?=[./])/);
+    if (!m) return false;
+    const year = Number(m[1]);
+    return year < CURRENT_YEAR || (year === CURRENT_YEAR && await seasonComplete());
+}
+
+// The season to show results for: CURRENT_YEAR once it has a race result, last season before that.
+let resultsSeasonPromise = null;
+function resultsSeason() {
+    if (!resultsSeasonPromise) {
+        resultsSeasonPromise = cachedJson(`${API_BASE}/${CURRENT_YEAR}/results/1.json?limit=100`)
+            .then(d => (d?.MRData?.RaceTable?.Races || []).length ? CURRENT_YEAR : CURRENT_YEAR - 1)
+            .catch(() => CURRENT_YEAR - 1);   // no live data and no published copy of this season: it has not started
+    }
+    return resultsSeasonPromise;
+}
+
+// Headings marked data-season show the year the numbers below them belong to.
+function labelSeason() {
+    const els = document.querySelectorAll('[data-season]');
+    if (els.length) resultsSeason().then(y => els.forEach(e => { e.textContent = y; }));
+}
+document.addEventListener('DOMContentLoaded', labelSeason);
+
+function showStandingsError(container) {
+    container.innerHTML = '<p class="standings-error">The standings could not be loaded. Please try again in a few minutes.</p>';
+}
+
+// The next Grand Prix in our own calendar file (data/calendar-<year>.json), used when the live schedule is unreachable.
+async function nextRaceFromCalendar(year) {
+    try {
+        const res = await fetch('data/calendar-' + year + '.json');
+        if (!res.ok) return null;
+        return (await res.json()).races.find(r => new Date(r.raceDate + 'T23:59:00Z') > new Date()) || null;
+    } catch (e) { return null; }
+}
+
 let apiDownUntil = 0;   // after one hard failure, go straight to the snapshot for 2 minutes
 
 // Cached JSON fetch — jolpica allows ~500 req/hr/IP; cache 5 min per URL in localStorage
@@ -55,7 +96,7 @@ async function cachedJson(url, ttlMs = 5 * 60 * 1000) {
         const hit = JSON.parse(localStorage.getItem(key));
         if (hit && Date.now() - hit.t < ttlMs) return hit.d;
     } catch (e) { /* corrupt entry — refetch */ }
-    if (Date.now() < apiDownUntil || (url.startsWith(API_BASE + '/' + CURRENT_YEAR) && await seasonComplete())) {
+    if (Date.now() < apiDownUntil || await snapshotFirst(url)) {
         const snap = await snapshotJson(url).catch(() => null);
         if (snap) return snap;
     }
@@ -88,17 +129,6 @@ async function cachedJson(url, ttlMs = 5 * 60 * 1000) {
         } catch (e) { /* no usable cache */ }
         throw err;
     }
-}
-
-// Race-day Date (UTC noon) from a fallback schedule entry like 'Dec 4-6' or 'Oct 30 - Nov 1'
-function fallbackRaceDay(entry) {
-    const months = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
-    const parts = [...entry.date.matchAll(/([A-Za-z]{3})?\s*(\d+)/g)];
-    if (!parts.length) return null;
-    let month = null;
-    parts.forEach(p => { if (p[1] && months[p[1]] !== undefined) month = months[p[1]]; });
-    const day = parseInt(parts[parts.length - 1][2], 10);
-    return month === null ? null : new Date(Date.UTC(CURRENT_YEAR, month, day, 12, 0, 0));
 }
 
 // Team color mapping (2026 teams)
@@ -165,39 +195,12 @@ const teamShortNames = {
     'Cadillac': 'CAD'
 };
 
-// 2026 Race Calendar
-const RACE_SCHEDULE_2026 = [
-    { round: 1, name: 'Australia', location: 'Melbourne', date: 'Mar 6-8', completed: true, winner: 'George Russell', sprint: false },
-    { round: 2, name: 'China', location: 'Shanghai', date: 'Mar 13-15', completed: true, winner: 'Kimi Antonelli', sprintWinner: 'George Russell' },
-    { round: 3, name: 'Japan', location: 'Suzuka', date: 'Mar 27-29', completed: true, winner: 'Kimi Antonelli', sprint: false },
-    { round: 4, name: 'Miami', location: 'Miami', date: 'May 1-3', completed: true, winner: 'Kimi Antonelli', sprintWinner: 'Lando Norris' },
-    { round: 5, name: 'Canada', location: 'Montreal', date: 'May 22-24', completed: true, winner: 'Kimi Antonelli', sprintWinner: 'George Russell' },
-    { round: 6, name: 'Monaco', location: 'Monte Carlo', date: 'Jun 5-7', completed: true, winner: 'Kimi Antonelli' },
-    { round: 7, name: 'Spain', location: 'Barcelona', date: 'Jun 12-14', completed: true, winner: 'Lewis Hamilton' },
-    { round: 8, name: 'Austria', location: 'Spielberg', date: 'Jun 26-28', completed: true },
-    { round: 9, name: 'Great Britain', location: 'Silverstone', date: 'Jul 3-5', completed: true },
-    { round: 10, name: 'Belgium', location: 'Spa', date: 'Jul 17-19', completed: false, next: true },
-    { round: 11, name: 'Hungary', location: 'Budapest', date: 'Jul 24-26', completed: false },
-    { round: 12, name: 'Netherlands', location: 'Zandvoort', date: 'Aug 21-23', completed: false },
-    { round: 13, name: 'Italy', location: 'Monza', date: 'Sep 4-6', completed: false },
-    { round: 14, name: 'Spain', location: 'Madrid', date: 'Sep 11-13', completed: false },
-    { round: 15, name: 'Azerbaijan', location: 'Baku', date: 'Sep 24-26', completed: false },
-    { round: 16, name: 'Malaysia', location: 'Sepang', date: 'Oct 2-4', completed: false },
-    { round: 17, name: 'Singapore', location: 'Marina Bay', date: 'Oct 9-11', completed: false },
-    { round: 18, name: 'United States', location: 'Austin', date: 'Oct 23-25', completed: false },
-    { round: 19, name: 'Mexico', location: 'Mexico City', date: 'Oct 30 - Nov 1', completed: false },
-    { round: 20, name: 'Brazil', location: 'São Paulo', date: 'Nov 6-8', completed: false },
-    { round: 21, name: 'Las Vegas', location: 'Las Vegas', date: 'Nov 19-21', completed: false },
-    { round: 22, name: 'Qatar', location: 'Lusail', date: 'Nov 27-29', completed: false },
-    { round: 23, name: 'Abu Dhabi', location: 'Yas Marina', date: 'Dec 4-6', completed: false }
-];
-
 // 2026 Grid Helper
 async function fetchDriverStandings() {
     const container = document.getElementById('driverStandings');
     if (!container) return;
     try {
-        const data = await cachedJson(`${API_BASE}/${CURRENT_YEAR}/driverstandings.json`);
+        const data = await cachedJson(`${API_BASE}/${await resultsSeason()}/driverstandings.json`);
 
         const standings = data?.MRData?.StandingsTable?.StandingsLists?.[0]?.DriverStandings;
         if (!standings) {
@@ -207,7 +210,7 @@ async function fetchDriverStandings() {
         displayDriverStandings(standings);
     } catch (error) {
         console.error('Error fetching driver standings:', error);
-        displayFallbackStandings(container, 'driver');
+        showStandingsError(container);
     }
 }
 
@@ -250,7 +253,7 @@ async function fetchConstructorStandings() {
     const container = document.getElementById('constructorStandings');
     if (!container) return;
     try {
-        const data = await cachedJson(`${API_BASE}/${CURRENT_YEAR}/constructorstandings.json`);
+        const data = await cachedJson(`${API_BASE}/${await resultsSeason()}/constructorstandings.json`);
 
         const standings = data?.MRData?.StandingsTable?.StandingsLists?.[0]?.ConstructorStandings;
         if (!standings) {
@@ -260,7 +263,7 @@ async function fetchConstructorStandings() {
         displayConstructorStandings(standings);
     } catch (error) {
         console.error('Error fetching constructor standings:', error);
-        displayFallbackStandings(container, 'constructor');
+        showStandingsError(container);
     }
 }
 
@@ -287,198 +290,6 @@ function displayConstructorStandings(standings) {
                 <svg class="standing-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
             </a>
         `;
-    }).join('');
-    container.innerHTML = html;
-}
-
-// Fallback standings when API fails - Official 2026 standings after Canada GP
-// Australia GP Results: 1.Russell 25, 2.Antonelli 18, 3.Leclerc 15, 4.Hamilton 12, 5.Norris 10, 6.Piastri 8, 7.Verstappen 6, 8.Sainz 4, 9.Albon 2, 10.Alonso 1
-// China GP Sprint Results: 1.Russell 8, 2.Antonelli 7, 3.Norris 6, 4.Leclerc 5, 5.Hamilton 4, 6.Verstappen 3, 7.Piastri 2, 8.Sainz 1
-// China GP Race Results: 1.Antonelli 25, 2.Russell 18, 3.Hamilton 15, 4.Norris 10, 5.Piastri 8, 6.Leclerc 6, 7.Hulkenberg 4, 8.Ocon 2, 9.Bearman 1
-// Japan GP Race Results: 1.Antonelli 25, 2.Piastri 18, 3.Leclerc 15, 4.Russell 12, 5.Norris 10, 6.Hamilton 8, 7.Gasly 6, 8.Verstappen 4, 9.Lawson 2, 10.Ocon 1
-// Miami GP Sprint Results: 1.Norris 8, 2.Piastri 7, 3.Leclerc 6, 4.Russell 5, 5.Verstappen 4, 6.Antonelli 3, 7.Hamilton 2, 8.Gasly 1
-// Miami GP Race Results: 1.Antonelli 25, 2.Norris 18, 3.Piastri 15, 4.Russell 12, 5.Verstappen 10, 6.Hamilton 8, 7.Colapinto 6, 8.Leclerc 4, 9.Sainz 2, 10.Albon 1
-// Canada GP Sprint Results: 1.Russell 8, 2.Norris 7, 3.Antonelli 6, 4.Piastri 5, 5.Leclerc 4, 6.Hamilton 3, 7.Verstappen 2, 8.Lindblad 1
-// Canada GP Race Results: 1.Antonelli 25, 2.Hamilton 18, 3.Verstappen 15, 4.Leclerc 12, 5.Hadjar 10, 6.Colapinto 8, 7.Lawson 6, 8.Gasly 4, 9.Sainz 2, 10.Bearman 1
-function displayFallbackStandings(container, type) {
-    if (!container) return;
-
-    const fallbackData = {
-        driver: [
-            { position: 1, name: 'Kimi Antonelli', team: 'Mercedes', points: 131 },
-            { position: 2, name: 'George Russell', team: 'Mercedes', points: 88 },
-            { position: 3, name: 'Charles Leclerc', team: 'Ferrari', points: 75 },
-            { position: 4, name: 'Lewis Hamilton', team: 'Ferrari', points: 72 },
-            { position: 5, name: 'Lando Norris', team: 'McLaren', points: 58 },
-            { position: 6, name: 'Oscar Piastri', team: 'McLaren', points: 48 },
-            { position: 7, name: 'Max Verstappen', team: 'Red Bull Racing', points: 43 },
-            { position: 8, name: 'Pierre Gasly', team: 'Alpine', points: 20 },
-            { position: 9, name: 'Oliver Bearman', team: 'Haas F1 Team', points: 18 },
-            { position: 10, name: 'Liam Lawson', team: 'Racing Bulls', points: 16 },
-            { position: 11, name: 'Franco Colapinto', team: 'Alpine', points: 15 },
-            { position: 12, name: 'Isack Hadjar', team: 'Red Bull Racing', points: 14 },
-            { position: 13, name: 'Carlos Sainz', team: 'Williams', points: 6 },
-            { position: 14, name: 'Arvid Lindblad', team: 'Racing Bulls', points: 5 },
-            { position: 15, name: 'Gabriel Bortoleto', team: 'Audi', points: 2 },
-            { position: 16, name: 'Esteban Ocon', team: 'Haas F1 Team', points: 1 },
-            { position: 17, name: 'Alexander Albon', team: 'Williams', points: 1 },
-            { position: 18, name: 'Nico Hulkenberg', team: 'Audi', points: 0 },
-            { position: 19, name: 'Valtteri Bottas', team: 'Cadillac', points: 0 },
-            { position: 20, name: 'Sergio Perez', team: 'Cadillac', points: 0 },
-            { position: 21, name: 'Lance Stroll', team: 'Aston Martin', points: 0 },
-            { position: 22, name: 'Fernando Alonso', team: 'Aston Martin', points: 0 }
-        ],
-        constructor: [
-            { position: 1, name: 'Mercedes', points: 219 },
-            { position: 2, name: 'Ferrari', points: 147 },
-            { position: 3, name: 'McLaren', points: 106 },
-            { position: 4, name: 'Red Bull Racing', points: 57 },
-            { position: 5, name: 'Alpine', points: 35 },
-            { position: 6, name: 'Racing Bulls', points: 21 },
-            { position: 7, name: 'Haas F1 Team', points: 19 },
-            { position: 8, name: 'Williams', points: 7 },
-            { position: 9, name: 'Audi', points: 2 },
-            { position: 10, name: 'Cadillac', points: 0 },
-            { position: 11, name: 'Aston Martin', points: 0 }
-        ]
-    };
-
-    const data = fallbackData[type];
-    const html = data.map(item => {
-        const logoClass = teamLogos[item.team] || teamLogos[item.name] || '';
-        const shortName = teamShortNames[item.team] || teamShortNames[item.name] || item.name.substring(0, 3).toUpperCase();
-        const displayTeam = type === 'driver' ? item.team : '';
-
-        return `
-            <div class="standing-item">
-                <div class="standing-position">${item.position}</div>
-                <div class="team-logo ${logoClass}">${shortName}</div>
-                <div class="standing-info">
-                    <div>
-                        <div class="standing-name">${item.name}</div>
-                        ${displayTeam ? `<div style="font-size: 0.75rem; color: var(--f1-light-gray);">${displayTeam}</div>` : ''}
-                    </div>
-                </div>
-                <div class="standing-points">${item.points} pts</div>
-            </div>
-        `;
-    }).join('');
-
-    container.innerHTML = html + `
-        <div style="padding: 15px 25px; font-size: 0.75rem; color: var(--f1-red); font-style: italic; text-align: center;">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 5px;">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-            </svg>
-            Updated: After Canadian GP 2026 (includes Sprint results)
-        </div>
-    `;
-}
-
-// Load and display race schedule from live API
-async function loadRaceSchedule() {
-    const container = document.getElementById('raceSchedule');
-    if (!container) return;
-
-    try {
-        // Fetch schedule and results in parallel (cached)
-        const [schedData, resData] = await Promise.all([
-            cachedJson(`${API_BASE}/${CURRENT_YEAR}.json`),
-            cachedJson(`${API_BASE}/${CURRENT_YEAR}/results/1.json?limit=100`).catch(() => null)
-        ]);
-        const races = schedData?.MRData?.RaceTable?.Races || [];
-
-        // Malaysia confirmed for 2026 at Sepang (Oct 2-4), slotting between Azerbaijan and Singapore.
-        // Not yet present in the Ergast feed, so inject it and keep the list chronologically sorted.
-        // (F1/FIA confirmation, July 2026; officially titled the "Gulf Air Bahrain Grand Prix".)
-        if (!races.some(r => r.Circuit?.Location?.country === 'Malaysia')) {
-            races.push({
-                round: '16',
-                raceName: 'Malaysian Grand Prix',
-                date: '2026-10-04',
-                time: '15:00:00Z',
-                Circuit: { Location: { locality: 'Kuala Lumpur', country: 'Malaysia' } }
-            });
-        }
-        races.sort((a, b) => new Date(a.date) - new Date(b.date));
-
-        let resultsMap = {};
-        if (resData) {
-            const raceResults = resData?.MRData?.RaceTable?.Races || [];
-            raceResults.forEach(r => {
-                const winner = r.Results?.[0];
-                if (winner) resultsMap[r.round] = winner.Driver.familyName;
-            });
-        }
-
-        // Create fallback map from hardcoded schedule data for races not in API
-        const fallbackMap = {};
-        RACE_SCHEDULE_2026.forEach(race => {
-            if (race.completed && race.winner) {
-                fallbackMap[race.round] = race.winner;
-            }
-        });
-
-        const now = new Date();
-        let nextFound = false;
-
-        const html = races.map((race, idx) => {
-            const raceDate = new Date(race.date + 'T' + (race.time || '14:00:00Z'));
-            const round = idx + 1; // chronological position (Malaysia inserted before Singapore)
-
-            // Use API result if available, otherwise fall back to hardcoded data
-            const winner = resultsMap[race.round] || fallbackMap[race.round];
-            const completed = !!winner;
-            const isNext = !completed && !nextFound && raceDate > now;
-            if (isNext) nextFound = true;
-
-            let statusClass = '', badgeClass = '', badgeText = '';
-            if (completed) {
-                statusClass = 'completed'; badgeClass = 'completed';
-                badgeText = `Winner: ${sanitizeHTML(winner)}`;
-            } else if (isNext) {
-                statusClass = 'next-race'; badgeClass = 'next';
-                badgeText = 'NEXT RACE';
-            } else {
-                statusClass = 'upcoming'; badgeClass = 'upcoming';
-                badgeText = `Round ${round}`;
-            }
-
-            const dateStr = raceDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-
-            return `
-                <a class="race-card ${statusClass}" style="${!completed ? 'cursor:default;' : ''}">
-                    <div class="race-round">R${round}</div>
-                    <div class="race-info">
-                        <div class="race-name">${sanitizeHTML(race.raceName)}</div>
-                        <div class="race-date">${dateStr}</div>
-                    </div>
-                    <span class="race-badge ${badgeClass}">${badgeText}</span>
-                </a>
-            `;
-        }).join('');
-
-        container.innerHTML = html;
-    } catch (error) {
-        console.error('Error loading schedule:', error);
-        loadFallbackSchedule(container);
-    }
-}
-
-// Fallback if API fails
-function loadFallbackSchedule(container) {
-    if (!container) return;
-    const html = RACE_SCHEDULE_2026.map(race => {
-        let statusClass = '', badgeClass = '', badgeText = '';
-        if (race.cancelled) { statusClass = 'cancelled'; badgeClass = 'cancelled'; badgeText = 'CANCELLED'; }
-        else if (race.completed) { statusClass = 'completed'; badgeClass = 'completed'; badgeText = race.winner ? `Winner: ${race.winner}` : 'Completed'; }
-        else if (race.next) { statusClass = 'next-race'; badgeClass = 'next'; badgeText = 'NEXT RACE'; }
-        else { statusClass = 'upcoming'; badgeClass = 'upcoming'; badgeText = 'Round ' + race.round; }
-        return `
-            <a class="race-card ${statusClass}" style="cursor:default;">
-                <div class="race-round">R${race.round}</div>
-                <div class="race-info"><div class="race-name">${race.name} GP</div><div class="race-date">${race.date}</div></div>
-                <span class="race-badge ${badgeClass}">${badgeText}</span>
-            </a>`;
     }).join('');
     container.innerHTML = html;
 }
@@ -664,16 +475,11 @@ function startCountdown() {
                 seasonOver = true;
             }
         } catch (e) {
-            // Fallback to hardcoded schedule — pick by date, never by a stale 'next' flag
-            const now = Date.now();
-            const next = RACE_SCHEDULE_2026.find(r => {
-                if (r.cancelled) return false;
-                const day = fallbackRaceDay(r);
-                return day && day.getTime() > now;
-            });
+            // Live schedule unreachable: use our own calendar file (dates only)
+            const next = await nextRaceFromCalendar(CURRENT_YEAR);
             if (next) {
-                nextRaceName = next.name + ' GP';
-                nextRaceDate = fallbackRaceDay(next);
+                nextRaceName = next.name + ' Grand Prix';
+                nextRaceDate = new Date(next.raceDate + 'T12:00:00Z');
             } else {
                 seasonOver = true;
             }
@@ -688,11 +494,7 @@ function startCountdown() {
         const raceNameEl = document.querySelector('.next-race-name');
         const countdownEl = document.getElementById('countdown');
         const link = strip && strip.querySelector('.race-strip-link');
-        let next = null;
-        try {
-            const res = await fetch('data/calendar-' + (CURRENT_YEAR + 1) + '.json');
-            if (res.ok) next = (await res.json()).races.find(r => new Date(r.raceDate + 'T23:59:00Z') > new Date());
-        } catch (e) { /* no next-season calendar yet */ }
+        const next = await nextRaceFromCalendar(CURRENT_YEAR + 1);
         if (link) { link.href = 'calendar.html'; link.innerHTML = (CURRENT_YEAR + 1) + ' calendar &rarr;'; }
         if (!next) {
             if (label) label.textContent = 'Off-season';
@@ -744,50 +546,6 @@ function startCountdown() {
         setInterval(updateCountdown, 1000);
     });
 }
-
-// Fetch Instagram follower count for @f1wow
-// NOTE: Instagram's public API (?__a=1) is deprecated. This will use the fallback value.
-// For production, implement Instagram Basic Display API with proper authentication.
-const CHAMPIONSHIP_DATA_2026 = {
-    driver: {
-        rounds: ['Australia', 'China', 'Japan', 'Miami', 'Canada', 'Spain'],
-        kimiAntonelli: { name: 'Kimi Antonelli', team: 'Mercedes', color: '#27F4D2', points: [18, 50, 80, 108, 139, 156] },
-        georgeRussell: { name: 'George Russell', team: 'Mercedes', color: '#27F4D2', points: [25, 51, 66, 83, 91, 106] },
-        lewisHamilton: { name: 'Lewis Hamilton', team: 'Ferrari', color: '#F91536', points: [12, 31, 50, 60, 78, 115] },
-        charlesLeclerc: { name: 'Charles Leclerc', team: 'Ferrari', color: '#F91536', points: [15, 36, 56, 67, 83, 95] },
-        landoNorris: { name: 'Lando Norris', team: 'McLaren', color: '#FF8700', points: [10, 26, 41, 59, 74, 82] },
-        oscarPiastri: { name: 'Oscar Piastri', team: 'McLaren', color: '#FF8700', points: [8, 23, 41, 63, 73, 81] },
-        maxVerstappen: { name: 'Max Verstappen', team: 'Red Bull Racing', color: '#3671C6', points: [6, 9, 13, 27, 44, 59] },
-        pierreGasly: { name: 'Pierre Gasly', team: 'Alpine', color: '#FF87BC', points: [8, 13, 25, 38, 48, 55] },
-        carlosSainz: { name: 'Carlos Sainz', team: 'Williams', color: '#64C4FF', points: [4, 5, 11, 19, 21, 26] },
-        fernandoAlonso: { name: 'Fernando Alonso', team: 'Aston Martin', color: '#229971', points: [1, 2, 3, 4, 5, 5] },
-        estebanOcon: { name: 'Esteban Ocon', team: 'Haas F1 Team', color: '#B6BABD', points: [2, 4, 6, 10, 12, 15] },
-        alexAlbon: { name: 'Alexander Albon', team: 'Williams', color: '#64C4FF', points: [2, 6, 10, 14, 15, 17] },
-        nicoHulkenberg: { name: 'Nico Hulkenberg', team: 'Audi', color: '#C92D4B', points: [2, 4, 6, 8, 8, 8] },
-        oliverBearman: { name: 'Oliver Bearman', team: 'Haas F1 Team', color: '#B6BABD', points: [10, 17, 22, 27, 27, 30] },
-        liamLawson: { name: 'Liam Lawson', team: 'Racing Bulls', color: '#5E8FAA', points: [2, 5, 7, 12, 14, 18] },
-        francoColapinto: { name: 'Franco Colapinto', team: 'Alpine', color: '#FF87BC', points: [2, 6, 14, 20, 22, 24] },
-        isackHadjar: { name: 'Isack Hadjar', team: 'Red Bull Racing', color: '#3671C6', points: [4, 7, 9, 14, 24, 32] },
-        gabrielBortoleto: { name: 'Gabriel Bortoleto', team: 'Audi', color: '#C92D4B', points: [1, 2, 3, 4, 5, 6] }
-    },
-    constructor: {
-        rounds: ['Australia', 'China', 'Japan', 'Miami', 'Canada', 'Spain'],
-        mercedes: { name: 'Mercedes', color: '#27F4D2', points: [43, 101, 146, 191, 230, 262] },
-        ferrari: { name: 'Ferrari', color: '#F91536', points: [27, 62, 106, 127, 161, 210] },
-        mclaren: { name: 'McLaren', color: '#FF8700', points: [18, 44, 82, 122, 147, 163] },
-        redBull: { name: 'Red Bull Racing', color: '#3671C6', points: [10, 16, 22, 41, 68, 91] },
-        alpine: { name: 'Alpine', color: '#FF87BC', points: [10, 19, 39, 58, 70, 79] },
-        racingBulls: { name: 'Racing Bulls', color: '#5E8FAA', points: [2, 5, 7, 12, 14, 18] },
-        haas: { name: 'Haas F1 Team', color: '#B6BABD', points: [12, 21, 28, 37, 39, 45] },
-        williams: { name: 'Williams', color: '#64C4FF', points: [6, 11, 21, 33, 36, 43] },
-        audi: { name: 'Audi', color: '#C92D4B', points: [2, 6, 9, 12, 13, 14] },
-        astonMartin: { name: 'Aston Martin', color: '#229971', points: [1, 2, 3, 4, 5, 5] }
-    }
-};
-
-let currentGraphType = 'driver';
-let selectedDrivers = ['kimiAntonelli', 'lewisHamilton', 'georgeRussell', 'charlesLeclerc', 'landoNorris'];
-let selectedConstructors = ['mercedes', 'ferrari', 'mclaren', 'redBull', 'alpine'];
 
 // Category Tabs Filter
 function initCategoryTabs() {
@@ -849,12 +607,10 @@ function initCategoryTabs() {
 document.addEventListener('DOMContentLoaded', () => {
     fetchDriverStandings();
     fetchConstructorStandings();
-    loadRaceSchedule();
     startCountdown();
     initSearch();
     initBackToTop();
     initCategoryTabs();
-    initChampionshipGraph();
     initSubscribeForms();
     updateSubscriberCount();
     initReadingProgress();
@@ -879,295 +635,6 @@ function initReadingProgress() {
             ticking = true;
         }
     }, { passive: true });
-}
-
-function initChampionshipGraph() {
-    const typeBtns = document.querySelectorAll('.graph-type-btn');
-    const championshipSelect = document.getElementById('championshipType');
-
-    if (typeBtns.length > 0) {
-        typeBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                typeBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentGraphType = btn.dataset.type;
-
-                // Update select dropdown to match
-                if (championshipSelect) {
-                    championshipSelect.value = currentGraphType;
-                }
-
-                renderGraph();
-            });
-        });
-    }
-
-    if (championshipSelect) {
-        championshipSelect.addEventListener('change', (e) => {
-            currentGraphType = e.target.value;
-
-            // Update toggle buttons to match
-            typeBtns.forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.type === currentGraphType);
-            });
-
-            renderGraph();
-        });
-    }
-
-    // Initial render if on championship page or when tab is opened
-    if (document.getElementById('championshipSvg') || document.getElementById('championship-tab')) {
-        renderGraph();
-    }
-}
-
-function renderGraph() {
-    const svg = document.getElementById('championshipSvg');
-    const legend = document.getElementById('graphLegend');
-    if (!svg || !legend) return;
-
-    const data = CHAMPIONSHIP_DATA_2026[currentGraphType];
-    const rounds = data.rounds;
-    const selected = currentGraphType === 'driver' ? selectedDrivers : selectedConstructors;
-
-    // Clear previous
-    svg.innerHTML = '';
-    legend.innerHTML = '';
-
-    // Graph dimensions
-    const width = 800;
-    const height = 400;
-    const padding = { top: 30, right: 30, bottom: 50, left: 60 };
-    const graphWidth = width - padding.left - padding.right;
-    const graphHeight = height - padding.top - padding.bottom;
-
-    // Find max points for scaling
-    let maxPoints = 0;
-    Object.keys(data).forEach(key => {
-        if (key !== 'rounds') {
-            data[key].points.forEach(p => {
-                maxPoints = Math.max(maxPoints, p);
-            });
-        }
-    });
-    maxPoints = Math.ceil(maxPoints / 10) * 10; // Round to nearest 10
-    if (maxPoints < 50) maxPoints = 50; // Minimum scale
-
-    // Draw grid lines
-    const gridLines = 5;
-    for (let i = 0; i <= gridLines; i++) {
-        const y = padding.top + (graphHeight / gridLines) * i;
-        const value = maxPoints - (maxPoints / gridLines) * i;
-
-        // Grid line
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line.setAttribute('x1', padding.left);
-        line.setAttribute('y1', y);
-        line.setAttribute('x2', width - padding.right);
-        line.setAttribute('y2', y);
-        line.setAttribute('class', 'graph-grid-line');
-        svg.appendChild(line);
-
-        // Y-axis labels
-        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        text.setAttribute('x', padding.left - 10);
-        text.setAttribute('y', y + 4);
-        text.setAttribute('text-anchor', 'end');
-        text.setAttribute('class', 'graph-axis-text');
-        text.textContent = Math.round(value);
-        svg.appendChild(text);
-    }
-
-    // Draw X-axis labels (race names)
-    rounds.forEach((round, index) => {
-        const x = padding.left + (graphWidth / (rounds.length - 1)) * index;
-
-        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        text.setAttribute('x', x);
-        text.setAttribute('y', height - padding.bottom + 20);
-        text.setAttribute('text-anchor', 'middle');
-        text.setAttribute('class', 'graph-axis-text');
-        text.textContent = round;
-        svg.appendChild(text);
-    });
-
-    // Draw lines and points for selected drivers/teams
-    selected.forEach((key, index) => {
-        if (!data[key]) return;
-
-        const item = data[key];
-        const points = item.points;
-        const color = item.color;
-
-        // Create path data
-        let pathD = '';
-        points.forEach((point, i) => {
-            const x = padding.left + (graphWidth / (rounds.length - 1)) * i;
-            const y = padding.top + graphHeight - (point / maxPoints) * graphHeight;
-
-            if (i === 0) {
-                pathD += `M ${x} ${y}`;
-            } else {
-                pathD += ` L ${x} ${y}`;
-            }
-        });
-
-        // Draw line
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', pathD);
-        path.setAttribute('class', 'graph-line animate');
-        path.setAttribute('style', `stroke: ${color}`);
-        path.setAttribute('data-name', item.name);
-        path.setAttribute('data-team', item.team || item.name);
-
-        // Add hover event to line
-        path.addEventListener('mouseenter', (e) => showGraphLineTooltip(e, item.name, item.team || item.name, rounds, points, color));
-        path.addEventListener('mousemove', (e) => {
-            const tooltip = document.getElementById('graphTooltip');
-            if (tooltip && tooltip.classList.contains('visible')) {
-                const container = document.getElementById('graphContainer');
-                const containerRect = container.getBoundingClientRect();
-                const mouseX = e.clientX - containerRect.left;
-                const mouseY = e.clientY - containerRect.top;
-                tooltip.style.left = (mouseX + 15) + 'px';
-                tooltip.style.top = (mouseY - 40) + 'px';
-            }
-        });
-        path.addEventListener('mouseleave', hideGraphTooltip);
-
-        svg.appendChild(path);
-
-        // Draw points
-        points.forEach((point, i) => {
-            const x = padding.left + (graphWidth / (rounds.length - 1)) * i;
-            const y = padding.top + graphHeight - (point / maxPoints) * graphHeight;
-
-            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-            circle.setAttribute('cx', x);
-            circle.setAttribute('cy', y);
-            circle.setAttribute('r', 5);
-            circle.setAttribute('class', 'graph-point');
-            circle.setAttribute('style', `stroke: ${color}`);
-            circle.setAttribute('data-race', rounds[i]);
-            circle.setAttribute('data-points', point);
-            circle.setAttribute('data-name', item.name);
-            circle.setAttribute('data-team', item.team || item.name);
-
-            // Add hover event
-            circle.addEventListener('mouseenter', (e) => showGraphTooltip(e));
-            circle.addEventListener('mouseleave', hideGraphTooltip);
-
-            svg.appendChild(circle);
-        });
-
-        // Add legend item
-        const legendItem = document.createElement('div');
-        legendItem.className = 'graph-legend-item';
-        legendItem.innerHTML = `
-            <div class="graph-legend-color" style="background: ${color}"></div>
-            <span class="graph-legend-name">${item.name}</span>
-        `;
-        legendItem.addEventListener('click', () => toggleLine(key, item.name));
-        legend.appendChild(legendItem);
-    });
-}
-
-function showGraphTooltip(event) {
-    const tooltip = document.getElementById('graphTooltip');
-    if (!tooltip) return;
-
-    const target = event.target;
-    const race = target.getAttribute('data-race');
-    const points = target.getAttribute('data-points');
-    const name = target.getAttribute('data-name');
-    const team = target.getAttribute('data-team');
-
-    tooltip.innerHTML = `
-        <div class="graph-tooltip-race">${race} GP</div>
-        <div class="graph-tooltip-entries">
-            <div class="graph-tooltip-entry">
-                <span class="graph-tooltip-name">${name}</span>
-                <span class="graph-tooltip-points">${points} pts</span>
-            </div>
-        </div>
-    `;
-
-    // Position tooltip
-    const rect = target.getBoundingClientRect();
-    const container = document.getElementById('graphContainer');
-    const containerRect = container.getBoundingClientRect();
-
-    tooltip.style.left = (rect.left - containerRect.left + rect.width / 2 - 75) + 'px';
-    tooltip.style.top = (rect.top - containerRect.top - 60) + 'px';
-    tooltip.classList.add('visible');
-}
-
-function showGraphLineTooltip(event, name, team, rounds, points, color) {
-    const tooltip = document.getElementById('graphTooltip');
-    if (!tooltip) return;
-
-    const currentPoints = points[points.length - 1]; // Get latest points
-
-    tooltip.innerHTML = `
-        <div class="graph-tooltip-header" style="border-left: 3px solid ${color}; padding-left: 8px;">
-            <div class="graph-tooltip-name" style="font-weight: 700; font-size: 14px; color: white;">${name}</div>
-            <div class="graph-tooltip-team" style="font-size: 12px; opacity: 0.8; color: rgba(255,255,255,0.7);">${team}</div>
-        </div>
-        <div class="graph-tooltip-entries" style="margin-top: 8px;">
-            <div class="graph-tooltip-entry">
-                <span class="graph-tooltip-label" style="color: rgba(255,255,255,0.7);">Current Points:</span>
-                <span class="graph-tooltip-points" style="font-weight: 600; color: #e10600;">${currentPoints} pts</span>
-            </div>
-        </div>
-    `;
-
-    // Position tooltip near mouse
-    const container = document.getElementById('graphContainer');
-    const containerRect = container.getBoundingClientRect();
-    const mouseX = event.clientX - containerRect.left;
-    const mouseY = event.clientY - containerRect.top;
-
-    tooltip.style.left = (mouseX + 15) + 'px';
-    tooltip.style.top = (mouseY - 40) + 'px';
-    tooltip.classList.add('visible');
-}
-
-function hideGraphTooltip() {
-    const tooltip = document.getElementById('graphTooltip');
-    if (tooltip) {
-        tooltip.classList.remove('visible');
-    }
-}
-
-function toggleLine(key, name) {
-    const svg = document.getElementById('championshipSvg');
-    const lines = svg.querySelectorAll('.graph-line');
-    const points = svg.querySelectorAll('.graph-point');
-
-    // Check if this line is currently visible
-    const line = Array.from(lines).find(l => l.getAttribute('data-name') === name);
-    const isHidden = line && line.style.display === 'none';
-
-    // Toggle visibility
-    if (line) {
-        line.style.display = isHidden ? '' : 'none';
-    }
-
-    // Toggle points
-    points.forEach(point => {
-        if (point.getAttribute('data-name') === name) {
-            point.style.display = isHidden ? '' : 'none';
-        }
-    });
-
-    // Toggle legend item opacity
-    const legendItems = document.querySelectorAll('.graph-legend-item');
-    legendItems.forEach(item => {
-        const itemName = item.querySelector('.graph-legend-name').textContent;
-        if (itemName === name) {
-            item.classList.toggle('hidden');
-        }
-    });
 }
 
 // ============================================
@@ -1713,50 +1180,6 @@ function initAnalyticsEvents() {
 
 document.addEventListener('DOMContentLoaded', initAnalyticsEvents);
 
-// ============================================
-// CHAMPIONSHIP BATTLE BAND (homepage)
-// ============================================
-async function initChampionshipBand() {
-    const band = document.getElementById('championshipBand');
-    if (!band) return;
-    const TEAM_HEX = {
-        'Mercedes': '#27F4D2', 'Ferrari': '#F91536', 'McLaren': '#FF8700',
-        'Red Bull': '#3671C6', 'Red Bull Racing': '#3671C6', 'Alpine F1 Team': '#FF87BC',
-        'Alpine': '#FF87BC', 'RB F1 Team': '#5E8FAA', 'Haas F1 Team': '#B6BABD',
-        'Williams': '#64C4FF', 'Audi': '#C92D4B', 'Sauber': '#C92D4B', 'Aston Martin': '#229971'
-    };
-    try {
-        const data = await cachedJson(`${API_BASE}/${CURRENT_YEAR}/driverstandings.json`);
-        const standings = data?.MRData?.StandingsTable?.StandingsLists?.[0]?.DriverStandings;
-        if (!standings || !standings.length) throw new Error('No standings');
-        const top = standings.slice(0, 3);
-        const lead = parseFloat(top[0].points) || 1;
-        band.innerHTML = top.map(d => {
-            const team = d.Constructors?.[0]?.name || '';
-            const color = TEAM_HEX[team] || '#B6BABD';
-            return `
-            <div class="battle-row">
-                <div class="battle-pos">${sanitizeHTML(d.position)}</div>
-                <div class="battle-info">
-                    <div class="battle-name">${sanitizeHTML(d.Driver.givenName + ' ' + d.Driver.familyName)} <span style="color:${color}; font-size:0.8rem; font-weight:600;">${sanitizeHTML(team)}</span></div>
-                    <div class="battle-bar-track"><div class="battle-bar" style="width:0; background:${color}"></div></div>
-                </div>
-                <div class="battle-pts">${sanitizeHTML(d.points)}<span>PTS</span></div>
-            </div>`;
-        }).join('');
-        // animate bars in
-        requestAnimationFrame(() => {
-            band.querySelectorAll('.battle-bar').forEach((bar, i) => {
-                bar.style.width = ((parseFloat(top[i].points) / lead) * 100).toFixed(1) + '%';
-            });
-        });
-    } catch (e) {
-        const wrap = band.closest('.battle-band');
-        if (wrap) wrap.setAttribute('hidden', '');
-    }
-}
-
-document.addEventListener('DOMContentLoaded', initChampionshipBand);
 
 // ============================================
 // LIVE PROFILE SEASON LOG (driver-*.html / team-*.html)
@@ -1768,17 +1191,18 @@ document.addEventListener('DOMContentLoaded', initChampionshipBand);
 // before aggregating, or teams get double-counted per-round rows.
 // ============================================
 async function fetchMergedSeasonResults() {
+    const year = await resultsSeason();
     const LIMIT = 100;
     // The first page tells us how many pages exist; merging by round (below)
     // stitches together races that are split across page boundaries.
-    const first = await cachedJson(`${API_BASE}/${CURRENT_YEAR}/results.json?limit=${LIMIT}&offset=0`);
+    const first = await cachedJson(`${API_BASE}/${year}/results.json?limit=${LIMIT}&offset=0`);
     const total = parseInt(first.MRData.total);
     const races = [...(first.MRData.RaceTable?.Races || [])];
 
     // One page at a time: firing every page in parallel trips Jolpica's per-second limit,
     // and one refused page used to throw the whole season back to the stale fallback.
     for (let offset = LIMIT; offset < total; offset += LIMIT) {
-        const data = await cachedJson(`${API_BASE}/${CURRENT_YEAR}/results.json?limit=${LIMIT}&offset=${offset}`);
+        const data = await cachedJson(`${API_BASE}/${year}/results.json?limit=${LIMIT}&offset=${offset}`);
         races.push(...(data.MRData.RaceTable?.Races || []));
     }
 
@@ -1797,10 +1221,11 @@ async function fetchMergedSeasonResults() {
 // 2026 has 132 sprint entries, so a single limit=200 request silently dropped the last sprints).
 // Returns the usual MRData shape so callers can keep reading .MRData.RaceTable.Races.
 async function fetchSeasonSprints() {
+    const year = await resultsSeason();
     const LIMIT = 100, races = [];
     let total = Infinity;
     for (let offset = 0; offset < total; offset += LIMIT) {
-        const data = await cachedJson(`${API_BASE}/${CURRENT_YEAR}/sprint.json?limit=${LIMIT}&offset=${offset}`);
+        const data = await cachedJson(`${API_BASE}/${year}/sprint.json?limit=${LIMIT}&offset=${offset}`);
         total = parseInt(data.MRData.total);
         races.push(...(data.MRData.RaceTable?.Races || []));
     }
@@ -1810,7 +1235,7 @@ async function fetchSeasonSprints() {
         else merged.get(r.round).SprintResults.push(...r.SprintResults);
     });
     const list = Array.from(merged.values()).sort((a, b) => parseInt(a.round) - parseInt(b.round));
-    return { MRData: { total: String(total), RaceTable: { season: String(CURRENT_YEAR), Races: list } } };
+    return { MRData: { total: String(total), RaceTable: { season: String(year), Races: list } } };
 }
 
 async function initProfileSeasonLog() {
@@ -1961,13 +1386,13 @@ async function initLiveRosters() {
     };
     try {
         if (driverCards.length) {
-            const d = await cachedJson(`${API_BASE}/${CURRENT_YEAR}/driverstandings.json`);
+            const d = await cachedJson(`${API_BASE}/${await resultsSeason()}/driverstandings.json`);
             const rows = (d?.MRData?.StandingsTable?.StandingsLists?.[0]?.DriverStandings || [])
                 .map(x => ({ id: x.Driver.driverId, position: x.position, points: x.points }));
             apply(driverCards, 'driver-', rows, 'id');
         }
         if (teamCards.length) {
-            const t = await cachedJson(`${API_BASE}/${CURRENT_YEAR}/constructorstandings.json`);
+            const t = await cachedJson(`${API_BASE}/${await resultsSeason()}/constructorstandings.json`);
             const rows = (t?.MRData?.StandingsTable?.StandingsLists?.[0]?.ConstructorStandings || [])
                 .map(x => ({ id: x.Constructor.constructorId, position: x.position, points: x.points }));
             apply(teamCards, 'team-', rows, 'id');

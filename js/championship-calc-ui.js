@@ -778,7 +778,7 @@ function renderResults(drivers, pointsNow, eliminated, isChampion, probabilities
         <div class="required-line">${requiredLine}</div>
         ${renderTitlePathExplorer(drivers, pointsNow, probabilities, leaderId)}
         <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:10px;">
-            Model: each driver's unlocked remaining races are resampled from their own actual 2026 race-by-race results this season, across ${CALC_SIM_TRIALS.toLocaleString('en-US')} simulated seasons. Same scenario always gives the same numbers. First-pass estimate, not an official probability.
+            Model: each driver's unlocked remaining races are resampled from their own actual ${calcSeason} race-by-race results this season, across ${CALC_SIM_TRIALS.toLocaleString('en-US')} simulated seasons. Same scenario always gives the same numbers. First-pass estimate, not an official probability.
         </p>
         <button class="run-btn" id="calcCopyLink" style="margin-top:14px;">Copy Shareable Link</button>`;
 
@@ -871,12 +871,12 @@ function renderSeasonComplete() {
     results.style.display = 'block';
     results.innerHTML = `
         <div class="calc-season-done">
-            <p class="calc-done-kicker">2026 season complete</p>
-            <h2 class="calc-done-title">${name} ${isConstructors ? 'are' : 'is'} the 2026 ${isConstructors ? "constructors'" : ''} champion${isConstructors ? 's' : ''}</h2>
+            <p class="calc-done-kicker">${calcSeason} season complete</p>
+            <h2 class="calc-done-title">${name} ${isConstructors ? 'are' : 'is'} the ${calcSeason} ${isConstructors ? "constructors'" : ''} champion${isConstructors ? 's' : ''}</h2>
             <p class="calc-done-sub">${champ ? champ.currentPoints + ' points' : ''}${margin !== null ? ', ' + margin + ' clear of ' + sanitizeHTML(second.fullName || second.name || second.team || second.code) : ''}. The calculator returns when the 2027 season starts.</p>
         </div>`;
     document.getElementById('calcCarouselSection').innerHTML = `
-        <p class="calc-done-note">Every race has been run, so there is nothing left to simulate. The table below is the final 2026 classification and updates automatically from the official results. For how the last race shaped every position, read <a href="abu-dhabi-2026-finale-what-is-at-stake.html">what was at stake in Abu Dhabi</a>, and see the full season graph on the <a href="championship.html">standings page</a>.</p>`;
+        <p class="calc-done-note">Every race has been run, so there is nothing left to simulate. The table below is the final ${calcSeason} classification and updates automatically from the official results. For how the last race shaped every position, read <a href="abu-dhabi-2026-finale-what-is-at-stake.html">what was at stake in Abu Dhabi</a>, and see the full season graph on the <a href="championship.html">standings page</a>.</p>`;
 }
 
 async function initChampionshipCalculator() {

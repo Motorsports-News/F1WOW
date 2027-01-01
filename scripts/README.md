@@ -45,3 +45,9 @@ these scripts generate or check parts of it. Run everything from the repository 
 - Never edit inside `<!-- BUILD:*:START/END -->` markers; the builders own them.
 - Any change to `styles.css` or `script.js` means bumping `?v=` in **all** HTML files; `npm run check` flags a mismatch.
 - Stats shown on the site must be verified against a second source before publishing (`verify-compare-data.py`).
+
+## New season
+1. In race week of round 1, set `CURRENT_YEAR` in `script.js` to the new year and bump `script.js?v=` in every HTML file.
+   Until that season has a race result, standings, graph, calculator and profiles keep showing last season's final numbers, labelled with that year.
+2. Test before and after: serve the folder on port 8010 and run `node scripts/test-season-rollover.js` (2026 as now, 2027 before and after round 1, API down).
+3. Still tied to 2026 and to be moved before round 1: the Python builders (`YEAR`, `data/compare-2026.json`), page titles and descriptions, the calendar page and the homepage season block.
