@@ -1,0 +1,20 @@
+{
+ "sources": {
+  "C27": {"title": "FIA 2027 F1 Regulations, Section C (Technical), Issue 05", "date": "2026-12-10", "url": "https://www.fia.com/system/files/documents/fia_2027_f1_regulations_-_section_c_technical_-_iss_05_-_2026-12-10.pdf"},
+  "B27": {"title": "FIA 2027 F1 Regulations, Section B (Sporting), Issue 02", "date": "2026-12-10", "url": "https://www.fia.com/system/files/documents/fia_2027_f1_regulations_-_section_b_sporting_-_iss_02_-_2026-12-10.pdf"},
+  "C26": {"title": "FIA 2026 F1 Regulations, Section C (Technical), Issue 21", "date": "2026-10-19", "url": "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_21_-_2026-10-19.pdf"},
+  "B26": {"title": "FIA 2026 F1 Regulations, Section B (Sporting), Issue 09", "date": "2026-10-01", "url": "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_09_-_2026-10-01.pdf"},
+  "FIA": {"title": "FIA: Agreement reached on proposed regulatory changes for 2027 and 2028", "date": "2026-06-10", "url": "https://www.fia.com/news/agreement-reached-proposed-regulatory-changes-2027-and-2028"},
+  "F1": {"title": "Formula1.com: agreement table (ICE, MGU-K, power split)", "date": "2026-06-10", "url": "https://www.formula1.com/en/latest/article/agreement-reached-on-proposed-f1-regulatory-changes-for-2027-and-2028.dlv3dZcWoXsXGbhw2WWyb"},
+  "F1COM": {"title": "Formula1.com: F1 Commission, September 2026", "date": "2026-09-21", "url": "https://www.formula1.com/en/latest/article/regulatory-changes-for-2026-and-2027-agreed-at-latest-f1-commission-meeting.2wFfaMinLUT40dRVw3FeCC"}
+ },
+ "fuel_flow_mjh": {"2026": 3000, "2027": 3150, "2028": 3400, "art": "C5.2.3"},
+ "ice_kw": {"2026": 400, "2027": 420, "2028": 450, "art": "F1"},
+ "mguk_kw": {"2026": 350, "2027": 300, "2028": 300, "art": "C5.2.8"},
+ "mguk_overtake_kw": {"2026": 350, "2027": 350, "2028": 350, "art": "C5.2.8"},
+ "harvest_kw": {"2026": 350, "2027": 375, "2028": 400, "art": "C5.2.7"},
+ "battery_mj": {"2026": 4.0, "2027": 4.5, "2028": 5.0, "art": "C5.2.9"},
+ "boost_bar": {"2026": 4.8, "2027": 5.0, "2028": 5.5, "art": "C5.3.2"},
+ "split": {"2026": "53/47", "2027": "58/42", "2028": "60/40", "art": "F1"},
+ "race_km": {"2026": 305, "2027": 290, "monaco": 260, "art": "B2.5.2"}
+}
