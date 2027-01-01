@@ -56,7 +56,7 @@ for page in sorted(f for f in os.listdir(ROOT) if re.fullmatch(r'team-[a-z_]+\.h
     if tid not in tm:
         continue
     s = open(ROOT + page, encoding='utf-8').read()
-    m = re.search(r'(<div class="lineup-grid">\n)(.*?)(\n\s*</div>\n\s*<div class="profile-links">)', s, flags=re.S)
+    m = re.search(r'(<div class="lineup-grid">\n)(.*?)(\n\s*</div>\n\s*(?:<!-- STORY:START|<div class="profile-links">))', s, flags=re.S)
     assert m, page
     existing = re.findall(r'href="driver-([a-z_]+)\.html"', m.group(2))
     ordered = [d for d in existing if d in tm[tid]] + sorted([d for d in tm[tid] if d not in existing], key=lambda d: (-len(tm[tid][d]['rounds']), -tm[tid][d]['pts']))

@@ -49,7 +49,7 @@
  },
  "championship.html": {
   "date": "2027-01-01",
-  "hash": "a2831a8e2837"
+  "hash": "f1afa724b37e"
  },
  "china-gp.html": {
   "date": "2027-01-01",
@@ -69,7 +69,7 @@
  },
  "driver-albon.html": {
   "date": "2027-01-01",
-  "hash": "d0296be911a0"
+  "hash": "6d68bf5c1530"
  },
  "driver-alonso.html": {
   "date": "2027-01-01",
@@ -81,31 +81,31 @@
  },
  "driver-arvid_lindblad.html": {
   "date": "2027-01-01",
-  "hash": "e2d52a04d8a6"
+  "hash": "c1688b73d946"
  },
  "driver-bearman.html": {
   "date": "2027-01-01",
-  "hash": "4b742ba086f5"
+  "hash": "9a8bac92e53d"
  },
  "driver-bortoleto.html": {
   "date": "2027-01-01",
-  "hash": "ee2b740084e6"
+  "hash": "7e428b9c2f29"
  },
  "driver-bottas.html": {
   "date": "2027-01-01",
-  "hash": "253aaf7f8195"
+  "hash": "9eb7429119be"
  },
  "driver-colapinto.html": {
   "date": "2027-01-01",
-  "hash": "b8e1400fc822"
+  "hash": "cbfe7d979a15"
  },
  "driver-gasly.html": {
   "date": "2027-01-01",
-  "hash": "9e151b08bb41"
+  "hash": "db6c9e44adbd"
  },
  "driver-hadjar.html": {
   "date": "2027-01-01",
-  "hash": "f4da8c698f9a"
+  "hash": "979cf1fea138"
  },
  "driver-hamilton.html": {
   "date": "2027-01-01",
@@ -113,11 +113,11 @@
  },
  "driver-hulkenberg.html": {
   "date": "2027-01-01",
-  "hash": "9f157857631a"
+  "hash": "078c3d2de83c"
  },
  "driver-lawson.html": {
   "date": "2027-01-01",
-  "hash": "5cc89537b3ee"
+  "hash": "c15f38c1b78a"
  },
  "driver-leclerc.html": {
   "date": "2027-01-01",
@@ -133,11 +133,11 @@
  },
  "driver-ocon.html": {
   "date": "2027-01-01",
-  "hash": "10d2439b19e1"
+  "hash": "f8a4ac72cedf"
  },
  "driver-perez.html": {
   "date": "2027-01-01",
-  "hash": "b17a271b24f4"
+  "hash": "5d3ba7fc9057"
  },
  "driver-piastri.html": {
   "date": "2027-01-01",
@@ -149,15 +149,15 @@
  },
  "driver-sainz.html": {
   "date": "2027-01-01",
-  "hash": "ae98b408c071"
+  "hash": "5088c54e1f94"
  },
  "driver-stroll.html": {
   "date": "2027-01-01",
-  "hash": "611315aadce7"
+  "hash": "75cb18c0e6f5"
  },
  "drivers.html": {
-  "date": "2026-12-18",
-  "hash": "b38612ef7a2f"
+  "date": "2027-01-01",
+  "hash": "092a99712735"
  },
  "dutch-gp-2026-race.html": {
   "date": "2027-01-01",
@@ -284,12 +284,12 @@
   "hash": "3e59af44fa2a"
  },
  "privacy-policy.html": {
-  "date": "2026-07-19",
-  "hash": "3832f8e6cfb8"
+  "date": "2027-01-01",
+  "hash": "e47eb107fb9f"
  },
  "race-hub.html": {
-  "date": "2026-12-06",
-  "hash": "e2ae942096ec"
+  "date": "2027-01-01",
+  "hash": "9b06f7cd6883"
  },
  "race-reports.html": {
   "date": "2026-12-18",
@@ -316,52 +316,52 @@
   "hash": "b119dc24c64f"
  },
  "team-alpine.html": {
-  "date": "2026-12-18",
-  "hash": "4290cf93e565"
+  "date": "2027-01-01",
+  "hash": "f766fd2e56f2"
  },
  "team-aston_martin.html": {
-  "date": "2026-12-18",
-  "hash": "e5b3eb74e6fc"
+  "date": "2027-01-01",
+  "hash": "a2db98b6334a"
  },
  "team-audi.html": {
-  "date": "2026-12-18",
-  "hash": "02e55c682738"
+  "date": "2027-01-01",
+  "hash": "3c6996dc8a09"
  },
  "team-cadillac.html": {
   "date": "2027-01-01",
-  "hash": "77143c98d421"
+  "hash": "a647458f5d38"
  },
  "team-ferrari.html": {
-  "date": "2026-12-18",
-  "hash": "e6cad884fdee"
+  "date": "2027-01-01",
+  "hash": "a3d7ea7887f5"
  },
  "team-haas.html": {
-  "date": "2026-12-18",
-  "hash": "f3e37ad9dfa5"
+  "date": "2027-01-01",
+  "hash": "048c2eb7baec"
  },
  "team-mclaren.html": {
-  "date": "2026-12-18",
-  "hash": "38083fd93278"
+  "date": "2027-01-01",
+  "hash": "647ba2a54c5f"
  },
  "team-mercedes.html": {
-  "date": "2026-12-18",
-  "hash": "d69c5949d775"
+  "date": "2027-01-01",
+  "hash": "239a86eb8d6f"
  },
  "team-rb.html": {
-  "date": "2026-12-18",
-  "hash": "7406fb5533d3"
+  "date": "2027-01-01",
+  "hash": "fa9c2a2033d2"
  },
  "team-red_bull.html": {
-  "date": "2026-12-18",
-  "hash": "533c107a9ff3"
+  "date": "2027-01-01",
+  "hash": "581cf8dea93f"
  },
  "team-williams.html": {
-  "date": "2026-12-18",
-  "hash": "0e3def04f8a5"
+  "date": "2027-01-01",
+  "hash": "057e19ff7e13"
  },
  "teams.html": {
-  "date": "2026-12-18",
-  "hash": "2a7d2484c36b"
+  "date": "2027-01-01",
+  "hash": "36e504c30c44"
  },
  "technical.html": {
   "date": "2027-01-01",

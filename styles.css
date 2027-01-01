@@ -6012,3 +6012,9 @@ main .article-share { background: none; border-top: 1px solid rgba(255, 255, 255
 
 .hs-chartbox .duel { margin: 6px 0 0; }
 .hs-chartbox h3 .y { color: #fff; }
+
+/* Written sections below the tables on hub pages (scripts/profile-stories.py) */
+.hub-story { max-width: 900px; margin: 32px 0 24px; }
+.hub-story p { max-width: 70ch; margin: 0 0 16px; line-height: 1.7; }
+.profile-body > p:not(.profile-more):not(.cst-note) { margin: 0 0 16px; }
+.profile-body > p + .profile-subhead, .profile-body > .lineup-grid + .profile-subhead { margin-top: 36px; }

@@ -1093,12 +1093,8 @@ function initCookieConsent() {
     if (own === '0') localStorage.removeItem('f1wow_notrack');
     const grantAll = () => {
         if (typeof gtag === 'function') {
-            gtag('consent', 'update', {
-                'analytics_storage': 'granted',
-                'ad_storage': 'granted',
-                'ad_user_data': 'granted',
-                'ad_personalization': 'granted'
-            });
+            // The banner asks about analytics only, so ad consent stays denied.
+            gtag('consent', 'update', { 'analytics_storage': 'granted' });
         }
     };
     const stored = localStorage.getItem(KEY);
@@ -1110,7 +1106,7 @@ function initCookieConsent() {
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', 'Cookie consent');
     banner.innerHTML = `
-        <p>We use cookies for anonymous analytics to improve the site. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+        <p>We use analytics cookies to see how the site is used and improve it. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
         <div class="cookie-banner-actions">
             <button class="cookie-btn accept" id="cookieAccept">Accept</button>
             <button class="cookie-btn decline" id="cookieDecline">Essential only</button>
