@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://f1wownews.com/sitemap.xml
+Sitemap: https://f1wownews.com/news-sitemap.xml

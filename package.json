@@ -1,8 +1,8 @@
 {
   "scripts": {
-    "generate-sitemap": "node scripts/generate-sitemap.js",
+    "generate-sitemap": "python scripts/build-feeds.py",
     "check": "python scripts/check-site.py",
-    "publish": "node scripts/build-home.js && python scripts/gen-home-season.py && python scripts/gen-og-cards.py && node scripts/generate-sitemap.js",
+    "publish": "node scripts/build-home.js && python scripts/gen-home-season.py && python scripts/gen-og-cards.py && python scripts/build-feeds.py",
     "compare-data": "python scripts/build-api-snapshot.py && python scripts/build-compare-data.py --fresh && python scripts/verify-compare-data.py && python scripts/build-profile-stats.py && python scripts/build-season-logs.py && python scripts/build-rosters.py && python scripts/fix-profile-descriptions.py && python scripts/build-season-labels.py && python scripts/gen-calendar-page.py",
     "api-snapshot": "python scripts/build-api-snapshot.py"
   },

@@ -5717,6 +5717,7 @@ main:has(.roster-grid) > .container {
 .container.profile-body { padding-top: 32px; }
 .profile-subhead { margin-top: 0; }
 .profile-links { gap: 22px; margin-top: 26px; }
+.profile-body > .profile-more { max-width: 900px; margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 1rem; }
 .profile-links .quick-nav-btn,
 .profile-links .quick-nav-btn.primary {
     background: none;

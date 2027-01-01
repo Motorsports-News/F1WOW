@@ -34,9 +34,9 @@ class Article:
         self.slug, self.shell = slug, shell
         self.s = open(ROOT + shell, encoding='utf-8').read()
 
-    def meta(self, title, h1, desc, date, crumb, event):
+    def meta(self, title, h1, desc, date, crumb, event, tag='Formula 1'):
         """title: <title>/og/twitter (≤60 chars before ' - F1wow News'); h1: JSON-LD headline (plain text);
-        desc: meta/og/twitter/JSON-LD description; date: YYYY-MM-DD; crumb: breadcrumb + BreadcrumbList name."""
+        tag: main driver or team of the story (article:tag). desc: meta/og/twitter/JSON-LD description; date: YYYY-MM-DD; crumb: breadcrumb + BreadcrumbList name."""
         assert len(title) <= 60, f'title too long for Google ({len(title)} > 60)'
         assert len(desc) <= 160, f'description too long for Google ({len(desc)} > 160)'
         s = self.s
@@ -51,6 +51,7 @@ class Article:
         s = re.sub(r'"datePublished": "[^"]*"', f'"datePublished": "{date}"', s, count=1)
         s = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{date}"', s, count=1)
         s = re.sub(r'(<meta property="article:published_time" content=")[^"]*', lambda m: m.group(1) + date, s, count=1)
+        s = re.sub(r'(<meta property="article:tag" content=")[^"]*', lambda m: m.group(1) + html.escape(tag, quote=True), s, count=1)
         s = re.sub(r'("@type": "SportsEvent", "name": )"[^"]*"', lambda m: m.group(1) + json.dumps(event), s, count=1)
         s = re.sub(r'("position": 2, "name": )"[^"]*"', lambda m: m.group(1) + json.dumps(crumb), s, count=1)
         s = re.sub(r'(<nav class="breadcrumb".*?<span aria-current="page">)[^<]*', lambda m: m.group(1) + crumb, s, count=1, flags=re.S)

@@ -118,6 +118,15 @@ for asset, by in sorted(vers.items()):
         detail = ', '.join(f'{v} x{len(fs)}' for v, fs in sorted(by.items()))
         (errors if asset in ('styles.css', 'script.js') else warns).append(f'CACHE-BUST   {asset} has several versions: {detail}')
 
+# ------------------------------------------------------------------ 2b. what Google needs on every page
+for f in [t for t in tracked if t.endswith('.html') and '/' not in t]:
+    page = read(f)
+    for what, needle in (('Analytics config', "gtag('config', 'G-"), ('Analytics loader', 'googletagmanager.com/gtag/js'), ('max-image-preview', 'max-image-preview:large'), ('canonical', 'rel="canonical"')):
+        if needle not in page:
+            errors.append(f'GOOGLE       {f} has no {what}')
+    if re.search(r'<meta [^>\n]*content="[^"\n]*"[^ />\n]', page):
+        errors.append(f'GOOGLE       {f} has a raw " inside a meta text, which cuts it short')
+
 # ------------------------------------------------------------------ 3. sitemap
 sm = read('sitemap.xml')
 locs = re.findall(r'<loc>([^<]+)</loc>', sm)

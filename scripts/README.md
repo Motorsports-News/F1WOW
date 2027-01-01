@@ -19,7 +19,7 @@ these scripts generate or check parts of it. Run everything from the repository 
 | `build-home.js` | Homepage lead/secondary/latest lists, `stories.html`, category pages, `data.json`. Owns the `<!-- BUILD:* -->` regions. |
 | `gen-og-cards.py`, `gen-og-card.py` | Share images (`og-<slug>.jpg`) from each article's headline and lead chart. |
 | `gen-lead-visuals.js` | Crops an article's chart into `images/lead/<slug>.jpg` for the homepage lead story. Needs `python server.py` running. |
-| `generate-sitemap.js` | Rebuilds `sitemap.xml`. |
+| `build-feeds.py` | Rebuilds `sitemap.xml` (real change dates, kept in `data/page-dates.json`), `news-sitemap.xml` and `feed.xml`. |
 | `article_kit.py`, `finale_charts.py` | Toolkit for writing an article (see `.claude/skills/f1wow-article/SKILL.md`). |
 | `gen-abu-dhabi-race-2026.py`, `gen-finale-stakes.py`, `gen-hadjar-pole.py` | Worked examples of the article kit; copy one to start a new article. |
 | `fix-seo-meta.py` | Correct titles, descriptions and dates of existing articles in place. |

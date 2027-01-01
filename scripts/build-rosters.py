@@ -10,6 +10,7 @@ script.js `initLiveRosters()` refreshes these from the live API, but the baked v
    when the live standings are newer than the baked numbers
 Run: python scripts/build-rosters.py"""
 import collections
+import glob
 import json
 import os
 import re
@@ -181,3 +182,20 @@ def add_stats(page, prefix, w, p, pol, with_team_line):
 
 add_stats('drivers.html', 'driver', d_w, d_p, d_pol, True)
 add_stats('teams.html', 'team', t_w, t_p, t_pol, False)
+
+# ---------------------------------------------------------------- every driver page links to all the others (readers, and Google finds the pages)
+CARD = re.compile(r'<a href="(driver-[a-z_]+\.html)" class="roster-card".*?<span class="roster-name">([^<]+)</span>', re.S)
+grid = CARD.findall(open(ROOT + 'drivers.html', encoding='utf-8').read())
+assert len(grid) >= 18, 'roster cards not found in drivers.html'
+for path in glob.glob(ROOT + 'driver-*.html'):
+    page = os.path.basename(path)
+    old = open(path, encoding='utf-8', newline='').read()
+    nl = '\r\n' if '\r\n' in old else '\n'
+    others = ', '.join(f'<a href="{h}">{n.strip()}</a>' for h, n in sorted(grid, key=lambda g: g[1].split()[-1]) if h != page)
+    block = f'<p class="profile-more">More drivers: {others}.</p>'
+    s = re.sub(r'<p class="profile-more">.*?</p>', lambda m: block, old, flags=re.S)
+    if 'class="profile-more"' not in s:
+        s, n = re.subn(r'(<div class="profile-links">.*?</div>)', lambda m: m.group(1) + nl + '            ' + block, old, count=1, flags=re.S)
+        assert n == 1, page
+    if s != old:
+        open(path, 'w', encoding='utf-8', newline='').write(s)

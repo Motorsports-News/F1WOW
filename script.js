@@ -1087,6 +1087,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 // ============================================
 function initCookieConsent() {
     const KEY = 'f1wow_consent';
+    // Own devices: open any page once with ?notrack=1 to leave them out of Analytics (?notrack=0 undoes it).
+    const own = new URLSearchParams(location.search).get('notrack');
+    if (own === '1') { localStorage.setItem('f1wow_notrack', '1'); window['ga-disable-G-HWLHEWCYP2'] = true; }
+    if (own === '0') localStorage.removeItem('f1wow_notrack');
     const grantAll = () => {
         if (typeof gtag === 'function') {
             gtag('consent', 'update', {
