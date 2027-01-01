@@ -1,0 +1,38 @@
+{"start": "2027-01-01", "days": [
+[
+ {"type": "track", "track": "Budapest", "q": "Which circuit is this?", "options": ["Barcelona", "Budapest", "Zandvoort", "Lusail"], "answer": 1,
+  "why": "The Hungaroring. Lando Norris won here in 2026 from pole position.", "src": ["Race result, Formula1.com", "https://www.formula1.com/en/results/2026/races/1291/hungary/race-result"]},
+ {"type": "odd", "q": "Three of them won a race for Ferrari. Who never did?", "options": ["Nigel Mansell", "Jean Alesi", "Giancarlo Fisichella", "Eddie Irvine"], "answer": 2,
+  "why": "Fisichella drove Ferrari's last five races of 2009 and did not score a point. His three wins came with Jordan and Renault. Mansell won three for Ferrari, Irvine four, Alesi one.", "src": ["Giancarlo Fisichella, Wikipedia", "https://en.wikipedia.org/wiki/Giancarlo_Fisichella"]},
+ {"type": "podium", "q": "Which 2026 race ended like this?", "podium": [["Antonelli", 19, "mercedes"], ["Russell", 2, "mercedes"], ["Verstappen", 5, "red_bull"]], "options": ["Belgium", "Italy", "China", "Qatar"], "answer": 1,
+  "why": "Kimi Antonelli won his home race at Monza from 19th on the grid.", "src": ["Race result, Formula1.com", "https://www.formula1.com/en/results/2026/races/1293/italy/race-result"]},
+ {"type": "order", "q": "Who won a Grand Prix first?", "hint": "Tap them in order, earliest first win to latest.", "items": [["Valtteri Bottas", "Russia 2017"], ["Daniel Ricciardo", "Canada 2014"], ["Charles Leclerc", "Belgium 2019"], ["Max Verstappen", "Spain 2016"]], "order": [1, 3, 0, 2],
+  "why": "Bottas made his debut two years before Verstappen, but won his first race a year after him.", "src": ["Grand Prix winners, Wikipedia", "https://en.wikipedia.org/wiki/List_of_Formula_One_Grand_Prix_winners"]},
+ {"type": "who", "q": "Which world champion am I?", "clues": ["I won only one race in the season I became champion.", "That win was called the Swiss Grand Prix, but it was held in France.", "I drove for Williams.", "My son won the title too, 34 years later."], "options": ["Alan Jones", "Keke Rosberg", "Graham Hill", "Jody Scheckter"], "answer": 1,
+  "why": "Keke Rosberg, champion in 1982. Only Mike Hawthorn, in 1958, also took the title with a single win.", "src": ["Keke Rosberg, Wikipedia", "https://en.wikipedia.org/wiki/Keke_Rosberg"]}
+],
+[
+ {"type": "track", "track": "Interlagos", "q": "Which circuit is this?", "options": ["Imola", "Austin", "Singapore", "Interlagos"], "answer": 3,
+  "why": "Interlagos in Brazil. In 2026 Max Verstappen started 21st here and finished second.", "src": ["Race result, Formula1.com", "https://www.formula1.com/en/results/2026/races/1299/brazil/race-result"]},
+ {"type": "odd", "q": "Three of them won a title with Williams. Who did not?", "options": ["Nelson Piquet", "Ayrton Senna", "Alain Prost", "Jacques Villeneuve"], "answer": 1,
+  "why": "All three of Senna's titles came with McLaren. Piquet won with Williams in 1987, Prost in 1993 and Villeneuve in 1997.", "src": ["World champions, Wikipedia", "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions"]},
+ {"type": "podium", "q": "Which 2026 race ended like this?", "podium": [["Russell", 1, "mercedes"], ["Verstappen", 8, "red_bull"], ["Hadjar", 4, "red_bull"]], "options": ["Austria", "Monaco", "Azerbaijan", "Australia"], "answer": 2,
+  "why": "Baku. Russell won from pole with both Red Bulls behind him.", "src": ["Race result, Formula1.com", "https://www.formula1.com/en/results/2026/races/1295/azerbaijan/race-result"]},
+ {"type": "order", "q": "Which track held a championship race first?", "hint": "Tap them in order, oldest first race to newest.", "items": [["Baku", "2016"], ["Jeddah", "2021"], ["Singapore", "2008"], ["Austin", "2012"]], "order": [2, 3, 0, 1],
+  "why": "Singapore held the first night race in 2008. Baku's first race, in 2016, was called the European Grand Prix.", "src": ["Formula One circuits, Wikipedia", "https://en.wikipedia.org/wiki/List_of_Formula_One_circuits"]},
+ {"type": "who", "q": "Which Grand Prix winner am I?", "clues": ["I won one race, at the track where I had a huge crash a year earlier.", "It was the only win for my team under its BMW name.", "A rally crash in 2011 kept me away from Formula 1 for eight years.", "I am the only Polish driver to race in Formula 1."], "options": ["Heikki Kovalainen", "Pastor Maldonado", "Robert Kubica", "Jarno Trulli"], "answer": 2,
+  "why": "Robert Kubica won the 2008 Canadian Grand Prix for BMW Sauber, a year after his crash in Montreal.", "src": ["Robert Kubica, Wikipedia", "https://en.wikipedia.org/wiki/Robert_Kubica"]}
+],
+[
+ {"type": "track", "track": "Lusail", "q": "Which circuit is this?", "options": ["Sakhir", "Lusail", "Yas Marina", "Jeddah"], "answer": 1,
+  "why": "Lusail in Qatar, won by Kimi Antonelli in 2026.", "src": ["Race result, Formula1.com", "https://www.formula1.com/en/results/2026/races/1301/qatar/race-result"]},
+ {"type": "odd", "q": "Three of them won exactly one Grand Prix. Who won more?", "options": ["Jean Alesi", "Jarno Trulli", "Pastor Maldonado", "Johnny Herbert"], "answer": 3,
+  "why": "Herbert won three: two with Benetton in 1995 and one with Stewart in 1999.", "src": ["Grand Prix winners, Wikipedia", "https://en.wikipedia.org/wiki/List_of_Formula_One_Grand_Prix_winners"]},
+ {"type": "podium", "q": "Which 2026 race ended like this?", "podium": [["Verstappen", 1, "red_bull"], ["Norris", 3, "mclaren"], ["Piastri", 17, "mclaren"]], "options": ["Las Vegas", "Singapore", "Miami", "Mexico City"], "answer": 0,
+  "why": "Las Vegas. Oscar Piastri came from 17th to take third.", "src": ["Race result, Formula1.com", "https://www.formula1.com/en/results/2026/races/1300/las-vegas/race-result"]},
+ {"type": "order", "q": "Who has the most race wins?", "hint": "Tap them in order, most wins to fewest.", "items": [["Rubens Barrichello", "11 wins"], ["Mark Webber", "9 wins"], ["Jenson Button", "15 wins"], ["David Coulthard", "13 wins"]], "order": [2, 3, 0, 1],
+  "why": "Coulthard never won a title, but he has more wins than several world champions, including Jacques Villeneuve with 11.", "src": ["Grand Prix winners, Wikipedia", "https://en.wikipedia.org/wiki/List_of_Formula_One_Grand_Prix_winners"]},
+ {"type": "who", "q": "Which world champion am I?", "clues": ["My first win came in the rain, for a team that had never won before.", "I started that race from pole, at Monza.", "That day I became the youngest winner at that time, at 21.", "I later won four titles in a row with Red Bull."], "options": ["Fernando Alonso", "Lewis Hamilton", "Max Verstappen", "Sebastian Vettel"], "answer": 3,
+  "why": "Sebastian Vettel won the 2008 Italian Grand Prix with Toro Rosso.", "src": ["2008 Italian Grand Prix, Wikipedia", "https://en.wikipedia.org/wiki/2008_Italian_Grand_Prix"]}
+]
+]}

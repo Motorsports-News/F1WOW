@@ -141,6 +141,11 @@ CHARTBOX = f'''                    <div class="hs-chartbox">
                     </div>'''
 
 BOTTOM = f'''<!-- BUILD:SEASONBOTTOM:START -->
+            <a class="quiz-strip" href="f1-quiz.html">
+                <span class="quiz-strip-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="quiz-strip-text"><b>Today's F1 quiz</b><span>Five tricky questions, new every day. Can you get all 500 points?</span></span>
+                <span class="quiz-strip-go">Play</span>
+            </a>
             <section aria-labelledby="hsTitle">
                 <div class="hs-h"><h2 id="hsTitle">The title race</h2><a href="championship.html">Full standings &amp; graph</a></div>
                 <div class="hs-title">
