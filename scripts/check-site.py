@@ -124,6 +124,16 @@ for f in [t for t in tracked if t.endswith('.html') and '/' not in t]:
     for what, needle in (('Analytics config', "gtag('config', 'G-"), ('Analytics loader', 'googletagmanager.com/gtag/js'), ('max-image-preview', 'max-image-preview:large'), ('canonical', 'rel="canonical"')):
         if needle not in page:
             errors.append(f'GOOGLE       {f} has no {what}')
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+        try:
+            data = json.loads(block)
+        except ValueError as e:
+            errors.append(f'GOOGLE       {f} has broken structured data: {e}')
+            continue
+        if '"SportsEvent"' in block:
+            errors.append(f'GOOGLE       {f} has a SportsEvent without a location (use Thing)')
+        if isinstance(data, dict) and data.get('@type') == 'NewsArticle' and not data.get('image'):
+            errors.append(f'GOOGLE       {f} has no image in its NewsArticle data')
     if re.search(r'<meta [^>\n]*content="[^"\n]*"[^ />\n]', page):
         errors.append(f'GOOGLE       {f} has a raw " inside a meta text, which cuts it short')
 

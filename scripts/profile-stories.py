@@ -133,7 +133,7 @@ TEAMS = {
   "The work is split between the United States and a British base at Silverstone. For now the cars use Ferrari engines. General Motors expects to build its own from 2030."]),
  ('The 2026 season', [
   "Cadillac chose experience over youth: <a href=\"driver-perez.html\">Sergio Pérez</a> and <a href=\"driver-bottas.html\">Valtteri Bottas</a> had 16 Grand Prix wins between them. Even so, it was the only team that did not score a point.",
-  "Reliability was part of the problem, with 17 retirements across the two cars. There was a change at the top too: Marcin Budkowski replaced Graeme Lowdon as team principal in August. Both drivers are under contract for 2027."])],
+  "Reliability was part of the problem, with 17 retirements across the two cars. There was a change at the top too: <a href=\"budkowski-cadillac-team-principal-2026.html\">Marcin Budkowski replaced Graeme Lowdon</a> as team principal in August. Both drivers are under contract for 2027."])],
 'aston_martin': [
  ('From Jordan to Aston Martin', [
   "The Silverstone team began life as Jordan in 1991 and raced as Midland, Spyker, Force India and Racing Point before Lawrence Stroll gave it the Aston Martin name in 2021. The car maker itself had tried Formula 1 once before, in 1959 and 1960, without scoring.",
@@ -182,7 +182,7 @@ TEAMS = {
   "The wait since then is long. The last drivers' title was Kimi Räikkönen's in 2007, and the last constructors' title came in 2008. Ferrari also supplies engines to Haas and Cadillac."]),
  ('The 2026 season', [
   "Ferrari finished second with 545 points and scored in every race. It won twice: <a href=\"driver-hamilton.html\">Lewis Hamilton</a> in Barcelona and <a href=\"driver-leclerc.html\">Charles Leclerc</a> at Silverstone.",
-  "The two drivers were close all year, 283 points for Hamilton and 262 for Leclerc. But the team scored more in the first 11 Grands Prix than in the 12 that followed, and it ended 191 points behind Mercedes. Both drivers stay for 2027."])],
+  "The two drivers were close all year, 283 points for Hamilton and 262 for Leclerc, who still has <a href=\"leclerc-20-pole-club-only-non-champion.html\">more poles than any other driver without a title</a>. But the team scored more in the first 11 Grands Prix than in the 12 that followed, and it ended 191 points behind Mercedes. Both drivers stay for 2027."])],
 'red_bull': [
  ('From drinks company to champions', [
   "Red Bull bought the Jaguar team at the end of 2004 and first raced in 2005. With Sebastian Vettel it won both titles four years in a row, from 2010 to 2013. With <a href=\"driver-max_verstappen.html\">Max Verstappen</a> it added four drivers' titles from 2021 to 2024, and two more constructors' titles.",
@@ -202,7 +202,7 @@ HUBS = {
  ('How a race weekend works', [
   "A normal weekend has three practice sessions, two on the first day and one on the second. Teams use them to set up the car and learn how the tyres behave. Qualifying follows on the second day and decides the starting order. The slowest cars drop out in two steps, and the last ten fight for pole position. The Grand Prix is on the third day.",
   "A Sprint weekend has only one practice session. The first day also has qualifying for the Sprint. The second day has the Sprint itself, a race of about 100 km, and then qualifying for the Grand Prix.",
-  "In 2027 a Grand Prix runs for just over 290 km, down from 305 km in 2026. Monaco is shorter, at about 260 km. See every date in our <a href=\"calendar.html\">calendar</a>, or find out <a href=\"how-to-watch-f1.html\">how to watch</a> in your country."])],
+  "In 2027 a Grand Prix runs for just over 290 km, down from 305 km in 2026. Monaco is shorter, at about 260 km. See every date in our <a href=\"calendar.html\">calendar</a>, or find out <a href=\"how-to-watch-f1.html\">how to watch</a> in your country. Fans in India have <a href=\"how-to-watch-f1-india.html\">their own guide</a>."])],
 'teams': [
  ('Who builds what', [
   "Every Formula 1 team must design its own car and enters two of them. The engine can be bought from someone else. In 2026 there were five engine makers for 11 teams. Mercedes supplied its own team, McLaren, Williams and Alpine. Ferrari supplied itself, Haas and Cadillac. Red Bull's engine, developed with Ford, powered both Red Bull and Racing Bulls. Honda worked only with Aston Martin, and Audi built its own.",

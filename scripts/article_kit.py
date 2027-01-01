@@ -52,7 +52,7 @@ class Article:
         s = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{date}"', s, count=1)
         s = re.sub(r'(<meta property="article:published_time" content=")[^"]*', lambda m: m.group(1) + date, s, count=1)
         s = re.sub(r'(<meta property="article:tag" content=")[^"]*', lambda m: m.group(1) + html.escape(tag, quote=True), s, count=1)
-        s = re.sub(r'("@type": "SportsEvent", "name": )"[^"]*"', lambda m: m.group(1) + json.dumps(event), s, count=1)
+        s = re.sub(r'("about":\s*\[?\s*\{\s*"@type": "Thing",\s*"name": )"[^"]*"', lambda m: m.group(1) + json.dumps(event), s, count=1)
         s = re.sub(r'("position": 2, "name": )"[^"]*"', lambda m: m.group(1) + json.dumps(crumb), s, count=1)
         s = re.sub(r'(<nav class="breadcrumb".*?<span aria-current="page">)[^<]*', lambda m: m.group(1) + crumb, s, count=1, flags=re.S)
         self.s = s
