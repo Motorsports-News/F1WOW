@@ -45,12 +45,22 @@ Supersedes `.claude/skills/article.md`, `f1wow-article-guide.md`, `f1wow-article
    "needs X points" sentence; two were wrong on first draft (2026-12-06).
 5. Save a research note: `scripts/scratch-<topic>-research.md` (facts + source URLs). Untracked.
 
+6. **Rules / regulation stories: originals only.** Numbers come from the FIA rulebook PDFs (index: https://www.fia.com/regulation/category/110)
+   or Formula1.com; media only as a cross-check. Compare the old and the new issue article by article.
+   - PDF text extraction loses strikethrough: "3000MJ/h 3150MJ/h" is old then new. Render the page and look before trusting a value.
+   - Read the "approved changes for future years" appendices too (2027: C7 and B5). They showed that 290 km is for 2027 only.
+   - If a figure is not public (2027 speed fade = FIA-F1-DOC-111), say so in the article. Never draw or guess it.
+
 ## 2. Writing rules
 - One angle, in the H1 and standfirst. Intro = dateline (`ABU DHABI, December 5 —`) + the whole story in 3 sentences.
 - H2s: plain words, **no emoji, no icons**. Category in the hero is plain red text (CSS handles it).
 - Numbers carry the story. Data exact; colour verified or attributed; never invent quotes.
 - 3–6 internal links in prose (championship.html, race-hub.html, driver-*.html, earlier related articles).
 - Explain jargon for newcomers in one clause (e.g. countback, ATR, CFD).
+- Open with one concrete number a fan can feel ("11 seconds of battery, now 15"), then explain why.
+- Label our own sums "our calculation" and say what they leave out.
+- Scope every claim: race, Sprint or qualifying; normal lap or any lap; "up to" for an allowance; this year only or for good.
+- No "every change" / "all" unless the list is complete. An aim or an inference is not a fact: write "the aim is", or attribute it.
 - Before writing "X needs Y", work the tie-break both ways.
 
 ## 3. Build the page — `scripts/article_kit.py`
@@ -83,6 +93,16 @@ Components (all static, readable without JS, role=img + aria-label):
 | `butterfly(rows)` | two opposing measures per position (prize money vs wind tunnel) |
 | `lights_out(utc, label, fallback, grid_line)` + `COUNTDOWN_JS` | countdown to the next session |
 
+**Explainer pattern (owner approved 2027-01-01: "article is good").** Reference: `scripts/gen-rules-2027.py`. Order that worked:
+hook number -> labelled car diagram with a season switch -> stacked split bars -> one press-to-run comparison in real time -> line chart of
+the rule -> lap strip -> one table with a link to the official document per row -> what stays the same -> what comes next.
+- Every interactive shows its full answer without JS and without a click. Motion starts only when the reader presses a button.
+- Diagrams are our own SVG, marked "simplified, not to scale". Parts carry numbers that match the cards below.
+- Keep facts in `data/<topic>-facts.json` with source URLs, and write `scripts/verify-<topic>.py` that checks the facts against the originals
+  AND flags any number with a unit in the finished article that is not on the allowed list.
+- `K.section()` wraps only blocks that do not start with `<`: put `<p>` around a paragraph that starts with a tag.
+- The shared article CSS recolours `strong`: inside coloured bars set the text colour with `.article-section .x strong`, then check contrast.
+
 Kit guardrails on `write()`: emoji in headings, markdown `**`, missing slug in head → assertion error.
 Older one-off generators (`gen-hadjar-pole.py`, `gen-finale-stakes.py` + `finale_charts.py`) remain as references.
 
@@ -100,6 +120,10 @@ visualAlt (real description of that chart)`. The generator picks lists/tables ba
 4. Screenshot desktop 1366 + mobile 390 (`node scripts/scratch-shot-one.js <page> <out.png> <w> <h> [full]`), look
    at every chart, and run an overflow check (no label outside the viewport on 390). Fix before showing the owner.
 4b. `npm run check` (broken links/images, cache-bust versions, sitemap, stats) must print 0 errors.
+4c. **Independent fact-check, every article:** a second, read-only agent that gets the page and the primary sources but NOT the generator,
+   facts file or verifier. Ask for wrong numbers and for overclaims. On 2027-01-01 all numbers passed and 10 sentences still needed fixing.
+   Confirm its key findings in the source yourself, fix, then re-run verifier, publish, check and screenshots.
+4d. If the story changes an older article, correct that article in the same batch with a dated "Updated" note (pre-season guide, 2027-01-01).
 5. Give the owner: local article URL + homepage URL + a short list of what's in it + anything derived/unverified.
 6. On "push": `git add -u` + the new files explicitly (`<slug>.html`, `og-<slug>.jpg`, `images/lead/<slug>.jpg`,
    generator) — never scratch files, PRODUCTION_AUDIT, CLAUDE.md. Commit with the attribution trailer, push,
@@ -148,6 +172,8 @@ visualAlt (real description of that chart)`. The generator picks lists/tables ba
 - Homepage lead without a visual renders as a narrow text column — always provide one.
 
 ## Changelog
+- 2027-01-01 - F1 2027 engine rules explainer: originals-only research, PDF strikethrough trap, explainer pattern, facts + verifier files,
+  mandatory independent fact-check, scoped wording rules. Owner: keep updating this skill as article style and content improve.
 - 2026-12-18 — Season review (scripts/gen-season-review-2026.py): ALL numbers derived from data/api/2026 with asserts against official standings,
   title-clinch round computed (strict lead > points left incl. sprints). New #winStrip CSS tile chart. Trap: an apostrophe in a Python
   single-quoted excerpt broke the generator; the excerpt wrongly said 'one point short of McLaren' (Red Bull finished AHEAD) - re-read every

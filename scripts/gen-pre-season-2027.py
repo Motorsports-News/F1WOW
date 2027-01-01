@@ -55,7 +55,7 @@ TL_CSS = '''
 
 timeline = f'''                    <ol class="tl" id="keyDates" aria-label="Key dates before the 2027 season">
                         <li style="--dot:#27F4D2"><span class="d">{fmt(williams)}</span><span class="t">Williams FW50 launch</span><span class="s">Confirmed by Williams (per PlanetF1)</span></li>
-                        <li style="--dot:#E8002D"><span class="d">{fmt(ferrari)}</span><span class="t">Ferrari SF-27 launch, Maranello</span><span class="s">Reported by PlanetF1; Ferrari&rsquo;s own event</span></li>
+                        <li style="--dot:#E8002D"><span class="d">{fmt(ferrari)}</span><span class="t">Ferrari SF-27 launch, Maranello</span><span class="s">Confirmed by Ferrari&rsquo;s CEO; their own event</span></li>
                         <li style="--dot:#FF8700"><span class="d">{fmt(milan)}</span><span class="t">F1 season launch, Milan</span><span class="s">Expected: all teams, Unipol Dome</span></li>
                         <li style="--dot:#5B8FE0"><span class="d">{test_start.day}&ndash;{test_end.day} Feb</span><span class="t">Pre-season test, Bahrain</span><span class="s">The only test: four days at Sakhir</span></li>
                         <li style="--dot:#E10600"><span class="d">{opener_start.day}&ndash;{opener_race.day} Mar</span><span class="t">Bahrain Grand Prix</span><span class="s">Round 1, with a Sprint</span></li>
@@ -66,7 +66,8 @@ table = '''                    <div class="table-wrap"><table class="keytab">
                         <thead><tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Status</th></tr></thead>
                         <tbody>
                             <tr><td>Mon 8 Feb</td><td>Williams FW50 launch</td><td class="st">Confirmed by Williams (PlanetF1)</td></tr>
-                            <tr><td>Wed 17 Feb</td><td>Ferrari SF-27 launch at Maranello, Ferrari&rsquo;s own event</td><td class="st">Reported (PlanetF1, quoting Ferrari&rsquo;s Benedetto Vigna)</td></tr>
+                            <tr><td>Wed 17 Feb</td><td>Ferrari SF-27 launch at Maranello, Ferrari&rsquo;s own event</td><td class="st">Confirmed by Ferrari CEO Benedetto Vigna (RacingNews365)</td></tr>
+                            <tr><td>Wed 17 Feb</td><td>Alpine A527 launch, Milan</td><td class="st">Reported (GPblog)</td></tr>
                             <tr><td>Thu 18 Feb</td><td>F1 season launch in Milan, Unipol Dome; events across the city 18&ndash;20 Feb</td><td class="st">Expected, all teams to show their 2027 liveries</td></tr>
                             <tr><td>Wed 24 &ndash; Sat 27 Feb</td><td>Pre-season test, Bahrain International Circuit</td><td class="st">Scheduled; daily session times not announced</td></tr>
                             <tr><td>Fri 12 &ndash; Sun 14 Mar</td><td>Bahrain Grand Prix, round 1</td><td class="st">On the approved 2027 calendar</td></tr>
@@ -91,7 +92,7 @@ a.accent('#E10600').css(K.CHART_CSS + TL_CSS)
 
 body = (
     K.hero('Guide', '2026-12-20', 'December 20, 2026', 'F1 2027 Pre-Season Guide: Launches, Testing and the Opener',
-           'Every date between now and the first Grand Prix: the car launches, the one Bahrain test, and the opener on March 12. What is confirmed, and what is only reported.', 5)
+           'Every date between now and the first Grand Prix: the car launches, the one Bahrain test, and the opener on March 12. What is confirmed, and what is only reported. Updated January 1.', 5)
     + K.intro('December 20',
               f'The 2027 season starts with a very short build-up. Williams show their FW50 on {fmt(williams)}, Ferrari follow with the SF-27 on {fmt(ferrari)}, and Formula 1 stages a launch event in Milan on {fmt(milan)}. '
               f'Then comes one pre-season test, four days in Bahrain from {fmt(test_start)} to {fmt(test_end)}, and the Bahrain Grand Prix opens the championship on March {opener_start.day}&ndash;{opener_race.day}. '
@@ -99,15 +100,15 @@ body = (
     + K.stat_slate('Pre-season testing', '4 days', 'one test, at Bahrain International Circuit, before round 1',
                    [('Launches', f'{fmt(williams)[4:]} &ndash; {fmt(milan)[4:]}'), ('Test', f'{test_start.day}&ndash;{test_end.day} Feb'), ('Opener', f'{opener_start.day}&ndash;{opener_race.day} Mar')])
     + K.section('The key dates', timeline, table,
-                K.note('Only Williams has confirmed its own date. The Ferrari date and the Milan event come from PlanetF1&rsquo;s report of 17 December; the other nine teams have not announced launch dates.'))
+                K.note('Updated January 1, 2027. An earlier version said only Williams had confirmed a date. Ferrari had confirmed February 17 as well, and Alpine&rsquo;s date has been reported since. The other eight teams have no confirmed car launch date yet.'))
     + K.section('Car launches and the Milan show',
-                f'Williams are first: the FW50 is unveiled on {fmt(williams)}, the only team date confirmed by the team itself. Ferrari have said their car is the SF-27 and will be shown on {fmt(ferrari)}, '
+                f'Williams are first: the FW50 is unveiled on {fmt(williams)}, a date the team has confirmed itself. Ferrari have said their car is the SF-27 and will be shown on {fmt(ferrari)}, '
                 'at an event of their own in Maranello. PlanetF1 quotes Ferrari&rsquo;s Benedetto Vigna as saying the Milan event is organised by Formula 1 while Ferrari hold their own show a day earlier.',
                 f'The next day, {fmt(milan)}, is the Formula 1 launch in Milan, a live show at the Unipol Dome with events across the city from 18 to 20 February. All teams are expected to show their 2027 liveries there. '
-                'Alpine, Aston Martin, Audi, Cadillac, Haas, McLaren, Mercedes, Racing Bulls and Red Bull have not published their own launch dates yet, and some may simply unveil in Milan.')
+                'Alpine are reported to be showing the A527 in Milan on 17 February. Aston Martin, Audi, Cadillac, Haas, McLaren, Mercedes, Racing Bulls and Red Bull have no confirmed car launch date yet, and some may simply unveil at the show.')
     + K.section('The Bahrain test',
                 f'Teams get one test: {test_len} days, {fmt(test_start)} to {fmt(test_end)}, at the Bahrain International Circuit in Sakhir. That is a day longer than the three-day tests of previous years, '
-                'a change that reports link to the complexity of the new regulations and a short winter break. It is also a much smaller programme than in 2026, when teams had a private five-day shakedown in Barcelona at the end of January '
+                'and the 2027 FIA rulebook allows no other group test before the season. It is also a much smaller programme than in 2026, when teams had a private five-day test in Barcelona in January, with each team allowed to run on three of the days, '
                 'and then two three-day tests in Bahrain.',
                 'The daily session times have not been announced. GPFans expects roughly 7am to 4pm, based on previous Bahrain tests, but that is not confirmed and no time zone is given. '
                 'None of the sources we read mention changes to tyre allocation or running limits.',
@@ -124,7 +125,7 @@ body = (
                 'Saudi Arabia follows on March 19&ndash;21. The Middle East rounds depend on the regional situation, so dates there can still change; our '
                 '<a href="calendar.html">2027 calendar page</a> shows all 24 rounds and lets you add any weekend to your own calendar. '
                 'Session times for the race weekends are not published yet, so our <a href="how-to-watch-f1.html">how to watch guide</a> and the Race Hub will be updated as they arrive. '
-                'For how the 2026 title was decided, read the <a href="f1-2026-season-review-antonelli-title-in-numbers.html">season review</a>.')
+                'The cars change too: see our <a href="f1-2027-engine-rules-explained.html">2027 engine rules explainer</a>. For how the 2026 title was decided, read the <a href="f1-2026-season-review-antonelli-title-in-numbers.html">season review</a>.')
     + K.end_content())
 
 a.body(body)
