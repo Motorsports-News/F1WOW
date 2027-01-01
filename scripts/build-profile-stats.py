@@ -1,6 +1,6 @@
 """build-profile-stats.py — career tiles + season table on every driver-*.html, from verified data.
 
-Career totals = data/compare-2026.json (verified reference + races since, see build-compare-data.py).
+Career totals = data/compare-<season>.json (verified reference + races since, see build-compare-data.py).
 Season rows  = Jolpica results per driver, starts exclude DNS/withdrawn. Each table must add up to the
 verified career totals (wins, podiums; starts within the known Jolpica DNS errors, listed below) or the
 script stops without writing. Run after `npm run compare-data`.
@@ -16,10 +16,10 @@ import time
 import urllib.request
 
 sys.stdout.reconfigure(encoding='utf-8')
-ROOT = 'E:/Insta/'
+from season import COMPARE, OFFLINE, RESULTS_YEAR, ROOT, mrdata, season_complete  # noqa: E402
 B = 'https://api.jolpi.ca/ergast/f1'
 CACHE = ROOT + 'scripts/scratch-compare-cache/'
-D = json.load(open(ROOT + 'data/compare-2026.json', encoding='utf-8'))
+D = json.load(open(COMPARE, encoding='utf-8'))
 NOT_STARTED = ('Did not start', 'Withdrew', 'Did not qualify', 'Did not prequalify', 'Injury')
 # Races Jolpica marks as a start that official records count as a non-start (verified one by one).
 # Each confirmed against the driver's Wikipedia results table / race report (2026-12-12): entries - starts adds up.
@@ -36,7 +36,7 @@ TEAM = {'RB F1 Team': 'Racing Bulls', 'Alpine F1 Team': 'Alpine', 'Haas F1 Team'
 def get(path):
     url = f'{B}/{path}'
     key = CACHE + hashlib.md5(url.encode()).hexdigest() + '.json'
-    if os.path.exists(key) and time.time() - os.path.getmtime(key) < 6 * 3600:
+    if os.path.exists(key) and (OFFLINE or time.time() - os.path.getmtime(key) < 6 * 3600):
         return json.load(open(key, encoding='utf-8'))
     for i in range(5):
         try:
@@ -57,7 +57,14 @@ def all_results(did):
         out += m['RaceTable']['Races']
         off += 100
         if off >= int(m['total']):
-            return out
+            break
+    # the season in progress comes from our own snapshot, so the table and the page's season log can never disagree
+    out = [r for r in out if int(r['season']) != RESULTS_YEAR]
+    for r in mrdata(RESULTS_YEAR, 'results')['RaceTable']['Races']:
+        mine = [e for e in r['Results'] if e['Driver']['driverId'] == did]
+        if mine:
+            out.append({**r, 'season': str(RESULTS_YEAR), 'Results': mine})
+    return out
 
 
 def seasons(did):
@@ -89,6 +96,7 @@ def age(dob):
 problems = []
 written = 0
 last = D['lastRound']
+when = f'the {RESULTS_YEAR} season finale (round {last})' if season_complete(RESULTS_YEAR) else f'round {last} of the {RESULTS_YEAR} season'
 for did, d in D['drivers'].items():
     page = f'{ROOT}driver-{did}.html'
     if not os.path.exists(page):
@@ -111,7 +119,7 @@ for did, d in D['drivers'].items():
             </div>'''
     rows = '\n'.join(f'''                <tr{' class="hl"' if yr == D['season'] else ''}><td class="g">{yr}</td><td>{' / '.join(s['teams'])}</td><td>{s['starts']}</td><td class="hs">{s['wins']}</td><td>{s['podiums']}</td><td>{'P' + str(s['best']) if s['best'] else '&ndash;'}</td></tr>'''
                      for yr, s in sorted(ss.items(), reverse=True))
-    note = (f'<p class="cst-note">Career totals after the {D["season"]} season finale (round {last}), checked against the official '
+    note = (f'<p class="cst-note">Career totals after {when}, checked against the official '
             f'Formula 1 statistics. Poles are Grand Prix poles only (no sprint poles); a pole lost to a grid penalty goes to '
             f'the driver who started first. Starts exclude races a driver entered but did not start.</p>')
     s = open(page, encoding='utf-8').read()

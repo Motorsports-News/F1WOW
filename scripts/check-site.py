@@ -4,7 +4,7 @@ Checks, on the files git would publish (tracked files; GitHub Pages serves the r
   1. every local link/src/srcset/CSS url()/data fetch in HTML, CSS and JS points to a file that exists
   2. ?v= cache-bust versions of styles.css / script.js / js/* are identical across all pages
   3. sitemap.xml: every <loc> is a real file, and every indexable page is listed
-  4. data/compare-2026.json still passes scripts/verify-compare-data.py
+  4. data/compare-<season>.json still passes scripts/verify-compare-data.py
 Exit code 1 on any error. Warnings (non-blocking) are printed separately.
 Use --baseline FILE to save the findings, --against FILE to fail only on NEW problems."""
 import json
@@ -15,7 +15,7 @@ import sys
 import urllib.parse
 
 sys.stdout.reconfigure(encoding='utf-8')
-ROOT = 'E:/Insta/'
+from season import ROOT  # noqa: E402
 SITE = 'https://f1wownews.com'
 tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode('utf-8').split('\0')
 tracked = [t for t in tracked if t]

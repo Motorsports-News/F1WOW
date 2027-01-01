@@ -6,7 +6,7 @@ import re
 import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
-ROOT = 'E:/Insta/'
+from season import ROOT  # noqa: E402
 # (round, grand prix, circuit, city, weekend label, race date ISO, sprint)
 RACES = [
     (1, 'Bahrain', 'Bahrain International Circuit', 'Sakhir', 'Mar 12–14', '2027-03-14', True),

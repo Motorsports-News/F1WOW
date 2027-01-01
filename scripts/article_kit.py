@@ -22,7 +22,7 @@ import html
 import json
 import re
 
-ROOT = 'E:/Insta/'
+from season import ROOT  # noqa: E402
 SHELL_DATA = 'hadjar-maiden-pole-abu-dhabi-gp-2026.html'   # has pole-slate, career strip, gap table, bar list CSS
 SITE = 'https://f1wownews.com/'
 

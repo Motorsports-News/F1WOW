@@ -1,4 +1,4 @@
-"""build-season-logs.py — the "2026 Season Log" table on every driver-*.html, from the official results
+"""build-season-logs.py — the season log table on every driver-*.html, from the official results
 mirror (data/api, built by build-api-snapshot.py). Retirements follow the race status, so a classified
 retirement reads "Retired (classified P16)". Points = Grand Prix + sprint. Run after `npm run compare-data`."""
 import collections
@@ -8,10 +8,10 @@ import re
 import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
-ROOT = 'E:/Insta/'
-races = json.load(open(ROOT + 'data/api/2026/results.json', encoding='utf-8'))['MRData']['RaceTable']['Races']
-sprints = json.load(open(ROOT + 'data/api/2026/sprint.json', encoding='utf-8'))['MRData']['RaceTable']['Races']
-stand = json.load(open(ROOT + 'data/api/2026/driverstandings.json', encoding='utf-8'))['MRData']['StandingsTable']['StandingsLists'][0]['DriverStandings']
+from season import RESULTS_YEAR as YEAR, ROOT  # noqa: E402
+races = json.load(open(f'{ROOT}data/api/{YEAR}/results.json', encoding='utf-8'))['MRData']['RaceTable']['Races']
+sprints = json.load(open(f'{ROOT}data/api/{YEAR}/sprint.json', encoding='utf-8'))['MRData']['RaceTable']['Races']
+stand = json.load(open(f'{ROOT}data/api/{YEAR}/driverstandings.json', encoding='utf-8'))['MRData']['StandingsTable']['StandingsLists'][0]['DriverStandings']
 last_round = max(int(r['round']) for r in races)
 OFFICIAL = {x['Driver']['driverId']: float(x['points']) for x in stand}
 FINISHED = re.compile(r'^(Finished|Lapped|\+\d+ Laps?)$')
@@ -20,6 +20,12 @@ spr = collections.defaultdict(float)
 for r in sprints:
     for e in r['SprintResults']:
         spr[(int(r['round']), e['Driver']['driverId'])] += float(e['points'])
+
+
+def label_year(text):
+    """Season in the log heading and the table label of a profile page."""
+    text = re.sub(r'(<h2 class="profile-subhead"><span data-log-season>)\d{4}', rf'\g<1>{YEAR}', text)
+    return re.sub(r'\d{4}( season (?:results|points log)">)', rf'{YEAR}\1', text)
 
 
 def is_finish(e):
@@ -86,7 +92,7 @@ def put_chart(page_text, table_label, svg, caption, through):
     return pat.sub(lambda m: fig + m.group(1), page_text, count=1)
 
 
-cstand = json.load(open(ROOT + 'data/api/2026/constructorstandings.json', encoding='utf-8'))['MRData']['StandingsTable']['StandingsLists'][0]['ConstructorStandings']
+cstand = json.load(open(f'{ROOT}data/api/{YEAR}/constructorstandings.json', encoding='utf-8'))['MRData']['StandingsTable']['StandingsLists'][0]['ConstructorStandings']
 COFFICIAL = {x['Constructor']['constructorId']: float(x['points']) for x in cstand}
 nt = 0
 for page in sorted(glob.glob(ROOT + 'team-*.html')):
@@ -105,9 +111,11 @@ for page in sorted(glob.glob(ROOT + 'team-*.html')):
         fin = [int(x['positionText']) for x in cars if is_finish(x)]
         best = 'P%d' % min(fin) if fin else ('DNS' if all(x['status'] in ('Did not start', 'Withdrew') for x in cars) else 'DNF')
         rows.append(f'<tr class="standings-row"><td>{r["round"]}</td><td>{LOC(r)}</td><td>{best}</td><td>{pts:g}</td></tr>')
+    if not rows:      # not racing this season: the page keeps its last log
+        continue
     if abs(total - COFFICIAL.get(tid, 0)) > 0.01:
         raise SystemExit(f'{tid}: team log adds up to {total:g}, official {COFFICIAL.get(tid)} - not written')
-    s = s.replace(m.group(0), m.group(1) + '\n'.join(rows) + m.group(2), 1)
+    s = label_year(s.replace(m.group(0), m.group(1) + '\n'.join(rows) + m.group(2), 1))
     # chart: one stacked bar per round, one segment per driver who raced for the team (team colour, lighter shades for further drivers)
     order, rr = [], []
     for r in races:
@@ -127,7 +135,7 @@ for page in sorted(glob.glob(ROOT + 'team-*.html')):
         tip = f"R{r['round']} {LOC(r)}: " + ' + '.join(f"{surname[x['Driver']['driverId']]} {st[0]:g}" for x, st in zip(cars, stack)) + f" = {sum(p for p, _ in stack):g}"
         rr.append((r['round'], LOC(r), tip, stack))
     legend = ' &middot; '.join(f'<i style="display:inline-block;width:10px;height:10px;background:{shade[d]};margin:0 6px 0 1px"></i>{surname[d]}' for d in order)
-    s = put_chart(s, 'season points log', bars_svg(rr, f'Points scored by {tid.replace("_", " ")} in each round of 2026'),
+    s = put_chart(s, 'season points log', bars_svg(rr, f'Points scored by {tid.replace("_", " ")} in each round of {YEAR}'),
                   f'Team points per round (sprint points included), by driver: {legend}. Hover a bar for the split.', last_round)
     open(page, 'w', encoding='utf-8', newline='').write(s)
     nt += 1
@@ -139,7 +147,7 @@ n = 0
 for page in sorted(glob.glob(ROOT + 'driver-*.html')):
     did = page.split('driver-', 1)[1][:-5]
     s = open(page, encoding='utf-8').read()
-    m = re.search(r'(2026 season results">.*?<tbody>\n).*?(\n\s*</tbody>)', s, flags=re.S)
+    m = re.search(r'(\d{4} season results">.*?<tbody>\n).*?(\n\s*</tbody>)', s, flags=re.S)
     if not m:
         continue
     rows, total = [], 0.0
@@ -150,9 +158,11 @@ for page in sorted(glob.glob(ROOT + 'driver-*.html')):
         pts = float(e['points']) + spr[(int(r['round']), did)]
         total += pts
         rows.append(f'<tr class="standings-row"><td>{r["round"]}</td><td>{LOC(r)}</td><td>{cell(e)}</td><td>{pts:g}</td></tr>')
+    if not rows:
+        continue
     if abs(total - OFFICIAL.get(did, 0)) > 0.01:
         raise SystemExit(f'{did}: season log adds up to {total:g}, official standings say {OFFICIAL.get(did)} — not written')
-    s = s.replace(m.group(0), m.group(1) + '\n'.join(rows) + m.group(2), 1)
+    s = label_year(s.replace(m.group(0), m.group(1) + '\n'.join(rows) + m.group(2), 1))
     rr = []
     for r in races:
         e = next((x for x in r['Results'] if x['Driver']['driverId'] == did), None)
@@ -161,7 +171,7 @@ for page in sorted(glob.glob(ROOT + 'driver-*.html')):
         pts = float(e['points']) + spr[(int(r['round']), did)]
         label = re.sub(r'<[^>]+>', '', cell(e))
         rr.append((r['round'], LOC(r), f"R{r['round']} {LOC(r)}: {label}, {pts:g} pts", [(pts, TEAMCOL.get(e['Constructor']['constructorId'], '#8a8a95'))]))
-    s = put_chart(s, '2026 season results', bars_svg(rr, 'Points scored in each round of 2026'),
+    s = put_chart(s, f'{YEAR} season results', bars_svg(rr, f'Points scored in each round of {YEAR}'),
                   'Points scored per round, sprint points included. Hover a bar for the result.', last_round)
     open(page, 'w', encoding='utf-8', newline='').write(s)
     n += 1

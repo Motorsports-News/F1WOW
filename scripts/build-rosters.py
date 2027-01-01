@@ -3,7 +3,7 @@
 script.js `initLiveRosters()` refreshes these from the live API, but the baked values are what visitors see if the API is down
 (and what search engines read), so they must be right. Data = data/api (official results, run `npm run compare-data` first).
  - drivers.html / teams.html: points + position + order of the existing cards
- - team-*.html "2026 Driver Line-up": every driver who raced for the team (mid-season swaps included), with this team's points
+ - team-*.html "<season> Driver Line-up": every driver who raced for the team (mid-season swaps included), with this team's points
    A card is a link (and live-refreshed with season totals) only if the driver raced for this team ALL season; a driver who moved
    or was a stand-in gets a plain card with the points he scored for THIS team and his rounds, e.g. "Liam Lawson (R12-R14)".
  - drivers.html / teams.html: a muted "10 wins · 18 podiums · 7 poles" line (zeros omitted), tagged data-round so the page can hide it
@@ -16,8 +16,8 @@ import re
 import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
-ROOT = 'E:/Insta/'
-API = ROOT + 'data/api/2026/'
+from season import RESULTS_YEAR as YEAR, ROOT  # noqa: E402
+API = f'{ROOT}data/api/{YEAR}/'
 races = json.load(open(API + 'results.json', encoding='utf-8'))['MRData']['RaceTable']['Races']
 sprints = json.load(open(API + 'sprint.json', encoding='utf-8'))['MRData']['RaceTable']['Races']
 dst = json.load(open(API + 'driverstandings.json', encoding='utf-8'))['MRData']['StandingsTable']['StandingsLists'][0]['DriverStandings']
@@ -71,8 +71,9 @@ for page in sorted(f for f in os.listdir(ROOT) if re.fullmatch(r'team-[a-z_]+\.h
         cards.append(f'                    <a href="driver-{d}.html" class="lineup-card">{inner}</a>' if (full_season_here and page_exists(d))
                      else f'                    <div class="lineup-card">{inner}</div>')
     new = '\n'.join(cards)
-    if m.group(2) != new:
-        s = s[:m.start(2)] + new + s[m.end(2):]
+    t = re.sub(r'(<h2 class="profile-subhead">)\d{4}( Driver Line-up</h2>)', rf'\g<1>{YEAR}\2', s[:m.start(2)] + new + s[m.end(2):])
+    if t != s:
+        s = t
         open(ROOT + page, 'w', encoding='utf-8', newline='').write(s)
         changed += 1
     print(f'  {tid:13} ' + ' | '.join(f"{tm[tid][d]['name'].split()[-1]} {pts_text(tm[tid][d]['pts'])}" for d in ordered))
@@ -83,6 +84,15 @@ dpos = {x['Driver']['driverId']: (int(x['position']), x['points']) for x in dst}
 tpos = {x['Constructor']['constructorId']: (int(x['position']), x['points']) for x in cst}
 
 
+TEAMS = dict(re.findall(r'href="team-([a-z_]+)\.html" class="roster-card" style="--team:(#[0-9A-Fa-f]{6})"', open(ROOT + 'teams.html', encoding='utf-8').read()))
+SHORT = {'RB F1 Team': 'RB F1 Team', 'Cadillac F1 Team': 'Cadillac F1 Team'}
+NOW = {}   # driver -> (number, team name, team colour) at the latest race
+for r in races:
+    for e in r['Results']:
+        t = e['Constructor']
+        NOW[e['Driver']['driverId']] = (e['number'], SHORT.get(t['name'], t['name']), TEAMS.get(t['constructorId'], '#8a8a95'))
+
+
 def refresh(page, prefix, table):
     s = open(ROOT + page, encoding='utf-8').read()
     pat = re.compile(r'<a href="' + prefix + r'-([a-z_]+)\.html" class="roster-card".*?</a>', re.S)
@@ -91,9 +101,17 @@ def refresh(page, prefix, table):
     fixed = []
     for b in blocks:
         ident = b.group(1)
-        assert ident in table, (page, ident)
+        if ident not in table:          # not racing this season: no card (the profile page stays online)
+            print(f'  {page}: {ident} is not in the {YEAR} standings, card removed')
+            fixed.append((999, ''))
+            continue
         pos, pts = table[ident]
         t = b.group(0)
+        if prefix == 'driver':          # number, team and colour follow the driver's latest race
+            num, tname, colour = NOW[ident]
+            t = re.sub(r'(style="--team:)#[0-9A-Fa-f]{6}', rf'\g<1>{colour}', t, count=1)
+            t = re.sub(r'(<span class="roster-num">)\d+', rf'\g<1>{num}', t, count=1)
+            t = re.sub(r'(<span class="roster-team">)[^<]*', lambda z: z.group(1) + tname, t, count=1)
         t = re.sub(r'(<span class="roster-pos">)\d+(</span>)', rf'\g<1>{pos}\2', t, count=1)
         t = re.sub(r'(<span class="roster-pts">)[\d.]+(<small>)', rf'\g<1>{float(pts):g}\2', t, count=1)
         fixed.append((pos, t))
@@ -105,6 +123,9 @@ def refresh(page, prefix, table):
     new_s = ''.join(out)
     if new_s != s:
         open(ROOT + page, 'w', encoding='utf-8', newline='').write(new_s)
+    for ident in table:
+        if f'href="{prefix}-{ident}.html" class="roster-card"' not in new_s:
+            print(f'  TODO {page}: no card for {ident} (racing in {YEAR}); needs a profile page')
     print(f'{page}: {len(blocks)} cards, top 3 now: ' + ', '.join(re.findall(r'roster-name">([^<]+)<', new_s)[:3]))
 
 
@@ -143,7 +164,7 @@ def add_stats(page, prefix, w, p, pol, with_team_line):
         line = stats_text(w[ident], p[ident], pol[ident])
         t = re.sub(r'<span class="roster-stats"[^>]*>.*?</span>', '', t, flags=re.S)           # idempotent
         t = re.sub(r'(<span class="roster-team">)([^<]*?)( &middot; [^<]*)?(</span>)', r'\g<1>\2\4', t) if with_team_line else \
-            re.sub(r'\s*<span class="roster-team"><span class="roster-stats"></span></span>', '', t)
+            re.sub(r'\s*<span class="roster-team">\s*</span>', '', t)
         if not line:
             return t
         tag = f'<span class="roster-stats" data-round="{last_round}"> &middot; {line}</span>' if with_team_line else \

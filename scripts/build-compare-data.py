@@ -1,14 +1,15 @@
 """build-compare-data.py — data for compare.html (driver head-to-head tool).
 
-Writes data/compare-2026.json and refreshes the static teammate table inside compare.html
+Writes data/compare-<season>.json and refreshes the static teammate table inside compare.html
 (<!-- BUILD:TEAMMATES:START/END -->). Run after every race: `npm run compare-data`.
 
 Grid = drivers in the latest round that has qualifying or race data (the current line-up).
-Per-round 2026 data: qualifying position, grid, finish, points (GP + sprint).
+Per-round season data: qualifying position, grid, finish, points (GP + sprint).
 Career totals: race entries, wins, podiums, poles (qualifying P1, 2003+), titles, debut season.
 API responses are cached for the run in scripts/scratch-compare-cache/ (untracked) so a retry is cheap.
 """
 import collections
+import datetime
 import hashlib
 import json
 import os
@@ -18,8 +19,7 @@ import time
 import urllib.request
 
 sys.stdout.reconfigure(encoding='utf-8')
-ROOT = 'E:/Insta/'
-YEAR = 2026
+from season import COMPARE, OFFLINE as NO_NET, RESULTS_YEAR as YEAR, ROOT, mrdata  # noqa: E402
 B = 'https://api.jolpi.ca/ergast/f1'
 CACHE = ROOT + 'scripts/scratch-compare-cache/'
 os.makedirs(CACHE, exist_ok=True)
@@ -32,7 +32,7 @@ TEAM_HEX = {'Mercedes': '#27F4D2', 'Red Bull': '#3671C6', 'Ferrari': '#E8002D', 
             'Williams': '#64C4FF', 'Aston Martin': '#229971', 'Cadillac': '#A7A9AC'}
 
 
-OFFLINE = False   # Jolpica down: season data from the data/api snapshot, everything else from cache
+OFFLINE = NO_NET   # Jolpica down: season data from the data/api snapshot, everything else from cache
 
 
 def snapshot(path):
@@ -55,6 +55,8 @@ def get(path):
             return snap
     if (not FRESH or OFFLINE) and os.path.exists(key):
         return json.load(open(key, encoding='utf-8'))
+    if NO_NET:
+        raise LookupError('offline and not cached: ' + path)
     for i in range(1 if OFFLINE else 4):
         try:
             time.sleep(0.9)
@@ -179,7 +181,8 @@ print('champions by season...')
 CHAMPIONS = {}
 first_debut = 2001
 for yr in range(first_debut, YEAR):
-    L = get(f'{yr}/driverstandings/1.json')['MRData']['StandingsTable']['StandingsLists']
+    own = mrdata(yr, 'driverstandings')   # our own archive of a finished season first
+    L = (own or get(f'{yr}/driverstandings/1.json')['MRData'])['StandingsTable']['StandingsLists']
     if L:
         CHAMPIONS[yr] = L[0]['DriverStandings'][0]['Driver']['driverId']
 total_rounds = len(schedule)
@@ -198,8 +201,12 @@ for key in set(QP1) | set(G1):
         continue
     q, g = QP1.get(key), G1.get(key)
     if q and g and q != g:            # need the fastest qualifier's grid slot to tell penalty from DNS
-        e = get(f'{key[0]}/{key[1]}/drivers/{q}/results.json')['MRData']['RaceTable']['Races']
-        qg = int(e[0]['Results'][0]['grid']) if e else None
+        own = mrdata(key[0], 'results')
+        if own:                       # a season we archived ourselves
+            qg = next((int(x['grid']) for r in own['RaceTable']['Races'] if int(r['round']) == key[1] for x in r['Results'] if x['Driver']['driverId'] == q), None)
+        else:
+            e = get(f'{key[0]}/{key[1]}/drivers/{q}/results.json')['MRData']['RaceTable']['Races']
+            qg = int(e[0]['Results'][0]['grid']) if e else None
         POLES[credited_pole(q, g, qg)] += 1   # grid 0 = pit-lane start, a penalty too
     else:
         POLES[q or g] += 1
@@ -226,6 +233,7 @@ def with_reference(did, own):
         print(f'  ! {did}: no reference entry, using Jolpica count (verify by hand)')
         return own
     r = dict(zip(REF['fields'], ref))
+    assert YEAR <= REF_SEASON + 1, 'career-reference.json is more than a season old: re-verify it'
     if YEAR >= REF_SEASON:                       # add races after the reference date
         for rd, race in res.items():
             if YEAR == REF_SEASON and rd <= REF_ROUND:
@@ -250,6 +258,9 @@ def with_reference(did, own):
 print('career totals...' + (f' (offline: adding rounds after {CACHED_LAST})' if OFFLINE else ''))
 for did, d in drivers.items():
     c = {}
+    if NO_NET and did in REF['drivers']:   # rehearsal: reference + this season's races, no career queries
+        d['career'] = with_reference(did, dict.fromkeys(('starts', 'wins', 'podiums', 'poles', 'titles'), 0))
+        continue
     first = get(f'drivers/{did}/results.json?limit=1')['MRData']
     c['starts'] = int(first['total'])
     c['debut'] = int(first['RaceTable']['Races'][0]['season']) if first['RaceTable']['Races'] else None
@@ -268,11 +279,13 @@ for did, d in drivers.items():
     c = d['career']
     print(f"  {d['family']:12} starts {c['starts']:3} wins {c['wins']:3} podiums {c['podiums']:3} poles {c['poles']:3} titles {c['titles']}")
 
-data = {'season': YEAR, 'updated': time.strftime('%Y-%m-%d'), 'lastRound': max(res) if res else 0,
+# summer break = the longest gap between races in July-September; the page's "after the break" filter starts there
+gaps = [(datetime.date.fromisoformat(b['date']) - datetime.date.fromisoformat(a['date']), int(b['round'])) for a, b in zip(schedule, schedule[1:]) if b['date'][5:7] in ('08', '09')]
+data = {'season': YEAR, 'breakRound': max(gaps)[1] if gaps else 0, 'updated': time.strftime('%Y-%m-%d'), 'lastRound': max(res) if res else 0,
         'rounds': rounds, 'drivers': drivers}
 os.makedirs(ROOT + 'data', exist_ok=True)
-json.dump(data, open(ROOT + 'data/compare-2026.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print('wrote data/compare-2026.json', os.path.getsize(ROOT + 'data/compare-2026.json'), 'bytes')
+json.dump(data, open(COMPARE, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print('wrote', COMPARE, os.path.getsize(COMPARE), 'bytes')
 
 
 # ---------------------------------------------------------------- static teammate table (crawlable)
@@ -309,7 +322,7 @@ for team, ds in teams.items():
                             <td class="tm-num">{a['pts']:g}&ndash;{b['pts']:g}</td>
                         </tr>''')
 TABLE = f'''                <div class="table-wrap"><table class="tm-table">
-                    <caption class="visually-hidden">2026 teammate head-to-heads, qualifying, race and points</caption>
+                    <caption class="visually-hidden">{YEAR} teammate head-to-heads, qualifying, race and points</caption>
                     <thead><tr><th scope="col">Team</th><th scope="col">Teammates</th><th scope="col">Qualifying</th><th scope="col">Race</th><th scope="col">Points</th></tr></thead>
                     <tbody>
 {chr(10).join(rows)}

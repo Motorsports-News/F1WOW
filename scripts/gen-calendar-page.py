@@ -12,13 +12,14 @@ import re
 import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
-ROOT = 'E:/Insta/'
+from season import ROOT, mrdata  # noqa: E402
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 TEAM_COL = {'mercedes': '#27F4D2', 'red_bull': '#5B8FE0', 'mclaren': '#FF8700', 'ferrari': '#E8002D'}
 esc = html.escape
 fmt = lambda iso: f'{MON[int(iso[5:7]) - 1]} {int(iso[8:10])}'  # noqa: E731
 
 # ---------------------------------------------------------------- 2027
+DONE = {int(x['round']): x for x in (mrdata(2027, 'results') or {'RaceTable': {'Races': []}})['RaceTable']['Races']}
 cal = json.load(open(ROOT + 'data/calendar-2027.json', encoding='utf-8'))
 R27 = cal['races']
 assert len(R27) == 24 and sum(r['sprint'] for r in R27) == 10
@@ -55,12 +56,24 @@ def group_by_month(items, year):
     return '\n'.join(out)
 
 
+def done27(r):
+    """(winner line, podium + facts) once the round has an official result, else ('', '')."""
+    race = DONE.get(r['round'])
+    if not race:
+        return '', ''
+    full = lambda e: esc(e['Driver']['givenName'] + ' ' + e['Driver']['familyName'])  # noqa: E731
+    top = race['Results'][:3]
+    podium = ''.join(f'<li><span class="p">P{e["position"]}</span> {full(e)}</li>' for e in top)
+    return f'<span class="cal-winner">Winner: {full(top[0])}</span>', f'<ol class="cal-podium" aria-label="Podium">{podium}</ol>'
+
+
 def row27(r):
+    won, podium = done27(r)
     place = r['circuit'] + (', ' + r['city'] if r['city'] not in r['circuit'] and r['city'] != r['name'] else '')
     fmt_txt = 'Sprint weekend: Sprint plus Grand Prix' if r['sprint'] else 'Standard weekend: one Grand Prix'
     return f"""                        <li><details class="cal-item" data-race="{r['raceDate']}" data-start="{r['start']}" data-sprint="{int(r['sprint'])}" data-name="{esc(r['name'])} Grand Prix" data-place="{esc(place)}" data-dates="{esc(r['dates'])}">
-                            <summary class="cal-card">{tile(r['start'], r['raceDate'])}<span class="cal-main"><span class="cal-rd">Round {r['round']}</span><b class="cal-name">{esc(r['name'])}</b><small>{esc(place)}</small></span><span class="cal-tag">{'Sprint' if r['sprint'] else ''}</span></summary>
-                            <div class="cal-more">
+                            <summary class="cal-card">{tile(r['start'], r['raceDate'])}<span class="cal-main"><span class="cal-rd">Round {r['round']}</span><b class="cal-name">{esc(r['name'])}</b><small>{esc(place)}</small>{won}</span><span class="cal-tag">{'Sprint' if r['sprint'] else ''}</span></summary>
+                            <div class="cal-more">{podium}
                                 <dl><div><dt>Circuit</dt><dd>{esc(r['circuit'])}</dd></div><div><dt>Location</dt><dd>{esc(r['city'])}</dd></div><div><dt>Weekend</dt><dd>{esc(r['dates'])}, 2027</dd></div><div><dt>Format</dt><dd>{fmt_txt}</dd></div></dl>
                                 <p class="cal-actions"><button type="button" class="cal-link" data-ics="one">Add to calendar</button><a class="cal-link" href="how-to-watch-f1.html">How to watch</a></p>
                             </div>

@@ -1,4 +1,4 @@
-// compare.js — driver head-to-head tool (compare.html). Data: data/compare-2026.json, built by
+// compare.js — driver head-to-head tool (compare.html). Data: data/compare-<season>.json, built by
 // scripts/build-compare-data.py. URL state: ?a=<driverId>&b=<driverId>&r=<all|last5|break> (shareable).
 (function () {
     'use strict';
@@ -11,7 +11,6 @@
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
     const fmt = n => (Math.round(n * 10) / 10).toString();
     const STATUS = { R: 'DNF', D: 'DSQ', W: 'DNS', N: 'NC', E: 'EX', F: 'DNQ' };
-    const BREAK_ROUND = 12;   // first race after the 2026 summer break (Zandvoort)
     const RANGES = {
         all: { label: 'Whole season', lede: 'this season' },
         last5: { label: 'Last 5 races', lede: 'the last five races' },
@@ -30,7 +29,7 @@
     function rangeIdx() {
         const raced = D.rounds.map((r, i) => r.raced ? i : -1).filter(i => i >= 0);
         if (range === 'last5') return new Set(raced.slice(-5));
-        if (range === 'brk') return new Set(raced.filter(i => D.rounds[i].round >= BREAK_ROUND));
+        if (range === 'brk' && hasBreak()) return new Set(raced.filter(i => D.rounds[i].round >= D.breakRound));
         return new Set(D.rounds.map((r, i) => i));
     }
 
@@ -244,13 +243,16 @@
             <span class="cmp-num">${esc(d.num)}</span>
             <span class="cmp-name">${name}</span>
             <span class="cmp-sub">${esc(d.team)} &middot; ${esc(d.nat)}</span>
-            <span class="cmp-sub"><b>${d.pos ? 'P' + d.pos : '&ndash;'}</b> in 2026 &middot; <b>${fmt(d.pts)}</b> points</span>
+            <span class="cmp-sub"><b>${d.pos ? 'P' + d.pos : '&ndash;'}</b> in ${D.season} &middot; <b>${fmt(d.pts)}</b> points</span>
         </div>`;
     }
 
+    // The summer-break filter appears once a race after the break has been run.
+    function hasBreak() { return D.rounds.some(r => r.raced && r.round >= D.breakRound); }
+
     function rangeBar() {
         return `<div class="cmp-range" role="radiogroup" aria-label="Compare over">` +
-            Object.entries(RANGES).map(([k, v]) => `<button type="button" role="radio" data-r="${k}" aria-checked="${k === range}">${v.label}</button>`).join('') +
+            Object.entries(RANGES).filter(([k]) => k !== 'brk' || hasBreak()).map(([k, v]) => `<button type="button" role="radio" data-r="${k}" aria-checked="${k === range}">${v.label}</button>`).join('') +
             `</div>`;
     }
 
@@ -296,7 +298,7 @@
         app.style.setProperty('--ca', ca); app.style.setProperty('--cb', cb);
         app.innerHTML = `
             <div class="cmp-heads">${head(a, 'a', ca)}${head(b, 'b', cb)}</div>
-            <div class="cmp-h2h-head"><h2>2026 head-to-head</h2>${rangeBar()}</div>
+            <div class="cmp-h2h-head"><h2>${D.season} head-to-head</h2>${rangeBar()}</div>
             <p class="cmp-lede cmp-lede-h2h"></p>
             ${tallyShell()}
             <h2>How their seasons unfolded</h2>
@@ -316,12 +318,12 @@
         app.querySelectorAll('.cmp-range button').forEach(btn => btn.addEventListener('click', () => { range = btn.dataset.r; applyRange(); }));
         app.querySelector('.cmp-range').addEventListener('keydown', ev => {
             if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
-            const keys = Object.keys(RANGES), i = keys.indexOf(range);
+            const keys = Object.keys(RANGES).filter(k => k !== 'brk' || hasBreak()), i = keys.indexOf(range);
             range = keys[(i + (ev.key === 'ArrowRight' ? 1 : keys.length - 1)) % keys.length];
             applyRange();
             app.querySelector(`.cmp-range button[data-r="${range}"]`).focus();
         });
-        document.title = `${a.family} vs ${b.family}: 2026 Head-to-Head - F1wow News`;
+        document.title = `${a.family} vs ${b.family}: ${D.season} Head-to-Head - F1wow News`;
         quick.querySelectorAll('button[data-a]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.a === a.id && btn.dataset.b === b.id)));
         document.getElementById('cmpReason').textContent = reason;
         document.getElementById('cmpCopy').onclick = () => {
@@ -386,7 +388,7 @@
         };
         const q = new URLSearchParams(location.search);
         const pa = q.get('a'), pb = q.get('b');
-        range = RANGES[q.get('r')] ? q.get('r') : 'all';
+        range = RANGES[q.get('r')] && (q.get('r') !== 'brk' || hasBreak()) ? q.get('r') : 'all';
         const first = Object.values(byTeam).find(ds => ds.length === 2) || list;
         selA.value = D.drivers[pa] ? pa : first[0].id;
         selB.value = D.drivers[pb] && pb !== selA.value ? pb : (first[1] || list[1]).id;
@@ -400,8 +402,10 @@
         });
     }
 
-    fetch('data/compare-2026.json?v=' + (document.querySelector('script[src*="compare.js"]')?.src.split('v=')[1] || ''))
-        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    // Newest season first; last season's file until this season's first one is published.
+    const ver = '.json?v=' + (document.querySelector('script[src*="compare.js"]')?.src.split('v=')[1] || '');
+    const load = y => fetch('data/compare-' + y + ver).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    resultsSeason().then(y => load(y).catch(() => load(y - 1)))
         .then(init)
         .catch(() => { app.innerHTML = '<p class="cmp-lede">The comparison data could not be loaded. Please refresh the page.</p>'; });
 })();

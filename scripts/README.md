@@ -47,7 +47,11 @@ these scripts generate or check parts of it. Run everything from the repository 
 - Stats shown on the site must be verified against a second source before publishing (`verify-compare-data.py`).
 
 ## New season
-1. In race week of round 1, set `CURRENT_YEAR` in `script.js` to the new year and bump `script.js?v=` in every HTML file.
-   Until that season has a race result, standings, graph, calculator and profiles keep showing last season's final numbers, labelled with that year.
-2. Test before and after: serve the folder on port 8010 and run `node scripts/test-season-rollover.js` (2026 as now, 2027 before and after round 1, API down).
-3. Still tied to 2026 and to be moved before round 1: the Python builders (`YEAR`, `data/compare-2026.json`), page titles and descriptions, the calendar page and the homepage season block.
+Everything follows one number: `CURRENT_YEAR` in `script.js`. The Python builders read it through `season.py`.
+1. Any time before: `python scripts/rehearse-season.py 1` and `... 5` (throwaway copy, simulated results, no network). Both must say ALL PASSED.
+2. Race week of round 1: set `CURRENT_YEAR`, bump `script.js?v=` in every HTML file, run `python scripts/build-api-snapshot.py` (writes the schedule), `npm run check`, publish.
+   Countdown and Race Hub move to the new season. Standings, graph, calculator and profiles keep last season's final numbers, labelled with that year.
+3. After round 1: add the official pole sitter to `POLES` in `verify-compare-data.py` (from F1.com, not from our data), then `npm run compare-data`, `npm run publish`, `npm run check`.
+   The run stops if a driver has no verified career totals: add them to `REFERENCE` and to `data/career-reference.json` from two sources.
+   `TODO ... no card for X` means a new driver needs a profile page.
+4. `node scripts/test-season-rollover.js` (folder served on port 8010) checks the pages in a browser.

@@ -42,7 +42,7 @@ const PAGES = ['index.html', 'championship.html', 'race-hub.html', 'championship
             await p.goto(`${BASE}/${pg}`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(mode === 'down' ? 3500 : 2200);
             out[name][pg] = await p.evaluate(() => {
                 const t = (s, n = 90) => { const e = document.querySelector(s); return e ? e.innerText.replace(/\s+/g, ' ').trim().slice(0, n) : undefined; };
-                return JSON.parse(JSON.stringify({ strip: t('.race-strip'), season: [...document.querySelectorAll('[data-season]')].map(e => e.textContent).join(','), drv: t('#driverStandings', 70), con: t('#constructorStandings', 50),
+                return JSON.parse(JSON.stringify({ strip: t('.race-strip'), season: [...document.querySelectorAll('[data-season],[data-log-season]')].map(e => e.textContent).join(','), drv: t('#driverStandings', 70), con: t('#constructorStandings', 50),
                     graph: document.querySelectorAll('#championshipSvg .data-point').length || undefined, hub: [t('#hubRound'), t('#hubTitle'), t('#hubCircuit'), t('#hubNext')].filter(Boolean).join(' | ') || undefined,
                     calc: t('.calc-season-done') || t('#calcResultsSection', 120), log: document.querySelector('.season-log-scroll tbody') ? document.querySelectorAll('.season-log-scroll tbody tr').length + ' rows' : undefined, tiles: [t('#statPos'), t('#statPts')].filter(Boolean).join('/') || undefined, roster: t('.roster-card', 50) }));
             });

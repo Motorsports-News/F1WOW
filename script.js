@@ -1346,7 +1346,15 @@ async function initProfileSeasonLog() {
             ]);
         }
 
-        if (rows) tbody.innerHTML = rows;
+        if (rows) {
+            tbody.innerHTML = rows;
+            const year = await resultsSeason();
+            document.querySelectorAll('[data-log-season]').forEach(e => {
+                if (e.textContent === String(year)) return;
+                e.textContent = year;   // new season, page not rebuilt yet: last season's bar chart must not sit under this heading
+                document.querySelectorAll('.log-bars').forEach(f => { f.hidden = true; });
+            });
+        }
         applyProfileLogAccent();
     } catch (e) {
         // static baked-in table (from last publish) remains as a fallback

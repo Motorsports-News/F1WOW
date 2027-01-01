@@ -20,8 +20,7 @@ import time
 import urllib.request
 
 sys.stdout.reconfigure(encoding='utf-8')
-ROOT = 'E:/Insta/'
-YEAR = 2026
+from season import CURRENT_YEAR as YEAR, OFFLINE as NO_NET, ROOT  # noqa: E402
 B = 'https://api.jolpi.ca/ergast/f1'
 CACHE = ROOT + 'scripts/scratch-compare-cache/'
 OUT = ROOT + 'data/api/'
@@ -34,7 +33,7 @@ def http_json(url):
     return json.load(urllib.request.urlopen(req, timeout=30))
 
 
-JOLPICA_UP = True
+JOLPICA_UP = not NO_NET
 
 
 def get(path):
@@ -207,6 +206,12 @@ for rd_s, sess in openf1.items():
     results[rd] = round_from_openf1(rd, sess, schedule, qual)
     print(f'round {rd} built from OpenF1 session {sess}:', [e['Driver']['code'] for e in results[rd]['Results'][:5]])
 results = collections.OrderedDict(sorted(results.items()))
+if not results:   # new season, round 1 not raced yet: publish the schedule only, results pages keep last season
+    write(f'{YEAR}.json', race_table(schedule, str(YEAR), len(schedule)))
+    json.dump({'updated': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'year': YEAR, 'lastRound': 0, 'complete': False, 'source': 'jolpica'},
+              open(OUT + 'meta.json', 'w'), separators=(',', ':'))
+    print(f'{YEAR}: no race results yet, schedule written ({len(schedule)} rounds)')
+    sys.exit(0)
 last = max(results)
 dstand, cstand = standings(results, sprints, last)
 

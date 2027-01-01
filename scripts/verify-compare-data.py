@@ -1,4 +1,4 @@
-"""verify-compare-data.py — check data/compare-2026.json against an independent source before publishing.
+"""verify-compare-data.py — check data/compare-<season>.json against an independent source before publishing.
 
 REFERENCE = Wikipedia infoboxes (F1stat template), read 2026-12-12 after the Abu Dhabi GP.
 Update REFERENCE after every race (career numbers change) — run the check; any MISMATCH blocks the push.
@@ -9,7 +9,12 @@ import json
 import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
-D = json.load(open('E:/Insta/data/compare-2026.json', encoding='utf-8'))
+from season import COMPARE, RESULTS_YEAR, ROOT, has_results, mrdata, season_complete  # noqa: E402
+if not has_results(RESULTS_YEAR):
+    sys.exit(f'no results for {RESULTS_YEAR}')
+D = json.load(open(COMPARE, encoding='utf-8'))
+if D['season'] != RESULTS_YEAR:
+    sys.exit(f"{COMPARE} holds season {D['season']}")
 
 # driverId: (starts, wins, podiums, poles, titles, debut)
 REFERENCE = {
@@ -25,12 +30,38 @@ REFERENCE = {
     'perez': (304, 6, 39, 3, 0, 2011), 'bortoleto': (46, 0, 0, 0, 0, 2025),
     'bottas': (268, 10, 67, 20, 0, 2013), 'arvid_lindblad': (22, 0, 0, 0, 0, 2026),
 }
-POLE_2026 = ['russell', 'antonelli', 'antonelli', 'antonelli', 'russell', 'antonelli', 'russell', 'russell',
+REFERENCE_SEASON = 2026   # REFERENCE above is complete to the end of this season
+# Official pole per round, typed from an independent source (F1.com / Wikipedia), never copied from our own data. Add one name after every race.
+POLES = {2026: ['russell', 'antonelli', 'antonelli', 'antonelli', 'russell', 'antonelli', 'russell', 'russell',
              'antonelli', 'antonelli', 'norris', 'norris', 'gasly', 'norris', 'russell', 'max_verstappen',
-             'max_verstappen', 'antonelli', 'hamilton', 'norris', 'max_verstappen', 'russell', 'hadjar']
+             'max_verstappen', 'antonelli', 'hamilton', 'norris', 'max_verstappen', 'russell', 'hadjar'],
+         2027: []}
+POLE = POLES.get(RESULTS_YEAR, [])
 
 bad = 0
 keys = ('starts', 'wins', 'podiums', 'poles', 'titles', 'debut')
+if RESULTS_YEAR > REFERENCE_SEASON:   # expected career = verified end-of-season total + this season's races, counted here from the raw results
+    grown = {}
+    for did in D['drivers']:
+        if did not in REFERENCE:
+            bad += 1
+            print('MISSING reference for', did, '- add verified totals before', RESULTS_YEAR)
+            continue
+        s, w, p, pole, t, debut = REFERENCE[did]
+        for r in mrdata(RESULTS_YEAR, 'results')['RaceTable']['Races']:
+            e = next((x for x in r['Results'] if x['Driver']['driverId'] == did), None)
+            if e:
+                s += e['status'] not in ('Did not start', 'Withdrew', 'Did not qualify')
+                w += e['positionText'] == '1'
+                p += e['positionText'] in ('1', '2', '3')
+        pole += POLE.count(did)
+        if season_complete(RESULTS_YEAR):
+            t += mrdata(RESULTS_YEAR, 'driverstandings')['StandingsTable']['StandingsLists'][0]['DriverStandings'][0]['Driver']['driverId'] == did
+        grown[did] = (s, w, p, pole, t, debut)
+    REFERENCE = grown
+if len(POLE) != len(D['rounds']):
+    bad += 1
+    print(f"POLES[{RESULTS_YEAR}] has {len(POLE)} names for {len(D['rounds'])} rounds: add the official pole sitter in verify-compare-data.py")
 for did, ref in REFERENCE.items():
     d = D['drivers'].get(did)
     if not d:
@@ -40,12 +71,12 @@ for did, ref in REFERENCE.items():
     if diff:
         bad += 1
         print(f'MISMATCH {did:15} ' + ', '.join(diff))
-for i, who in enumerate(POLE_2026):
+for i, who in enumerate(POLE[:len(D['rounds'])]):
     have = [did for did, d in D['drivers'].items() if d['rounds'][i] and d['rounds'][i].get('pole')]
     if have != [who]:
         bad += 1
         print(f'MISMATCH pole round {i + 1}: {have} vs {who}')
-st = json.load(open('E:/Insta/data/api/2026/driverstandings.json', encoding='utf-8'))
+st = json.load(open(f'{ROOT}data/api/{RESULTS_YEAR}/driverstandings.json', encoding='utf-8'))
 off = {x['Driver']['driverId']: float(x['points']) for x in st['MRData']['StandingsTable']['StandingsLists'][0]['DriverStandings']}
 for did, d in D['drivers'].items():
     if abs(sum(x['p'] for x in d['rounds'] if x) - off.get(did, 0)) > 0.01 or d['pts'] != off.get(did, 0):
