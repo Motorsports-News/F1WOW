@@ -67,6 +67,10 @@ def done27(r):
     return f'<span class="cal-winner">Winner: {full(top[0])}</span>', f'<ol class="cal-podium" aria-label="Podium">{podium}</ol>'
 
 
+# circuits that have a guide page (scripts/gen-circuit.py)
+GUIDE = {'Bahrain': '<a class="cal-link" href="circuit-bahrain.html">Circuit guide</a>'}
+
+
 def row27(r):
     won, podium = done27(r)
     place = r['circuit'] + (', ' + r['city'] if r['city'] not in r['circuit'] and r['city'] != r['name'] else '')
@@ -75,7 +79,7 @@ def row27(r):
                             <summary class="cal-card">{tile(r['start'], r['raceDate'])}<span class="cal-main"><span class="cal-rd">Round {r['round']}</span><b class="cal-name">{esc(r['name'])}</b><small>{esc(place)}</small>{won}</span><span class="cal-tag">{'Sprint' if r['sprint'] else ''}</span></summary>
                             <div class="cal-more">{podium}
                                 <dl><div><dt>Circuit</dt><dd>{esc(r['circuit'])}</dd></div><div><dt>Location</dt><dd>{esc(r['city'])}</dd></div><div><dt>Weekend</dt><dd>{esc(r['dates'])}, 2027</dd></div><div><dt>Format</dt><dd>{fmt_txt}</dd></div></dl>
-                                <p class="cal-actions"><button type="button" class="cal-link" data-ics="one">Add to calendar</button><a class="cal-link" href="how-to-watch-f1.html">How to watch</a></p>
+                                <p class="cal-actions"><button type="button" class="cal-link" data-ics="one">Add to calendar</button>{GUIDE.get(r['name'], '')}<a class="cal-link" href="how-to-watch-f1.html">How to watch</a></p>
                             </div>
                         </details></li>"""
 
