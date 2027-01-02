@@ -1,0 +1,263 @@
+[
+ {
+  "year": 1996,
+  "winner": "Damon Hill",
+  "team": "Williams",
+  "teamId": "williams",
+  "grid": 2,
+  "pole": "Jacques Villeneuve",
+  "poleTime": "1:32.371"
+ },
+ {
+  "year": 1997,
+  "winner": "David Coulthard",
+  "team": "McLaren",
+  "teamId": "mclaren",
+  "grid": 4,
+  "pole": "Jacques Villeneuve",
+  "poleTime": "1:29.369"
+ },
+ {
+  "year": 1998,
+  "winner": "Mika Häkkinen",
+  "team": "McLaren",
+  "teamId": "mclaren",
+  "grid": 1,
+  "pole": "Mika Häkkinen",
+  "poleTime": "1:30.010"
+ },
+ {
+  "year": 1999,
+  "winner": "Eddie Irvine",
+  "team": "Ferrari",
+  "teamId": "ferrari",
+  "grid": 6,
+  "pole": "Mika Häkkinen",
+  "poleTime": "1:30.462"
+ },
+ {
+  "year": 2000,
+  "winner": "Michael Schumacher",
+  "team": "Ferrari",
+  "teamId": "ferrari",
+  "grid": 3,
+  "pole": "Mika Häkkinen",
+  "poleTime": "1:30.556"
+ },
+ {
+  "year": 2001,
+  "winner": "Michael Schumacher",
+  "team": "Ferrari",
+  "teamId": "ferrari",
+  "grid": 1,
+  "pole": "Michael Schumacher",
+  "poleTime": "1:26.892"
+ },
+ {
+  "year": 2002,
+  "winner": "Michael Schumacher",
+  "team": "Ferrari",
+  "teamId": "ferrari",
+  "grid": 2,
+  "pole": "Rubens Barrichello",
+  "poleTime": "1:25.843"
+ },
+ {
+  "year": 2003,
+  "winner": "David Coulthard",
+  "team": "McLaren",
+  "teamId": "mclaren",
+  "grid": 11,
+  "pole": "Michael Schumacher",
+  "poleTime": "1:27.173"
+ },
+ {
+  "year": 2004,
+  "winner": "Michael Schumacher",
+  "team": "Ferrari",
+  "teamId": "ferrari",
+  "grid": 1,
+  "pole": "Michael Schumacher",
+  "poleTime": "1:24.408"
+ },
+ {
+  "year": 2005,
+  "winner": "Giancarlo Fisichella",
+  "team": "Renault",
+  "teamId": "renault",
+  "grid": 1,
+  "pole": "Giancarlo Fisichella",
+  "poleTime": "1:28.289"
+ },
+ {
+  "year": 2006,
+  "winner": "Fernando Alonso",
+  "team": "Renault",
+  "teamId": "renault",
+  "grid": 3,
+  "pole": "Jenson Button",
+  "poleTime": "1:25.229"
+ },
+ {
+  "year": 2007,
+  "winner": "Kimi Räikkönen",
+  "team": "Ferrari",
+  "teamId": "ferrari",
+  "grid": 1,
+  "pole": "Kimi Räikkönen",
+  "poleTime": "1:26.072"
+ },
+ {
+  "year": 2008,
+  "winner": "Lewis Hamilton",
+  "team": "McLaren",
+  "teamId": "mclaren",
+  "grid": 1,
+  "pole": "Lewis Hamilton",
+  "poleTime": "1:26.714"
+ },
+ {
+  "year": 2009,
+  "winner": "Jenson Button",
+  "team": "Brawn",
+  "teamId": "brawn",
+  "grid": 1,
+  "pole": "Jenson Button",
+  "poleTime": "1:26.202"
+ },
+ {
+  "year": 2010,
+  "winner": "Jenson Button",
+  "team": "McLaren",
+  "teamId": "mclaren",
+  "grid": 4,
+  "pole": "Sebastian Vettel",
+  "poleTime": "1:23.919"
+ },
+ {
+  "year": 2011,
+  "winner": "Sebastian Vettel",
+  "team": "Red Bull",
+  "teamId": "red_bull",
+  "grid": 1,
+  "pole": "Sebastian Vettel",
+  "poleTime": "1:23.529"
+ },
+ {
+  "year": 2012,
+  "winner": "Jenson Button",
+  "team": "McLaren",
+  "teamId": "mclaren",
+  "grid": 2,
+  "pole": "Lewis Hamilton",
+  "poleTime": "1:24.922"
+ },
+ {
+  "year": 2013,
+  "winner": "Kimi Räikkönen",
+  "team": "Lotus",
+  "teamId": "lotus_f1",
+  "grid": 7,
+  "pole": "Sebastian Vettel",
+  "poleTime": "1:27.407"
+ },
+ {
+  "year": 2014,
+  "winner": "Nico Rosberg",
+  "team": "Mercedes",
+  "teamId": "mercedes",
+  "grid": 3,
+  "pole": "Lewis Hamilton",
+  "poleTime": "1:44.231"
+ },
+ {
+  "year": 2015,
+  "winner": "Lewis Hamilton",
+  "team": "Mercedes",
+  "teamId": "mercedes",
+  "grid": 1,
+  "pole": "Lewis Hamilton",
+  "poleTime": "1:26.327"
+ },
+ {
+  "year": 2016,
+  "winner": "Nico Rosberg",
+  "team": "Mercedes",
+  "teamId": "mercedes",
+  "grid": 2,
+  "pole": "Lewis Hamilton",
+  "poleTime": "1:23.837"
+ },
+ {
+  "year": 2017,
+  "winner": "Sebastian Vettel",
+  "team": "Ferrari",
+  "teamId": "ferrari",
+  "grid": 2,
+  "pole": "Lewis Hamilton",
+  "poleTime": "1:22.188"
+ },
+ {
+  "year": 2018,
+  "winner": "Sebastian Vettel",
+  "team": "Ferrari",
+  "teamId": "ferrari",
+  "grid": 3,
+  "pole": "Lewis Hamilton",
+  "poleTime": "1:21.164"
+ },
+ {
+  "year": 2019,
+  "winner": "Valtteri Bottas",
+  "team": "Mercedes",
+  "teamId": "mercedes",
+  "grid": 2,
+  "pole": "Lewis Hamilton",
+  "poleTime": "1:20.486"
+ },
+ {
+  "year": 2022,
+  "winner": "Charles Leclerc",
+  "team": "Ferrari",
+  "teamId": "ferrari",
+  "grid": 1,
+  "pole": "Charles Leclerc",
+  "poleTime": "1:17.868"
+ },
+ {
+  "year": 2023,
+  "winner": "Max Verstappen",
+  "team": "Red Bull",
+  "teamId": "red_bull",
+  "grid": 1,
+  "pole": "Max Verstappen",
+  "poleTime": "1:16.732"
+ },
+ {
+  "year": 2024,
+  "winner": "Carlos Sainz",
+  "team": "Ferrari",
+  "teamId": "ferrari",
+  "grid": 2,
+  "pole": "Max Verstappen",
+  "poleTime": "1:15.915"
+ },
+ {
+  "year": 2025,
+  "winner": "Lando Norris",
+  "team": "McLaren",
+  "teamId": "mclaren",
+  "grid": 1,
+  "pole": "Lando Norris",
+  "poleTime": "1:15.096"
+ },
+ {
+  "year": 2026,
+  "winner": "George Russell",
+  "team": "Mercedes",
+  "teamId": "mercedes",
+  "grid": 1,
+  "pole": "George Russell",
+  "poleTime": "1:18.518"
+ }
+]

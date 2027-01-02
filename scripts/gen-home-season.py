@@ -140,13 +140,8 @@ CHARTBOX = f'''                    <div class="hs-chartbox">
                         <p class="chart-note">The points chart starts after round 2. Winner of round 1: {name[last['Results'][0]['Driver']['driverId']]}.</p>
                     </div>'''
 
-BOTTOM = f'''<!-- BUILD:SEASONBOTTOM:START -->
-            <a class="quiz-strip" href="f1-quiz.html">
-                <span class="quiz-strip-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-                <span class="quiz-strip-text"><b>Today's F1 quiz</b><span>Five tricky questions, new every day. Can you get all 500 points?</span></span>
-                <span class="quiz-strip-go">Play</span>
-            </a>
-            <section aria-labelledby="hsTitle">
+# Between seasons the finished title race is old news: hidden once every round is done, back by itself after round 1 of the next season
+TITLE_RACE = '' if OVER else f'''            <section aria-labelledby="hsTitle">
                 <div class="hs-h"><h2 id="hsTitle">The title race</h2><a href="championship.html">Full standings &amp; graph</a></div>
                 <div class="hs-title">
                     <ol class="hs-rank" aria-label="{"Final " if OVER else ""}{YEAR} drivers' standings, top ten">
@@ -155,12 +150,20 @@ BOTTOM = f'''<!-- BUILD:SEASONBOTTOM:START -->
                 </div>
             </section>
 
-            <section aria-labelledby="hsTools" class="hs-explore">
+'''
+
+BOTTOM = f'''<!-- BUILD:SEASONBOTTOM:START -->
+            <a class="quiz-strip" href="f1-quiz.html">
+                <span class="quiz-strip-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="quiz-strip-text"><b>Today's F1 quiz</b><span>Five tricky questions, new every day. Can you get all 500 points?</span></span>
+                <span class="quiz-strip-go">Play</span>
+            </a>
+{TITLE_RACE}            <section aria-labelledby="hsTools" class="hs-explore">
                 <div class="hs-h"><h2 id="hsTools">Explore</h2></div>
                 <div class="hs-tools">
 {tool_cards}                </div>
             </section>
-{chart_js if LINES else ''}
+{chart_js if LINES and not OVER else ''}
             <!-- BUILD:SEASONBOTTOM:END -->'''
 
 p = ROOT + 'index.html'

@@ -41,9 +41,9 @@ def catmull(pts, closed=True):
     return d + 'Z'
 
 
-def load(width=None, height=None, pad=0, eps=0.45, rotate_extra=0):
+def load(width=None, height=None, pad=0, eps=0.45, rotate_extra=0, src=SRC):
     """Fit the circuit into width x height (either may be None: keep aspect from the other). Returns geometry."""
-    raw = json.load(open(SRC, encoding='utf-8'))
+    raw = json.load(open(src, encoding='utf-8'))
     theta = math.radians(raw['rotation'] + rotate_extra)
     cs, sn = math.cos(theta), math.sin(theta)
     rot = lambda x, y: (x * cs - y * sn, -(x * sn + y * cs))          # rotate as the official map, then SVG y-down

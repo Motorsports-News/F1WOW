@@ -1,0 +1,47 @@
+[
+ {
+  "year": 2021,
+  "winner": "Lewis Hamilton",
+  "team": "Mercedes",
+  "teamId": "mercedes",
+  "grid": 1,
+  "pole": "Lewis Hamilton",
+  "poleTime": "1:27.511"
+ },
+ {
+  "year": 2022,
+  "winner": "Max Verstappen",
+  "team": "Red Bull",
+  "teamId": "red_bull",
+  "grid": 4,
+  "pole": "Sergio Pérez",
+  "poleTime": "1:28.200"
+ },
+ {
+  "year": 2023,
+  "winner": "Sergio Pérez",
+  "team": "Red Bull",
+  "teamId": "red_bull",
+  "grid": 1,
+  "pole": "Sergio Pérez",
+  "poleTime": "1:28.265"
+ },
+ {
+  "year": 2024,
+  "winner": "Max Verstappen",
+  "team": "Red Bull",
+  "teamId": "red_bull",
+  "grid": 1,
+  "pole": "Max Verstappen",
+  "poleTime": "1:27.472"
+ },
+ {
+  "year": 2025,
+  "winner": "Oscar Piastri",
+  "team": "McLaren",
+  "teamId": "mclaren",
+  "grid": 2,
+  "pole": "Max Verstappen",
+  "poleTime": "1:27.294"
+ }
+]

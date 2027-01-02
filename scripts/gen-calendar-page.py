@@ -68,7 +68,7 @@ def done27(r):
 
 
 # circuits that have a guide page (scripts/gen-circuit.py)
-GUIDE = {'Bahrain': '<a class="cal-link" href="circuit-bahrain.html">Circuit guide</a>'}
+GUIDE = {n: f'<a class="cal-link" href="circuit-{f}.html">Circuit guide</a>' for n, f in (('Bahrain', 'bahrain'), ('Saudi Arabia', 'saudi-arabia'), ('Australia', 'australia'))}
 
 
 def row27(r):

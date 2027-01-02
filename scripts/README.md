@@ -26,7 +26,7 @@ these scripts generate or check parts of it. Run everything from the repository 
 | `build-api-snapshot.py` | Static mirror of the Jolpica endpoints in `data/api/`; the site falls back to it when Jolpica is down. |
 | `build-compare-data.py`, `verify-compare-data.py` | Head-to-head data and its independent check. Career reference numbers live in `data/career-reference.json`. |
 | `build-profile-stats.py`, `build-season-logs.py` | Driver and team profile tiles and season tables, built from the verified data. |
-| `gen-circuit.py`, `gen-circuit-card.js` | Circuit guide pages (`circuit-<key>.html`) from a real pole lap (`build-sakhir-data.py`), and their link picture. `--fetch` refreshes the winners. |
+| `gen-circuit.py`, `gen-circuit-card.js` | Circuit guide pages (`circuit-<country>.html`) and their link pictures. Words and official numbers: `circuit_pages.py`; map and corner speeds: `circuit_geo.py`; the real pole lap: `build-circuit-data.py` (Bahrain: `build-sakhir-data.py`). `--fetch` refreshes the winners. New page: add the lap data, one entry in `circuit_pages.py`, one in `GUIDE` of `gen-calendar-page.py`. |
 | `gen-calendar-2027.py` | The 2027 calendar on `calendar.html` and `data/calendar-2027.json`. |
 | `check-site.py` | The pre-push site check (`npm run check`). |
 | `apply-hero-car.py` | One-time script that installed the homepage car band; source in `hero/`. |

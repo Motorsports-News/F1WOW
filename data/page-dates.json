@@ -33,7 +33,7 @@
  },
  "calendar.html": {
   "date": "2027-01-02",
-  "hash": "06609a56a997"
+  "hash": "a120f5339007"
  },
  "canada-gp-2026.html": {
   "date": "2027-01-01",
@@ -55,9 +55,17 @@
   "date": "2027-01-01",
   "hash": "1ef36e90776a"
  },
+ "circuit-australia.html": {
+  "date": "2027-01-02",
+  "hash": "ff85f2cb1625"
+ },
  "circuit-bahrain.html": {
   "date": "2027-01-02",
-  "hash": "ee2ce670ccc4"
+  "hash": "d11ef00fe2b9"
+ },
+ "circuit-saudi-arabia.html": {
+  "date": "2027-01-02",
+  "hash": "e12b543f74f4"
  },
  "compare.html": {
   "date": "2026-12-08",
@@ -265,7 +273,7 @@
  },
  "index.html": {
   "date": "2027-01-02",
-  "hash": "7f7b93aa1370"
+  "hash": "18f8645e8a26"
  },
  "japan-gp-2026.html": {
   "date": "2027-01-01",
