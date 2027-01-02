@@ -60,7 +60,7 @@ def exists(path):
 
 # ------------------------------------------------------------------ 1. references
 RE_HTML = re.compile(r'''(?<![\w-])(?:href|src|data-src|poster)\s*=\s*["']([^"']+)["']''', re.I)
-RE_META_IMG = re.compile(r'''<meta[^>]+(?:og:image|twitter:image)[^>]+content\s*=\s*["']([^"']+)["']''', re.I)
+RE_META_IMG = re.compile(r'''<meta[^>]+(?:og:image|twitter:image)["'][^>]+content\s*=\s*["']([^"']+)["']''', re.I)
 RE_SRCSET = re.compile(r'''srcset\s*=\s*["']([^"']+)["']''', re.I)
 RE_CSSURL = re.compile(r'''url\(\s*["']?([^"')]+)["']?\s*\)''', re.I)
 RE_JSPATH = re.compile(r'''["'`]((?:\./)?(?:data|images|js)/[A-Za-z0-9_./\-]+\.(?:json|js|jpg|jpeg|png|webp|svg|gif|css))(?:\?[^"'`]*)?["'`]''')
