@@ -185,3 +185,8 @@ visualAlt (real description of that chart)`. The generator picks lists/tables ba
 - 2026-12-06 — Share cards redesigned: condensed headline + article chart (owner: "thumbnail is just write up").
 - 2026-12-06 — Skill created from the Hadjar pole article (b8f694e) and the Abu Dhabi finale explainer (dcaeae5, b7e6ea5).
   Added article_kit.py (shell clone + all chart helpers), owner preferences, Jolpica rate-limit notes, share-button fix.
+- 2027-01-02 - **Homepage lead picture must be short: at most about 1080x610.** It sits in the same section as the car, so a tall chart pushes the
+  car off the first screen (owner noticed). For a long chart, wrap its top part in its own div and point `visualSelector` at that (`#dealsTop` in
+  gen-grid-2027.py). After `npm run publish`, open the homepage at 1366x768 and check that the car track is visible without scrolling.
+- 2027-01-02 - Contracts: read the whole Formula1.com analysis, not only the announcement (Bearman's reported 2028 was in the analysis). Mark
+  "reported" apart from "stated", and say "length not published" only after checking both.

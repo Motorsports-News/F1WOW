@@ -478,6 +478,18 @@
       "event": "2027 Rules",
       "visualSelector": "#xray",
       "visualAlt": "Cutaway drawing of a Formula 1 car with the 2027 limits: fuel flow 3,150 MJ/h, engine 420 kW, electric motor 300 kW, usable battery 4.5 MJ"
+    },
+    {
+      "slug": "f1-2027-grid-drivers-teams-contracts.html",
+      "title": "F1 2027 Grid: All 22 Drivers, Teams and Contracts",
+      "featuredTitle": "F1 2027 Grid: All 22 Drivers, and the 13 Who May Need a New Deal",
+      "excerpt": "Ten of the eleven teams kept both drivers for 2027. But only nine of the 22 are known or reported to have a contract beyond this season, and the world champion is not one of them.",
+      "date": "2027-01-02",
+      "category": "news",
+      "label": "Guide",
+      "event": "2027 Grid",
+      "visualSelector": "#dealsTop",
+      "visualAlt": "Chart of the nine Formula 1 drivers with a deal known or reported to run past 2027: Verstappen and Norris to 2030, Perez to 2029, and Gasly, Leclerc, Piastri, Sainz, Camara and Bearman to 2028"
     }
   ]
 }
