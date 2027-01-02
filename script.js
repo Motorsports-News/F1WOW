@@ -1115,6 +1115,9 @@ function initCookieConsent() {
     document.getElementById('cookieAccept').addEventListener('click', () => {
         localStorage.setItem(KEY, 'granted');
         grantAll();
+        // The visit was sent before this click, without consent, so Analytics drops it. Send it again so the
+        // visitor and their source (utm) count. If Google's tag is not loaded yet, its own first hit will count.
+        if (window.google_tag_manager && window.google_tag_manager['G-HWLHEWCYP2']) gtag('event', 'page_view');
         banner.remove();
     });
     document.getElementById('cookieDecline').addEventListener('click', () => {
